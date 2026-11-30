@@ -94,8 +94,11 @@ function cdRaidHtml(bossName) {
   const W = v => Math.max(0, Math.min(100, v / dur * 100));
   const bands = ph.map((x, i) => `<span class="cd-band" style="left:${W(x[0])}%;width:${W((ph[i + 1] || [dur])[0]) - W(x[0])}%;background:${CD_PH_COL[i % CD_PH_COL.length]}"><em>${esc(cdPhaseName(x[1], ph))}</em></span>`).join('');
   const marks = uses.map(u => `<span class="cd-mark" style="left:${W(u.t)}%" data-tip="${esc(`${u.s[0]} (${u.r.who.map(w => w.name).join(', ')}): ${cdT(u.t)}${u.with ? ', for ' + u.with[0] : ''}`)}">${cdIcon(u.s)}</span>`).join('');
-  const phases = ph.map((x, i) => { const end = (ph[i + 1] || [dur])[0], here = uses.filter(u => u.t >= x[0] && u.t < end || (i === ph.length - 1 && u.t >= end)).sort((a, b) => a.t - b.t);
-    return `<div class="cdr-ph" style="--ph:${CD_PH_COL[i % CD_PH_COL.length].replace(/[\d.]+\)$/, '.6)')}"><div class="cdr-ph-h"><b>${esc(cdPhaseName(x[1], ph))}</b><span class="hint">${cdT(x[0])} &ndash; ${cdT(end)}</span></div>
+  // Group by the phase each use actually landed in (each spec's logs have their own fight length)
+  const phIds = [...new Set(ph.map(x => x[1]).concat(uses.map(u => u.p)))].sort((a, b) => a - b);
+  const phases = phIds.map((id, i) => { const k = ph.findIndex(x => x[1] === id), x = k >= 0 ? ph[k] : [null, id], end = k >= 0 ? (ph[k + 1] || [dur])[0] : null;
+    const here = uses.filter(u => u.p === id).sort((a, b) => a.t - b.t);
+    return `<div class="cdr-ph" style="--ph:${CD_PH_COL[i % CD_PH_COL.length].replace(/[\d.]+\)$/, '.6)')}"><div class="cdr-ph-h"><b>${esc(cdPhaseName(id, ph))}</b><span class="hint">${x[0] != null ? `~${cdT(x[0])} &ndash; ${cdT(end)}` : ''}</span></div>
       ${here.length ? `<ul>${here.map(u => `<li>${cdIcon(u.s)}<span class="cdr-t">${cdT(u.t)}</span><b>${esc(u.s[0])}</b> <span class="hint">${esc(u.r.who.map(w => w.name).join(', '))}</span>${u.with ? `<span class="cdr-with">&rarr; ${u.with[1] ? `<img class="cd-ic sm" src="https://wow.zamimg.com/images/wow/icons/medium/${esc(u.with[1])}" alt="">` : ''}${esc(u.with[0])}</span>` : ''}</li>`).join('')}</ul>` : '<p class="hint">No raid cooldowns usually go here.</p>'}</div>`; }).join('');
   const kinds = {}; uses.forEach(u => { kinds[u.id] = u; });
   return `<div class="card cdr-card"><div class="card-head"><h2>&#128737; Raid cooldowns</h2><span class="hint">our classes &middot; timing from top Heroic logs (Lorrgs.io) &middot; kill ~${cdT(dur)}</span></div>
