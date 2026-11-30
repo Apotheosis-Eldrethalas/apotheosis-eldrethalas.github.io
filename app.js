@@ -1366,6 +1366,7 @@ function render() {
   if (typeof stratsRender === 'function') { stratsRender(); stratNotesTabRender(); }
   if (typeof housingRender === 'function') housingRender();
   if (typeof revampRender === 'function') revampRender();
+  if (typeof rotationRender === 'function') rotationRender();
   tidyHeads();
 }
 
