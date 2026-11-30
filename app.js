@@ -97,6 +97,13 @@ const roleIcon = r => { const x = ROLE_SVG[r] || ROLE_SVG.DPS;
   return `<svg class="role-ic" viewBox="0 0 24 24" role="img" aria-label="${x.title}"><title>${x.title}</title><circle cx="12" cy="12" r="11" fill="${x.bg}" stroke="#e5cc80" stroke-width="1.4"/>${x.d}</svg>`; };
 
 /* ------------------------------------------------------------------ Roster tab */
+/* "Show all" item level: the raid team's secondary mains underneath, with whose they are */
+function secIlvlHtml() {
+  const secs = raidPlayers().flatMap(p => (p.alts || []).filter(a => a && !a.error).map(a => ({ a, p }))).sort((x, y) => (y.a.ilvl || 0) - (x.a.ilvl || 0));
+  if (!secs.length) return '';
+  return `<div class="sec-ilvl-h">Secondary mains <span class="hint">${secs.length}</span></div>
+    ${secs.map(({ a, p }, i) => `<div class="sum-row"><span class="rk">${i + 1}</span>${nameHtml(a)}<span class="hint">${esc(a.spec || '')} &middot; ${esc(p.main.name)}'s</span><b class="r">${a.ilvl ? f2(a.ilvl) : '-'}</b></div>`).join('')}`;
+}
 function summaryHtml(toons) {
   const ok = toons.filter(t => !t.error);
   const sorted = ok.slice().sort((a, b) => (b.ilvl || 0) - (a.ilvl || 0)), top = ilvlAll ? sorted : sorted.slice(0, 5);
@@ -112,6 +119,7 @@ function summaryHtml(toons) {
   const avg = ok.length ? ok.reduce((a, t) => a + (t.ilvl || 0), 0) / ok.length : 0;
   return `<div class="card"><div class="card-head"><h2>${ilvlAll ? 'Item level' : 'Top 5 item level'}</h2><span class="hint">raid team avg ${f2(avg)}</span></div>
       ${top.map((t, i) => `<div class="sum-row"><span class="rk">${i + 1}</span>${nameHtml(t)}<span class="hint">${esc(t.spec)}</span><b class="r">${f2(t.ilvl)}</b></div>`).join('') || '<p class="empty">No data yet.</p>'}
+      ${ilvlAll ? secIlvlHtml() : ''}
       ${sorted.length > 5 ? `<button type="button" class="toggle-btn" style="margin-top:8px" data-ilvlall="1">${ilvlAll ? 'Show top 5' : 'Show all ' + sorted.length}</button>` : ''}
       <div class="sum-roles"><span>Tanks <b>${roles.Tank}</b></span><span>Healers <b>${roles.Healer}</b></span><span>DPS <b>${roles.DPS}</b></span><span>Total <b>${ok.length}</b></span></div></div>
     <div class="card"><div class="card-head"><h2>Missing enchants &amp; gems</h2><span class="hint">${issues.length} of ${ok.length} players</span></div>

@@ -30,8 +30,8 @@ function cdRaiders() {
   (typeof raidPlayers === 'function' ? raidPlayers() : []).forEach(p => {
     const m = p.main || {};   // their main spec from the roster, plus the spec they logged on the latest kills if different
     add(p, m.name, m.cls, m.spec, HEAL.test(String(m.spec).replace(/\s/g, '')) ? 'healers' : m.role === 'TANK' ? 'tanks' : 'dps');
-    const x = typeof rotPlayer === 'function' ? rotPlayer(p) : null;
-    if (x && x.entries.length) add(p, x.name, x.cls, x.spec, x.role);
+    (p.alts || []).forEach(a => add(p, a.name, a.cls, a.spec, HEAL.test(String(a.spec).replace(/\s/g, '')) ? 'healers' : a.role === 'TANK' ? 'tanks' : 'dps'));   // secondary mains
+    if (typeof rotPlayer === 'function') toonsOfP(p).forEach(t => { const x = rotPlayer(p, t); if (x && x.entries.length) add(p, x.name, x.cls, x.spec, x.role); });
   });
   return by;
 }
@@ -127,7 +127,7 @@ function cdPlayerHtml(x) {
   const want = x.healer ? () => true : k => k !== 'r';
   const list = C.bosses.filter(b => { const f = (C.fights || {})[slug + '|' + b.slug]; return f && f.n && Object.keys(f.cds).some(id => want((sp[id] || [])[4])); });
   if (!list.length) return '';
-  const key = x.p.player, mine = list.find(b => cdNorm(b.name) === cdNorm(x.entries[0].boss));
+  const key = x.key, mine = list.find(b => cdNorm(b.name) === cdNorm(x.entries[0].boss));
   const boss = list.find(b => b.slug === cdTileBoss[key]) || mine || list[0], f = C.fights[slug + '|' + boss.slug], ph = f.ph || [];
   cdNames = (C.phaseNames || {})[boss.slug] || null;
   const ids = Object.keys(f.cds).filter(id => want((sp[id] || [])[4])).sort((a, b) => ((sp[b] || [])[2] || 0) - ((sp[a] || [])[2] || 0));

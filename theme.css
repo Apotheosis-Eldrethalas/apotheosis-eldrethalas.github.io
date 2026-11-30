@@ -324,3 +324,5 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .rg-fill { border-left: 3px solid #6c9be0; } .rg-fill h4 { color: #94b8ee; }
 @media (max-width: 760px) { .rg-grid { grid-template-columns: 1fr; } }
 .openq { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .openq a { padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 10px; font-size: 12px; font-weight: 600; }
+.rot-sec { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #b9c7bd; vertical-align: 2px; }
+.sec-ilvl-h { margin: 10px 0 4px; padding-top: 8px; border-top: 1px solid var(--line-2); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--g2); }

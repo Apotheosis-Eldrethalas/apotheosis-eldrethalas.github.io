@@ -66,8 +66,8 @@ function rotCompare(list, keep) {
 }
 
 /* Everything we know about one raider (the character + spec they logged most) */
-function rotPlayer(p) {
-  const R = STATE.rotation || {}, keys = toonsOfP(p).concat(p.extras || []).map(t => t.name.toLowerCase() + '|' + t.realm);
+function rotPlayer(p, toon) {
+  const R = STATE.rotation || {}, keys = (toon ? [toon] : toonsOfP(p).concat(p.extras || [])).map(t => t.name.toLowerCase() + '|' + t.realm);
   const entries = [];
   Object.keys(R.kills || {}).forEach(boss => { const k = R.kills[boss];
     keys.forEach(key => { const me = k.players[key]; if (!me) return;
@@ -85,7 +85,7 @@ function rotPlayer(p) {
   const totM = main1.rows.reduce((a, x) => a + x.m, 0), withTop = mine.filter(e => e.top);
   const totT = withTop.length ? withTop.reduce((a, e) => a + (e.top.tot || 0), 0) / withTop.length : 0;
   const act = mine.filter(e => e.me.act != null), actAvg = act.length ? Math.round(act.reduce((a, e) => a + e.me.act, 0) / act.length) : null;
-  const x = { healKeep, dmgKeep, p, name: me0.n, cls: rotPretty(me0.cls), spec: rotPretty(me0.spec), role: me0.role, healer, entries: mine, n: main1.n, list: main1.rows, match: main1.match, totM, totT, act: actAvg };
+  const x = { key: p.player + '|' + (toon ? toon.name : ''), kind: !toon || toon === p.main ? 'main' : (p.alts || []).includes(toon) ? 'secondary' : 'alt', healKeep, dmgKeep, p, name: me0.n, cls: rotPretty(me0.cls), spec: rotPretty(me0.spec), role: me0.role, healer, entries: mine, n: main1.n, list: main1.rows, match: main1.match, totM, totT, act: actAvg };
   if (healer) {
     const dmg = rotCompare(dl, dmgKeep);   // damage spells vs the top damage logs of the spec
     x.dmg = dmg;
@@ -129,14 +129,14 @@ function rotTips(list, totM, totT, act, kind) {
 const rotMatchCls = m => m == null ? '' : m >= 85 ? 'good' : m >= 70 ? 'ok' : 'low';
 const rotBadge = (m, label, tip) => `<div class="rot-match ${rotMatchCls(m)}" data-tip="${esc(tip)}">${m == null ? '&ndash;' : m + '%'}<small>${label}</small></div>`;
 function rotTile(x) {
-  const key = x.p.player, open = rotOpen.has(key);
+  const key = x.key, open = rotOpen.has(key);
   const head = x.tips.length ? x.tips.slice(0, 2).map(t => t.h).join(' · ') + (x.tips.length > 2 ? ` · +${x.tips.length - 2} more` : '') : (x.n ? 'Close to the top players' : 'Waiting for top-player numbers');
   const roleN = x.role === 'tanks' ? 'Tank' : x.healer ? 'Healer' : 'DPS';
   const badges = x.healer
     ? `<span class="rot-role">Healer</span>${rotBadge(x.overall, 'overall', 'Healing + damage together (up to 100%): healers split their time, healing when there is damage to heal and doing damage in the downtime')}<div class="rot-split"><span class="${rotMatchCls(x.match)}" data-tip="Healing casts vs the top healing logs of your spec">${x.match == null ? '&ndash;' : x.match + '%'} <small>heal</small></span><span class="${rotMatchCls(x.dmg ? x.dmg.match : null)}" data-tip="Damage spells vs the top damage logs of your spec">${x.dmg && x.dmg.match != null ? x.dmg.match + '%' : '&ndash;'} <small>dmg</small></span></div>`
     : rotBadge(x.match, 'match', "How close your casts per minute are to the top players' (100% = the same)");
   return `<div class="rot-tile${open ? ' open' : ''}" style="--accent:${accentFor(x.cls)}">
-    <div class="rot-top" data-rotopen="${esc(key)}">${classIcon(x.cls)}<div class="rot-who"><span class="rot-n" style="color:${classHex(x.cls)}">${esc(x.name)}</span><small>${roleIcon(roleN)} ${esc(x.spec)}</small></div>
+    <div class="rot-top" data-rotopen="${esc(key)}">${classIcon(x.cls)}<div class="rot-who"><span class="rot-n" style="color:${classHex(x.cls)}">${esc(x.name)}</span>${x.kind !== 'main' ? `<span class="rot-sec">${x.kind === 'secondary' ? 'Secondary main' : 'Alt'}</span>` : ''}<small>${roleIcon(roleN)} ${esc(x.spec)}</small></div>
       ${badges}<span class="dc-caret">${open ? '&#9652;' : '&#9662;'}</span></div>
     <div class="rot-head" data-rotopen="${esc(key)}">${x.tips.length ? `<span class="rot-dot ${x.tips[0].k}"></span>` : '<span class="rot-dot ok"></span>'}${esc(head)}<span class="hint"> &middot; ${x.n} boss${x.n === 1 ? '' : 'es'} compared</span></div>
     ${open ? rotDetail(x) : ''}</div>`;
@@ -148,7 +148,7 @@ function rotOpenerGrid(x) {
   const both = x.entries.filter(e => e.top && rotOp(e.top.op).length && rotOp(e.me.op).length);
   const anyTop = x.entries.filter(e => e.top && rotOp(e.top.op).length);
   if (!anyTop.length) return '';
-  const key = x.p.player, list = both.length ? both : anyTop;
+  const key = x.key, list = both.length ? both : anyTop;
   const pick = list.find(e => e.boss === rotOpBoss[key]) || list[0];
   const topS = rotOpSteps(pick.top.op), mineS = rotOpSteps(pick.me.op), top = topS.map(x => x.g), mine = mineS.map(x => x.g);
   const mark = (g, i) => { if (!mine.length) return '';
@@ -210,9 +210,12 @@ function rotationRender() {
     <div class="filters" style="margin-top:10px">${[['all', 'Everyone'], ['tanks', 'Tanks'], ['healers', 'Healers'], ['dps', 'DPS']].map(([k, l]) => `<button type="button" class="chip${rotRole === k ? ' on' : ''}" data-rotrole="${k}">${l}</button>`).join('')}</div></div>`;
   if (!R || !R.kills || !Object.keys(R.kills).length) { el.innerHTML = intro + '<div class="card"><p class="empty">Loads after the next weekly read of the raid logs.</p></div>'; return; }
   const ord = { tanks: 0, healers: 1, dps: 2 };
-  const all = raidPlayers().map(rotPlayer).filter(Boolean).filter(x => rotRole === 'all' || x.role === rotRole)
-    .sort((a, b) => (ord[a.role] - ord[b.role]) || a.name.localeCompare(b.name));
-  const missing = raidPlayers().filter(p => !rotPlayer(p));
+  // One tile per character: the main, then each secondary main (and raid alts) that shows up in the latest kills
+  const kindOrd = { main: 0, secondary: 1, alt: 2 };
+  const per = raidPlayers().map(p => toonsOfP(p).concat(p.extras || []).map(t => rotPlayer(p, t)).filter(Boolean));
+  const all = per.flat().filter(x => rotRole === 'all' || x.role === rotRole)
+    .sort((a, b) => (ord[a.role] - ord[b.role]) || (kindOrd[a.kind] - kindOrd[b.kind]) || a.name.localeCompare(b.name));
+  const missing = raidPlayers().filter((p, i) => !per[i].length);
   el.innerHTML = intro + `<div class="rot-grid">${all.map(rotTile).join('') || '<p class="empty">Nobody here yet.</p>'}</div>` +
     (missing.length && rotRole === 'all' ? `<p class="hint">Not in the latest kills: ${missing.map(p => nameHtml(p.main)).join(' &middot; ')}</p>` : '');
 }
