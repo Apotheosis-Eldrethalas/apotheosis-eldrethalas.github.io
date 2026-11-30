@@ -30,7 +30,29 @@ function rotIsPress(g) {
     Object.values(R.top || {}).forEach(t => Object.keys(t.cpm || {}).forEach(x => rotPressSet.add(x))); }
   return rotPressSet.has(String(g)) || /potion/i.test(rotName(g));
 }
-const rotOp = op => (op || []).map(String).filter(rotIsPress).slice(0, 10);
+/* Potions and trinkets are off the GCD: not opener steps, they ride along on the step they were used on */
+const ROT_ITEM_IC = /trinket|alchemy|potion|augment|_misc_herb|archaeology|necklace|_stone_|_ring_/i;
+let rotItemSrc = null, rotNotItem = new Set();
+function rotItemKind(g) {
+  const a = rotAbil(g) || [], nm = a[0] || '', ic = a[1] || '';
+  if (/potion|augment|flask|phial/i.test(nm) || /alchemy|potion/i.test(ic)) return 'Potion';
+  if (!ROT_ITEM_IC.test(ic)) return null;
+  const R = STATE.rotation || {};
+  if (rotItemSrc !== R) { rotItemSrc = R; rotNotItem = new Set();   // a name that also has a normal spell icon is a class spell (Reaver's Glaive)
+    Object.values(R.abil || {}).forEach(x => { if (x && x[0] && x[1] && !ROT_ITEM_IC.test(x[1])) rotNotItem.add(x[0]); }); }
+  return rotNotItem.has(nm) ? null : 'Trinket';
+}
+function rotOpSteps(op) {
+  const steps = [], pre = [];
+  (op || []).map(String).filter(rotIsPress).forEach(g => {
+    if (rotItemKind(g)) { (steps.length ? steps[steps.length - 1].it : pre).push(g); return; }
+    if (steps.length < 10) steps.push({ g, it: steps.length ? [] : pre });
+  });
+  if (!steps.length && pre.length) steps.push({ g: null, it: pre });
+  return steps.filter(x => x.g);
+}
+const rotOp = op => rotOpSteps(op).map(x => x.g);
+const rotItems = it => it.length ? it.map(g => `<span class="ro-item" data-tip="${esc(rotItemKind(g) + ': ' + rotName(g))}">${rotIcon(g)}</span>`).join('') : '';
 
 /* Average casts per minute per ability over the kills that have top numbers; keep(guid) filters the abilities */
 function rotCompare(list, keep) {
@@ -128,7 +150,7 @@ function rotOpenerGrid(x) {
   if (!anyTop.length) return '';
   const key = x.p.player, list = both.length ? both : anyTop;
   const pick = list.find(e => e.boss === rotOpBoss[key]) || list[0];
-  const top = rotOp(pick.top.op), mine = rotOp(pick.me.op);
+  const topS = rotOpSteps(pick.top.op), mineS = rotOpSteps(pick.me.op), top = topS.map(x => x.g), mine = mineS.map(x => x.g);
   const mark = (g, i) => { if (!mine.length) return '';
     const at = mine.indexOf(g), near = mine.some((m, j) => m === g && Math.abs(j - i) <= 3);
     return mine[i] === g ? '<b class="om ok" data-tip="Pressed at the same step">&#10003;</b>'
@@ -137,10 +159,11 @@ function rotOpenerGrid(x) {
   const yourCls = (g, i) => top[i] === g ? 'ok' : top.indexOf(g) >= 0 ? 'mid' : 'no';
   const rows = Math.max(top.length, mine.length);
   const chips = list.length > 1 ? `<div class="filters ro-bosses">${list.map(e => `<button type="button" class="chip${e === pick ? ' on' : ''}" data-ropboss="${esc(key + '|' + e.boss)}">${esc(e.boss)}</button>`).join('')}</div>` : '';
-  return `<div class="sec-title" style="margin-top:12px"><span>Opener</span><span class="hint">${esc(pick.boss)} &middot; first ${top.length} button presses of the pull</span></div>${chips}
-    <div class="ro-grid"><div class="ro-h">Top opener</div><div class="ro-h">Your opener</div>
+  return `<div class="sec-title" style="margin-top:12px"><span>Opener</span><span class="hint">${esc(pick.boss)} &middot; first ${top.length} GCDs of the pull</span></div>${chips}
+    <div class="ro-grid"><div class="ro-h">Top opener</div><div class="ro-h ro-ith" data-tip="Potions and trinkets: off the GCD, so not a step of their own">Pot / Trinket</div><div class="ro-h">Your opener</div>
     ${Array.from({ length: rows }, (_, i) => `<div class="ro-top">${top[i] ? `<span class="ro-n">${i + 1}</span>${rotIcon(top[i])}<span class="ro-nm">${esc(rotName(top[i]))}</span>${mark(top[i], i)}` : ''}</div>
-      <div class="ro-you">${mine[i] ? `<span class="ro-cast ${yourCls(mine[i], i)}" style="margin-left:${Math.min(i, 9) * 18}px" data-tip="${esc('Your cast ' + (i + 1) + ': ' + rotName(mine[i]))}">${rotIcon(mine[i])}<span>${esc(rotName(mine[i]))}</span></span>` : ''}</div>`).join('')}</div>
+      <div class="ro-it">${topS[i] ? rotItems(topS[i].it) : ''}</div>
+      <div class="ro-you">${mine[i] ? `<span class="ro-cast ${yourCls(mine[i], i)}" style="margin-left:${Math.min(i, 9) * 18}px" data-tip="${esc('Your cast ' + (i + 1) + ': ' + rotName(mine[i]))}">${rotIcon(mine[i])}<span>${esc(rotName(mine[i]))}</span></span>${mineS[i].it.length ? `<span class="ro-it-you">+ ${rotItems(mineS[i].it)}</span>` : ''}` : ''}</div>`).join('')}</div>
     ${mine.length ? '' : '<p class="hint">Your opener on this boss wasn\'t in the log.</p>'}
     <p class="hint ro-key"><b class="om ok">&#10003;</b> same step <b class="om mid">&#10003;</b> out of order <b class="om no">&#10007;</b> not pressed</p>`;
 }
