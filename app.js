@@ -7,7 +7,24 @@ const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'nu
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } };
 
 let STATE = null, WHEN = '';
-let tab = (location.hash || '#guild').slice(1).split('/')[0];
+/* Layered tabs (like Raid Boss Strats): main tabs, then sub-tabs, then sub-sub-tabs. Leaves are the page sections (#tab-<id>);
+   old links (#sims, #vault, #mplus ...) still land on the right leaf, and a group link opens its last-used (or first) leaf. */
+const NAV = [
+  { id: 'guild', label: 'Guild' },
+  { id: 'raid', label: 'Raid', kids: [
+    { id: 'roster', label: 'Roster' }, { id: 'rules', label: 'Raiding & Loot Rules' }, { id: 'strats', label: 'Raid Boss Strats' },
+    { id: 'lootgrp', label: 'Loot', kids: [{ id: 'loot', label: 'Boss Priority' }, { id: 'priority', label: 'BiS Priority' }, { id: 'sims', label: 'Sims Priority' }] },
+    { id: 'info', label: 'Informational', kids: [{ id: 'vault', label: 'Great Vault' }, { id: 'talents', label: 'Talents Check' }, { id: 'rotation', label: 'Rotational' }] }] },
+  { id: 'mythic', label: 'Mythic+', kids: [{ id: 'mguild', label: 'Guild' }, { id: 'mplus', label: 'Teams' }] },
+  { id: 'housing', label: 'Housing' },
+  { id: 'requests', label: 'Requests' },
+  { id: 'officer', label: 'Officer', off: true, kids: [{ id: 'approvals', label: 'Approvals' }, { id: 'upload', label: 'Upload Sims' }, { id: 'attendance', label: 'Attendance' },
+    { id: 'performance', label: 'Performance' }, { id: 'stratnotes', label: 'Strat Notes' }] }];
+const navPath = id => { const walk = (list, path) => { for (const n of list) { const p = path.concat(n); if (n.id === id) return p; if (n.kids) { const r = walk(n.kids, p); if (r) return r; } } return null; };
+  return walk(NAV, []) || []; };
+const navLast = {};
+const navLeaf = id => { const p = navPath(id); let n = p[p.length - 1]; if (!n) return 'guild'; while (n.kids) n = n.kids.find(k => k.id === navLast[n.id]) || n.kids[0]; return n.id; };
+let tab = navLeaf((location.hash || '#guild').slice(1).split('/')[0]);
 const rosterPick = store('apoRosterPick', {});           // player -> picked toon name
 ['apoTileOpen', 'apoLootOpen', 'apoDropOpen', 'apoTalOpen', 'apoOpenTeam', 'apoOpenDungeon'].forEach(k => { try { localStorage.removeItem(k); } catch (e) { /* blocked */ } });
 const tileOpen = new Set();   // open tiles are not remembered: everything starts collapsed
@@ -350,11 +367,34 @@ function lootTiles(wants, players, crestUps) {
     tile('Other', rowsOf(wants.filter(w => w.kind === 'mplus' || w.kind === 'other' || (!w.kind && !w.boss)), w => w.kind === 'mplus' ? 'M+: ' + w.where.replace(/^.*\((.*)\)$/, '$1') : (w.where || 'Other')), 'other');
 }
 
+/* By Boss & Item: every item each boss drops (Blizzard's dungeon journal), and under it everyone who wants it */
+let lootNeededOnly = store('apoLootNeeded', false);
+function lootByItem(wants) {
+  const loot = STATE.bossLoot || {}, norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const bosses = bossList().filter(b => loot[b] || wants.some(w => w.boss === b));
+  if (!bosses.length) return '<div class="card"><p class="empty">Boss loot tables load with the next refresh.</p></div>';
+  const raids = [...new Set(bosses.map(b => raidOf(b) || 'Other'))].sort(raidOrder);
+  const toggle = `<label class="hint loot-needed"><input type="checkbox" data-lootneeded="1"${lootNeededOnly ? ' checked' : ''}> Only items someone needs</label>`;
+  return raids.map((raid, ri) => {
+    const bs = bosses.filter(b => (raidOf(b) || 'Other') === raid);
+    return `<div class="card loot-raid"><div class="card-head"><h2>${esc(raid)}</h2>${ri === 0 ? toggle : ''}</div><div class="bi-grid">${bs.map(b => {
+      const ws = wants.filter(w => w.boss === b), items = (loot[b] || []).map(x => ({ n: x.n, id: x.id }));
+      ws.forEach(w => { if (!items.some(x => norm(x.n) === norm(w.item))) items.push({ n: w.item, id: 0, extra: true }); });   // tokens / items not in the journal
+      const rows = items.map(x => ({ x, who: ws.filter(w => norm(w.item) === norm(x.n)).sort((a, c) => c.strong - a.strong || c.best - a.best || a.c.name.localeCompare(c.c.name)) }))
+        .filter(r => !lootNeededOnly || r.who.length).sort((a, c) => c.who.length - a.who.length);
+      const need = rows.filter(r => r.who.length).length;
+      return `<div class="bi-boss${artOf(b) ? ' has-art' : ''}"${artStyle(b)}><div class="bi-head"><b>${esc(b)}</b><span class="hint">${need} of ${(loot[b] || []).length || items.length} items wanted</span></div>
+        ${rows.map(r => `<div class="bi-item${r.who.length ? ' need' : ''}"><div class="bi-name">${r.x.id ? `<a href="https://www.wowhead.com/item=${r.x.id}" target="_blank" rel="noopener">${esc(r.x.n)}</a>` : esc(r.x.n)}${r.who.length ? `<span class="bi-n">${r.who.length}</span>` : ''}</div>
+          ${r.who.length ? `<div class="bi-who">${r.who.map(w => `<span class="want${w.strong ? ' strong' : ''}">${nameHtml(w.c)}${tagsHtml(w)}${ownTag(w)}</span>`).join('')}</div>` : ''}</div>`).join('') || '<p class="hint" style="margin:6px 0">Nothing needed from this boss.</p>'}</div>`;
+    }).join('')}</div></div>`;
+  }).join('');
+}
+
 function lootHtml() {
   const { wants, skipped, crest } = lootWants();
   const players = [...new Set(wants.map(w => w.c))];
   $('loot-hint').textContent = `${players.length} raiders · ${wants.length} wanted items (one per item per raider) · ${wants.filter(w => w.strong).length} gold`;
-  $('loot-view').innerHTML = [['boss', 'By Boss'], ['player', 'By Player'], ['other', 'Crafting, Mythic+ & other']].map(([k, l]) => `<button type="button" class="chip${lootView === k ? ' on' : ''}" data-lootview="${k}">${l}</button>`).join('');
+  $('loot-view').innerHTML = [['boss', 'By Boss'], ['item', 'By Boss & Item'], ['player', 'By Player'], ['other', 'Crafting, Mythic+ & other']].map(([k, l]) => `<button type="button" class="chip${lootView === k ? ' on' : ''}" data-lootview="${k}">${l}</button>`).join('');
   const skippedHtml = skipped.length ? `<p class="hint" style="margin:10px 0 0">Not counted, in PvP gear: ${skipped.map(c => nameHtml(c)).join(' &middot; ')}</p>` : '';
   let body = '';
   const targets = new Map(players.map(c => [c, bonusTargets(wants.filter(w => w.c === c))]));
@@ -386,6 +426,8 @@ function lootHtml() {
         <div class="boss-grid">${list.map((x, i) => tileOf('b|' + raid + '|' + x.b.k, x.b.k === TRASH ? 'Trash drops' : x.b.k, x.b.k === TRASH ? raid : '', x.ws, i + 1)).join('')}</div></div>`;
     }).join('') || '<div class="card"><p class="empty">Nothing wanted from the raid yet.</p></div>';
     body += skippedHtml ? `<div class="card">${skippedHtml}</div>` : '';
+  } else if (lootView === 'item') {
+    body = lootByItem(wants) + (skippedHtml ? `<div class="card">${skippedHtml}</div>` : '');
   } else if (lootView === 'player') {
     // One tile per raider: totals and bonus roll picks; click for everything they need, grouped by boss
     const pOf = c => (STATE.roster || []).find(p => toonsOfP(p).includes(c));
@@ -619,7 +661,7 @@ async function officerPost(payload) {
   if (!out.ok) { if (/officer key/i.test(out.error)) { officerKey = ''; try { localStorage.removeItem('apoOfficerKey'); } catch (e) { /* */ } } throw new Error(out.error); }
   return out.data !== undefined ? out.data : out.message;
 }
-function paintLock() { $('lock').innerHTML = officerKey ? '&#128275; Officer mode' : '&#128274; Officer'; $('lock').classList.toggle('on', !!officerKey); }
+function paintLock() { if (!$('lock')) return; $('lock').innerHTML = officerKey ? '&#128275; Officer mode' : '&#128274; Officer'; $('lock').classList.toggle('on', !!officerKey); }
 
 /* ------------------------------------------------------------------ Guild tab */
 const rk = n => n ? '#' + Number(n).toLocaleString() : '-';
@@ -646,24 +688,37 @@ function guildHtml() {
     `<p class="hint" style="margin:8px 0 0">Warcraft Logs' API gives progress and speed ranks; its Execution rank is only on the website. ${wcl.id ? `<a href="https://www.warcraftlogs.com/guild/id/${wcl.id}" target="_blank" rel="noopener">Warcraft Logs guild page</a>` : ''}</p>`;
   const reps = (wcl && wcl.reports) || [];
   const dur = r => { const m = Math.round((r.end - r.start) / 60000); return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; };
-  $('guild-reports').innerHTML = reps.length ? `<table class="logs-table"><thead><tr><th>Date</th><th>Log</th><th>Zone</th><th>Length</th><th>Uploaded by</th></tr></thead><tbody>${reps.map(r =>
-    `<tr><td>${new Date(r.start).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}</td><td><a href="https://www.warcraftlogs.com/reports/${esc(r.code)}" target="_blank" rel="noopener">${esc(r.title || r.code)}</a></td><td>${esc(r.zone)}</td><td>${dur(r)}</td><td>${esc(r.owner)}</td></tr>`).join('')}</tbody></table>`
+  $('guild-reports').innerHTML = reps.length ? `<table class="logs-table"><thead><tr><th>Date</th><th>Log</th><th>Zone</th><th>Length</th><th>Uploaded by</th><th>WoWAnalyzer</th><th>Wipefest</th></tr></thead><tbody>${reps.map(r =>
+    `<tr><td>${new Date(r.start).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}</td><td><a href="https://www.warcraftlogs.com/reports/${esc(r.code)}" target="_blank" rel="noopener">${esc(r.title || r.code)}</a></td><td>${esc(r.zone)}</td><td>${dur(r)}</td><td>${esc(r.owner)}</td>
+      <td><a class="log-link wa" href="https://wowanalyzer.com/report/${esc(r.code)}" target="_blank" rel="noopener" data-tip="Open this log in WoWAnalyzer">Analyze</a></td>
+      <td><a class="log-link wf" href="https://www.wipefest.gg/report/${esc(r.code)}?gameVersion=warcraft-live" target="_blank" rel="noopener" data-tip="Open this log in Wipefest">Wipefest</a></td></tr>`).join('')}</tbody></table>`
     : `<p class="empty">${wcl && wcl.reportsError ? esc(wcl.reportsError) : 'No recent logs found.'}</p>`;
 }
 
 /* ------------------------------------------------------------------ Mythic+ tab */
+// Raider.io's own colours: take the colour Raider.io gave the nearest known score at or below this one
+function scoreColor(v) {
+  if (!v) return 'var(--muted)';
+  const known = [].concat(((STATE.top10 || {}).list || []).map(x => [x.score, x.color]),
+    (STATE.roster || []).flatMap(p => [p.main].concat(p.alts || [], p.extras || [])).filter(c => c && c.score && c.color).map(c => [c.score, c.color]))
+    .filter(x => x[1]).sort((a, b) => b[0] - a[0]);
+  const hit = known.find(x => x[0] <= v) || known[known.length - 1];
+  return hit ? hit[1] : '#fff';
+}
+const TEAM_COLORS = ['#4fd18b', '#5fa8ff', '#f0a24b', '#c47bff', '#ff6f91', '#3fd0d4', '#e6d35a', '#9bb0ff'];
+const teamColor = name => { const i = (STATE.teams || []).findIndex(t => t.name === name); return TEAM_COLORS[(i < 0 ? 0 : i) % TEAM_COLORS.length]; };
 function mplusHtml() {
   const t = STATE.top10;
-  $('top10').innerHTML = t && t.list && t.list.length ? `<table class="logs-table"><tbody>${t.list.map((x, i) =>
+  if ($('top10')) $('top10').innerHTML = t && t.list && t.list.length ? `<table class="logs-table"><tbody>${t.list.map((x, i) =>
     `<tr><td class="rk">${i + 1}</td><td>${nameHtml(x)} ${profileLinks(x.name, x.realm)}</td><td class="hint">${esc(x.spec || '')} ${esc(x.cls || '')}</td><td><b style="color:${esc(x.color || '#fff')}">${f1(x.score)}</b></td></tr>`).join('')}</tbody></table>`
     : `<p class="empty">${t && t.error ? esc(t.error) : 'Loads after the first refresh (once a day).'}</p>`;
   const teams = STATE.teams || [];
   const ranked = teams.map(tm => { const ms = tm.members.filter(m => !m.error); return { tm, avg: ms.length ? ms.reduce((a, m) => a + (m.score || 0), 0) / ms.length : 0, n: tm.members.length }; })
     .sort((a, b) => b.avg - a.avg);
   $('team-rank').innerHTML = ranked.length ? `<table class="logs-table"><thead><tr><th>#</th><th>Team</th><th>Avg main score</th><th>Players</th></tr></thead><tbody>${ranked.map((r, i) =>
-    `<tr><td class="rk">${i + 1}</td><td><a href="#mplus" data-team="${esc(r.tm.name)}"><b>${esc(r.tm.name)}</b></a></td><td><b>${r.avg ? r.avg.toFixed(1) : '-'}</b></td><td>${r.n}</td></tr>`).join('')}</tbody></table>`
+    `<tr><td class="rk">${i + 1}</td><td><span class="team-dot" style="background:${teamColor(r.tm.name)}"></span><a href="#mplus" data-team="${esc(r.tm.name)}"><b>${esc(r.tm.name)}</b></a></td><td><b style="color:${scoreColor(r.avg)}">${r.avg ? r.avg.toFixed(1) : '-'}</b></td><td>${r.n}</td></tr>`).join('')}</tbody></table>`
     : '<p class="empty">Add teams on the sheet\'s M+ Teams tab.</p>';
-  $('team-tiles').innerHTML = teams.map(teamTile).join('');
+  $('team-tiles').innerHTML = teams.map(tm => teamTile(tm).replace('class="team-tile', `style="--team:${teamColor(tm.name)}" class="team-tile`)).join('');
   const ot = teams.find(x => x.name === openTeam);
   $('team-panel').innerHTML = ot ? teamPanel(ot).replace(/<\/div>\s*$/, weekTogether(ot) + '</div>') : '';
 }
@@ -1252,16 +1307,29 @@ function tidyHeads() {
   });
 }
 
+function navRender(pendN) {
+  const path = navPath(tab), ids = path.map(n => n.id);
+  path.forEach((n, i) => { if (path[i + 1]) navLast[n.id] = path[i + 1].id; });
+  const cnt = pendN ? `<span class="off-count">${pendN}</span>` : '';
+  $('tabs').innerHTML = NAV.map(n => n.off && !officerKey
+    ? `<a href="#officer" class="off-tab" data-lock="1" data-goto="approvals">&#128274; Officer</a>`
+    : `<a href="#${n.id}" data-tab="${n.id}" class="${n.off ? 'off-tab' : ''}${ids.includes(n.id) ? ' on' : ''}">${n.off ? '&#128275; ' : ''}${esc(n.label)}${n.off ? cnt : ''}</a>`).join('');
+  const row = (list, extra) => list.map(k => `<a href="#${k.id}" data-tab="${k.id}" class="st-chip${k.kids ? ' grp' : ''}${ids.includes(k.id) ? ' on' : ''}">${esc(k.label)}${k.id === 'approvals' ? cnt : ''}${k.kids ? ' <span class="caret">&#9662;</span>' : ''}</a>`).join('') + (extra || '');
+  const l1 = path[0] && path[0].kids, l2 = path[1] && path[1].kids;
+  $('subtabs').innerHTML = l1 ? row(l1, path[0].off ? '<a href="#guild" class="st-chip lock-chip" data-lock="1">&#128274; Lock officer mode</a>' : '') : '';
+  $('subtabs').style.display = l1 ? '' : 'none';
+  $('subtabs2').innerHTML = l2 ? row(l2) : '';
+  $('subtabs2').style.display = l2 ? '' : 'none';
+  document.querySelectorAll('.tab').forEach(s => { s.style.display = s.id === 'tab-' + tab ? '' : 'none'; });
+}
+
 function render() {
   if (!STATE) return;
   guildLinks();
   // Officer tabs: hidden unless the officer key is entered
-  $('off-tabs').style.display = officerKey ? '' : 'none';
   if (!officerKey && OFF_TABS.includes(tab)) { tab = 'guild'; history.replaceState(null, '', '#guild'); }
   const pendN = OFF ? (OFF.requests || []).filter(r => r.status === 'Pending').length : (STATE.pendingRequests || 0);
-  $('appr-count').textContent = pendN ? ' ' + pendN : '';
-  document.querySelectorAll('.tab').forEach(s => { s.style.display = s.id === 'tab-' + tab ? '' : 'none'; });
-  document.querySelectorAll('#tabs a, .off-nav a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+  navRender(pendN);
   const rio = STATE.guild && STATE.guild.rio;
   const cur = rio && rio.raids ? rio.raids.find(r => /^tier-/.test(r.slug)) || rio.raids[0] : null;
   $('prog-line').innerHTML = cur ? `Progress ${progHtml(cur.progress.summary)} &middot; Raid team ${raidPlayers().length} players` : 'Raid &amp; guild tracker';
@@ -1297,6 +1365,7 @@ function render() {
   mplusHtml();
   if (typeof stratsRender === 'function') { stratsRender(); stratNotesTabRender(); }
   if (typeof housingRender === 'function') housingRender();
+  if (typeof revampRender === 'function') revampRender();
   tidyHeads();
 }
 
@@ -1307,11 +1376,12 @@ document.addEventListener('click', e => {
   if (jp) { const el = document.getElementById(jp.dataset.jump); if (el) { if (el.classList.contains('fold') && !foldOpen.has(el.id)) { foldOpen.add(el.id); render(); } document.getElementById(jp.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; }
   if (e.target.closest('[data-lock]')) {
     e.preventDefault();
+    const goto = e.target.closest('[data-lock]').dataset.goto;
     if (officerKey) { officerKey = ''; OFF = null; try { localStorage.removeItem('apoOfficerKey'); } catch (er) { /* */ } render(); return; }
     const k = prompt('Officer key (set in the sheet: Apotheosis > Set officer key):');
     if (!k || !k.trim()) return;
     officerKey = k.trim();
-    officerPost({ action: 'check' }).then(() => { try { localStorage.setItem('apoOfficerKey', officerKey); } catch (er) { /* */ } render(); loadOfficer(); })
+    officerPost({ action: 'check' }).then(() => { try { localStorage.setItem('apoOfficerKey', officerKey); } catch (er) { /* */ } if (goto) { tab = navLeaf(goto); history.replaceState(null, '', '#' + tab); } render(); loadOfficer(); })
       .catch(err => { officerKey = ''; alert(err.message); render(); });
     return;
   }
@@ -1430,7 +1500,7 @@ document.addEventListener('click', e => {
   const mp = e.target.closest('[data-mains]');
   if (mp) { mainsOpen = mp.dataset.mains !== 'close'; render(); return; }
   const tb = e.target.closest('[data-tab]');
-  if (tb) { e.preventDefault(); tab = tb.dataset.tab; history.replaceState(null, '', '#' + tab); render(); return; }
+  if (tb) { e.preventDefault(); tab = navLeaf(tb.dataset.tab); history.replaceState(null, '', '#' + tab); render(); return; }
   const rp = e.target.closest('[data-rpick]');
   if (rp) { const [pl, name] = rp.dataset.rpick.split('|'); rosterPick[pl] = name; save('apoRosterPick', rosterPick); render(); return; }
   const tg = e.target.closest('[data-apotoggle]');

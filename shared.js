@@ -162,8 +162,8 @@ function teamTile(t) {
   const done = ms.filter(m => m.score >= GOAL).length;
   return `<button type="button" class="team-tile${openTeam === t.name ? ' on' : ''}" data-team="${esc(t.name)}">
     <div class="tn">${esc(t.name)}</div><div class="td">${esc(t.day || '')}${t.day ? 's' : ''} &middot; ${t.members.length} players</div>
-    <div class="tstats"><span>Avg rating<b>${avg || '-'}</b></span><span>Team resilient<b>${res ? '+' + res : '-'}</b></span><span>At 3,600<b>${done} / ${ms.length}</b></span></div>
-    <div class="tmembers">${ms.map(m => `<span style="color:${classHex(m.cls)};display:inline-flex;align-items:center">${classIcon(m.cls, 'sm')}${esc(m.name)}</span>`).join('')}</div>
+    <div class="tstats"><span>Avg rating<b${typeof scoreColor === 'function' && avg ? ` style="color:${scoreColor(avg)}"` : ''}>${avg || '-'}</b></span><span>Team resilient<b>${res ? '+' + res : '-'}</b></span><span>At 3,600<b>${done} / ${ms.length}</b></span></div>
+    <div class="tmembers">${ms.map(m => `<span class="tm-m" style="color:${classHex(m.cls)};display:inline-flex;align-items:center">${classIcon(m.cls, 'sm')}${esc(m.name)}${m.score ? `<small class="tm-sc" style="color:${esc(m.color || '#ccc')}">${Math.round(m.score).toLocaleString()}</small>` : ''}</span>`).join('')}</div>
   </button>`;
 }
 
