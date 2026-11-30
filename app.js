@@ -1283,7 +1283,7 @@ function guildLinks() {
   const links = [
     ['warcraftlogs.com', 'Warcraft Logs', wclId ? `https://www.warcraftlogs.com/guild/id/${wclId}` : `https://www.warcraftlogs.com/guild/${region}/${realm}/${encodeURIComponent(name)}`],
     ['raider.io', 'Raider.io', (g.rio && g.rio.url) || `https://raider.io/guilds/${region}/${realm}/${encodeURIComponent(name)}`],
-    ['worldofwarcraft.blizzard.com', 'Armory', `https://worldofwarcraft.blizzard.com/en-us/guild/${region}/${realm}/${encodeURIComponent(name.toLowerCase())}`],
+    ['worldofwarcraft.blizzard.com', 'Armory', `https://worldofwarcraft.blizzard.com/en-us/worldsoul/${region}/armory/guild/${realm}/${encodeURIComponent(name.toLowerCase())}`],
     ['discord.com', 'Discord', g.discord || '']
   ].filter(l => l[2]);
   const rd = document.getElementById('rules-discord'); if (rd) { if (g.discord) rd.href = g.discord; else rd.removeAttribute('href'); }
