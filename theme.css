@@ -305,3 +305,4 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .cdr-t { font-weight: 800; min-width: 34px; color: #d9a24a; }
 .cdr-with { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted, #b9c7bd); }
 @media (max-width: 760px) { .cd-row { grid-template-columns: 1fr; } .cd-list { grid-column: 1; } .cd-axis { margin-left: 0; } .cd-raid-n { min-width: 0; width: 100%; } }
+.cd-list-tile { margin-top: 6px; }

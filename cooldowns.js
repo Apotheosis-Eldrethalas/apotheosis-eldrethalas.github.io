@@ -27,11 +27,12 @@ function cdRaiders() {
   return by;
 }
 
-function cdBar(f, dur, ph, sp) {
+function cdBar(f, dur, ph, sp, want) {
+  want = want || (k => k !== 'r');
   const W = v => Math.max(0, Math.min(100, v / dur * 100));
   const bands = (ph || []).map((x, i) => { const end = (ph[i + 1] || [dur])[0];
     return `<span class="cd-band" style="left:${W(x[0])}%;width:${W(end) - W(x[0])}%;background:${CD_PH_COL[i % CD_PH_COL.length]}"></span>`; }).join('');
-  const marks = Object.keys(f.cds).filter(id => (sp[id] || [])[4] !== 'r').map(id => (f.cds[id] || []).map((u, i) => { const s = sp[id] || ['Spell ' + id, '']; const w = s[3] ? Math.max(1.2, s[3] / dur * 100) : 1.2;
+  const marks = Object.keys(f.cds).filter(id => want((sp[id] || [])[4])).map(id => (f.cds[id] || []).map((u, i) => { const s = sp[id] || ['Spell ' + id, '']; const w = s[3] ? Math.max(1.2, s[3] / dur * 100) : 1.2;
     return `<span class="cd-mark" style="left:${W(u[0])}%" data-tip="${esc(`${s[0]} #${i + 1}: ${cdT(u[0])} (${cdPhaseName(u[1], ph)}, ${u[3]}% into the fight) · ${u[2]}% of top logs`)}"><span class="cd-dur" style="width:${w}cqw"></span>${cdIcon(s)}</span>`; }).join('')).join('');
   return `<div class="cd-bar">${bands}${marks}</div>`;
 }
@@ -42,7 +43,7 @@ function cdRow(r, f, dur, ph, sp) {
     return `<div class="cd-line">${cdIcon(s)}<b>${esc(s[0])}</b>${s[2] ? `<small>${Math.round(s[2] / 60 * 10) / 10 >= 1 ? (s[2] / 60) + ' min' : s[2] + 's'} cd</small>` : ''}
       <span class="cd-uses">${f.cds[id].map(u => `<span class="cd-use" data-tip="${esc(u[2] + '% of the top logs used it this many times')}">${cdT(u[0])} <em>${esc(cdPhaseName(u[1], ph))}</em></span>`).join('')}</span></div>`; }).join('');
   return `<div class="cd-row" style="--accent:${accentFor(r.cls)}">
-    <div class="cd-who">${classIcon(r.cls)}<div><b style="color:${classHex(r.cls)}">${esc(r.spec)} ${esc(r.cls)}</b><small>${r.who.map(w => esc(w.name)).join(', ')}</small></div><span class="hint">${f.n} logs</span></div>
+    <div class="cd-who">${classIcon(r.cls)}<div><b style="color:${classHex(r.cls)}">${esc(r.spec)} ${esc(r.cls)}</b></div><span class="hint">${f.n} logs</span></div>
     ${cdBar(f, dur, ph, sp)}
     <div class="cd-list">${list || '<p class="hint">No big cooldowns used by most top players.</p>'}</div></div>`;
 }
@@ -106,3 +107,25 @@ function cdRaidHtml(bossName) {
     <div class="cd-bar cdr-bar">${bands}${marks}</div>
     <div class="cdr-phases">${phases}</div></div>`;
 }
+
+/* Rotation tiles: this raider's spec cooldowns on one boss (healers also get their raid cooldowns) */
+const cdTileBoss = {};
+function cdPlayerHtml(x) {
+  const C = STATE.cooldowns; if (!C || !C.bosses || !x.entries.length) return '';
+  const me = x.entries[0].me, slug = cdSpecSlug(me.cls, me.spec), sp = C.spells[slug] || {};
+  const want = x.healer ? () => true : k => k !== 'r';
+  const list = C.bosses.filter(b => { const f = (C.fights || {})[slug + '|' + b.slug]; return f && f.n && Object.keys(f.cds).some(id => want((sp[id] || [])[4])); });
+  if (!list.length) return '';
+  const key = x.p.player, mine = list.find(b => cdNorm(b.name) === cdNorm(x.entries[0].boss));
+  const boss = list.find(b => b.slug === cdTileBoss[key]) || mine || list[0], f = C.fights[slug + '|' + boss.slug], ph = f.ph || [];
+  const ids = Object.keys(f.cds).filter(id => want((sp[id] || [])[4])).sort((a, b) => ((sp[b] || [])[2] || 0) - ((sp[a] || [])[2] || 0));
+  const chips = list.length > 1 ? `<div class="filters ro-bosses">${list.map(b => `<button type="button" class="chip${b === boss ? ' on' : ''}" data-cdtile="${esc(key + '|' + b.slug)}">${esc(b.name)}</button>`).join('')}</div>` : '';
+  return `<div class="sec-title" style="margin-top:12px"><span>Cooldowns</span><span class="hint">${esc(boss.name)} &middot; when the top Heroic ${esc(x.spec)}s use them (${f.n} logs, ~${cdT(f.dur)} kill)</span></div>${chips}
+    ${cdBar(f, f.dur, ph, sp, want)}
+    ${ph.length > 1 ? `<div class="cd-phases">${ph.map((p, i) => `<span><i style="background:${CD_PH_COL[i % CD_PH_COL.length].replace(/[\d.]+\)$/, '.5)')}"></i>${esc(cdPhaseName(p[1], ph))} <small>${cdT(p[0])}</small></span>`).join('')}</div>` : ''}
+    <div class="cd-list cd-list-tile">${ids.map(id => { const s = sp[id];
+      return `<div class="cd-line">${cdIcon(s)}<b>${esc(s[0])}</b>${s[2] ? `<small>${s[2] >= 60 ? s[2] / 60 + ' min' : s[2] + 's'} cd</small>` : ''}
+        <span class="cd-uses">${f.cds[id].map(u => `<span class="cd-use" data-tip="${esc(u[2] + '% of the top logs used it this many times')}">${cdT(u[0])} <em>${esc(cdPhaseName(u[1], ph))}</em></span>`).join('')}</span></div>`; }).join('')}</div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-cdtile]'); if (!b) return; e.stopPropagation();
+  const [k, slug] = b.dataset.cdtile.split('|'); cdTileBoss[k] = slug; if (typeof rotationRender === 'function') rotationRender(); });

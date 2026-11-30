@@ -1,4 +1,4 @@
-/* Raid > Informational > Rotational: like Kona's addon tuning, each raider's casts per minute per ability on the guild's
+/* Raid > Informational > Rotation: like Kona's addon tuning, each raider's casts per minute per ability on the guild's
    newest kill of each boss, against the top-ranked players of the same spec on that boss (Warcraft Logs).
    DPS / tanks: one match score + their opener vs the top players'. Healers: a Healing score (vs the top healing logs) and a
    Damage score (their damage spells vs the top damage logs of their spec), plus the top healers' damage filler.
@@ -193,7 +193,7 @@ function rotDetail(x) {
   const who = [...new Set(x.entries.filter(e => e.top).flatMap(e => e.top.who || []))].slice(0, 8);
   return `<div class="rot-more">
     <div class="sec-title"><span>What to work on</span><span class="hint">from your latest Heroic kills</span></div>${tips}
-    ${opener}${filler}${tables}
+    ${opener}${filler}${typeof cdPlayerHtml === 'function' ? cdPlayerHtml(x) : ''}${tables}
     <div class="sec-title" style="margin-top:12px"><span>Per boss</span></div><div class="rb-cols">${bosses}</div>
     ${who.length ? `<p class="hint" style="margin:8px 0 0">Compared with: ${who.map(esc).join(', ')} (top Heroic logs of your spec on each boss).</p>` : ''}</div>`;
 }
@@ -202,7 +202,7 @@ function rotationRender() {
   const el = document.getElementById('rot-body');
   if (!el || !STATE) return;
   const R = STATE.rotation;
-  const intro = `<div class="card"><div class="card-head"><h2>Rotational</h2><span class="hint">${R && R.fetched ? 'updated ' + new Date(R.fetched).toLocaleDateString([], { month: 'short', day: 'numeric' }) : ''}</span></div>
+  const intro = `<div class="card"><div class="card-head"><h2>Rotation</h2><span class="hint">${R && R.fetched ? 'updated ' + new Date(R.fetched).toLocaleDateString([], { month: 'short', day: 'numeric' }) : ''}</span></div>
     <p class="lead">Your casts per minute on the guild's latest Heroic kill of each boss, next to the <b>top-ranked players of your spec</b> on the same boss (Warcraft Logs). DPS and tanks also get the top players' <b>opener</b>. Healers get an <b>overall</b> score = <b>healing</b> (vs the top healers) + <b>damage</b> (vs the top damage logs of their spec), up to 100%: you can only heal what there is to heal, so damage in the downtime counts too. Click a raider for what to work on.</p>
     <p class="rot-disc"><b>This is a comparison guide, not a rulebook.</b> It shows how your casts line up with the top players', which can differ for good reasons (fight role, talents, mechanics). For any spell with a cooldown, the general rule is to use it as soon as it's ready unless you're saving it for a specific moment.
       <span class="info" data-tip="Match = how close your casts per minute are to the top players' across all your abilities.<br>Tips list the biggest differences: buttons you skip, under-use or over-use.<br>Fight length and mechanics change things, so treat it as a nudge, not a grade. For a deep dive open the log in WoWAnalyzer.">i</span></p>
