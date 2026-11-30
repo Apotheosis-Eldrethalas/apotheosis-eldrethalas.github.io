@@ -266,3 +266,42 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .ro-item .rot-ic { width: 22px; height: 22px; margin: 0; border-radius: 4px; }
 .ro-it-you { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; color: #d9a24a; font-size: 12px; font-weight: 700; }
 .rot-disc { margin: 6px 0 8px; padding: 8px 12px; border-left: 3px solid #d9a24a; background: rgba(217,138,28,.07); border-radius: 6px; font-size: 13px; color: var(--muted, #b9c7bd); }
+
+/* Cooldowns page + Raid cooldowns on strats */
+.cd-bosses { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.cd-raid { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cd-raid-n { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--g2); min-width: 170px; }
+.cd-phases { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 8px; font-size: 12px; }
+.cd-phases i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; }
+.cd-rows { position: relative; }
+.cd-axis { position: relative; height: 16px; margin-left: 230px; font-size: 11px; color: var(--muted, #8fa597); }
+.cd-axis span { position: absolute; transform: translateX(-50%); }
+.cd-axis span:first-child { transform: none; } .cd-axis span:last-child { transform: translateX(-100%); }
+.cd-row { display: grid; grid-template-columns: 220px 1fr; gap: 4px 10px; padding: 8px 0; border-top: 1px solid rgba(34,56,44,.6); }
+.cd-who { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.cd-who small { display: block; color: var(--muted, #8fa597); font-size: 11px; }
+.cd-who .hint { margin-left: auto; font-size: 11px; }
+.cd-bar { position: relative; height: 34px; border: 1px solid var(--line-2); border-radius: 8px; background: rgba(0,0,0,.25); overflow: hidden; container-type: inline-size; }
+.cd-band { position: absolute; top: 0; bottom: 0; border-right: 1px dashed rgba(255,255,255,.12); }
+.cd-band em { position: absolute; left: 4px; top: 2px; font-size: 10px; font-style: normal; color: rgba(255,255,255,.45); white-space: nowrap; }
+.cd-mark { position: absolute; top: 5px; transform: translateX(-12px); z-index: 1; }
+.cd-mark .cd-dur { position: absolute; left: 12px; top: 8px; height: 8px; background: rgba(217,162,74,.35); border-radius: 0 4px 4px 0; z-index: -1; }
+.cd-ic { width: 24px; height: 24px; border-radius: 5px; border: 1px solid rgba(0,0,0,.6); vertical-align: middle; }
+.cd-ic.sm { width: 18px; height: 18px; }
+.cd-list { grid-column: 2; display: flex; flex-direction: column; gap: 4px; }
+.cd-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.cd-line small { color: var(--muted, #8fa597); }
+.cd-uses { display: flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; }
+.cd-use { padding: 1px 7px; border: 1px solid var(--line-2); border-radius: 10px; font-size: 12px; font-weight: 700; }
+.cd-use em { font-style: normal; font-weight: 500; color: var(--muted, #8fa597); font-size: 11px; }
+.cdr-card .cdr-bar { height: 40px; margin: 8px 0 10px; }
+.cdr-have { display: inline-flex; align-items: center; gap: 5px; margin: 2px 10px 2px 0; color: var(--text, #e6efe9); font-weight: 600; }
+.cdr-have small { color: var(--muted, #8fa597); font-weight: 400; }
+.cdr-phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.cdr-ph { border: 1px solid var(--line-2); border-top: 3px solid var(--ph); border-radius: 8px; padding: 8px 10px; }
+.cdr-ph-h { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.cdr-ph ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.cdr-ph li { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+.cdr-t { font-weight: 800; min-width: 34px; color: #d9a24a; }
+.cdr-with { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted, #b9c7bd); }
+@media (max-width: 760px) { .cd-row { grid-template-columns: 1fr; } .cd-list { grid-column: 1; } .cd-axis { margin-left: 0; } .cd-raid-n { min-width: 0; width: 100%; } }

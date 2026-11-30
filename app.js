@@ -14,7 +14,7 @@ const NAV = [
   { id: 'raid', label: 'Raid', kids: [
     { id: 'roster', label: 'Roster' }, { id: 'rules', label: 'Raiding & Loot Rules' }, { id: 'strats', label: 'Raid Boss Strats' },
     { id: 'lootgrp', label: 'Loot', kids: [{ id: 'loot', label: 'Boss Priority' }, { id: 'priority', label: 'BiS Priority' }, { id: 'sims', label: 'Sims Priority' }] },
-    { id: 'info', label: 'Informational', kids: [{ id: 'vault', label: 'Great Vault' }, { id: 'talents', label: 'Talents Check' }, { id: 'rotation', label: 'Rotational' }] }] },
+    { id: 'info', label: 'Informational', kids: [{ id: 'vault', label: 'Great Vault' }, { id: 'talents', label: 'Talents Check' }, { id: 'rotation', label: 'Rotational' }, { id: 'cooldowns', label: 'Cooldowns' }] }] },
   { id: 'mythic', label: 'Mythic+', kids: [{ id: 'mguild', label: 'Guild' }, { id: 'mplus', label: 'Teams' }] },
   { id: 'housing', label: 'Housing' },
   { id: 'requests', label: 'Requests' },
@@ -1367,6 +1367,7 @@ function render() {
   if (typeof housingRender === 'function') housingRender();
   if (typeof revampRender === 'function') revampRender();
   if (typeof rotationRender === 'function') rotationRender();
+  if (typeof cooldownsRender === 'function') cooldownsRender();
   tidyHeads();
 }
 
