@@ -7,6 +7,7 @@ let cdBoss = store('apoCdBoss', '');
 const cdSpecSlug = (cls, spec) => String(cls || '').toLowerCase().replace(/[^a-z0-9]/g, '') + '-' + String(spec || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const cdT = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 /* Phase names: whole numbers are phases (P1, P2), anything in between is an intermission */
+const cdPhShort = n => { const m = String(n).match(/^(P\d+|Intermission(?:\s*\d+)?)/i); return m ? m[1] : n; };
 let cdNames = null;   // Warcraft Logs phase names for the boss being drawn: { id: [name, isIntermission] }
 const cdShortPh = n => String(n).replace(/^Stage\s+(One|Two|Three|Four|Five|\d+)\b:?\s*/i, (m, x) => 'P' + ({ one: 1, two: 2, three: 3, four: 4, five: 5 }[String(x).toLowerCase()] || x) + ' ').trim();
 function cdPhaseName(id, ph) {
@@ -44,7 +45,7 @@ function cdRow(r, f, dur, ph, sp) {
   const ids = Object.keys(f.cds).filter(id => (sp[id] || [])[4] !== 'r').sort((a, b) => ((sp[b] || [])[2] || 0) - ((sp[a] || [])[2] || 0));
   const list = ids.map(id => { const s = sp[id] || ['Spell ' + id, ''];
     return `<div class="cd-line">${cdIcon(s)}<b>${esc(s[0])}</b>${s[2] ? `<small>${Math.round(s[2] / 60 * 10) / 10 >= 1 ? (s[2] / 60) + ' min' : s[2] + 's'} cd</small>` : ''}
-      <span class="cd-uses">${f.cds[id].map(u => `<span class="cd-use" data-tip="${esc(u[2] + '% of the top logs used it this many times')}">${cdT(u[0])} <em>${esc(cdPhaseName(u[1], ph))}</em></span>`).join('')}</span></div>`; }).join('');
+      <span class="cd-uses">${f.cds[id].map(u => `<span class="cd-use" data-tip="${esc(cdPhaseName(u[1], ph) + ' · ' + u[2] + '% of the top logs used it this many times')}">${cdT(u[0])} <em>${esc(cdPhShort(cdPhaseName(u[1], ph)))}</em></span>`).join('')}</span></div>`; }).join('');
   return `<div class="cd-row" style="--accent:${accentFor(r.cls)}">
     <div class="cd-who">${classIcon(r.cls)}<div><b style="color:${classHex(r.cls)}">${esc(r.spec)} ${esc(r.cls)}</b></div><span class="hint">${f.n} logs</span></div>
     ${cdBar(f, dur, ph, sp)}
@@ -131,7 +132,7 @@ function cdPlayerHtml(x) {
     ${ph.length > 1 ? `<div class="cd-phases">${ph.map((p, i) => `<span><i style="background:${CD_PH_COL[i % CD_PH_COL.length].replace(/[\d.]+\)$/, '.5)')}"></i>${esc(cdPhaseName(p[1], ph))} <small>${cdT(p[0])}</small></span>`).join('')}</div>` : ''}
     <div class="cd-list cd-list-tile">${ids.map(id => { const s = sp[id];
       return `<div class="cd-line">${cdIcon(s)}<b>${esc(s[0])}</b>${s[2] ? `<small>${s[2] >= 60 ? s[2] / 60 + ' min' : s[2] + 's'} cd</small>` : ''}
-        <span class="cd-uses">${f.cds[id].map(u => `<span class="cd-use" data-tip="${esc(u[2] + '% of the top logs used it this many times')}">${cdT(u[0])} <em>${esc(cdPhaseName(u[1], ph))}</em></span>`).join('')}</span></div>`; }).join('')}</div>`;
+        <span class="cd-uses">${f.cds[id].map(u => `<span class="cd-use" data-tip="${esc(cdPhaseName(u[1], ph) + ' · ' + u[2] + '% of the top logs used it this many times')}">${cdT(u[0])} <em>${esc(cdPhShort(cdPhaseName(u[1], ph)))}</em></span>`).join('')}</span></div>`; }).join('')}</div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-cdtile]'); if (!b) return; e.stopPropagation();
   const [k, slug] = b.dataset.cdtile.split('|'); cdTileBoss[k] = slug; if (typeof rotationRender === 'function') rotationRender(); });
