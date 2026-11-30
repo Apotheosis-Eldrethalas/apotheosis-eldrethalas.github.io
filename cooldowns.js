@@ -7,7 +7,10 @@ let cdBoss = store('apoCdBoss', '');
 const cdSpecSlug = (cls, spec) => String(cls || '').toLowerCase().replace(/[^a-z0-9]/g, '') + '-' + String(spec || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const cdT = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
 /* Phase names: whole numbers are phases (P1, P2), anything in between is an intermission */
+let cdNames = null;   // Warcraft Logs phase names for the boss being drawn: { id: [name, isIntermission] }
+const cdShortPh = n => String(n).replace(/^Stage\s+(One|Two|Three|Four|Five|\d+)\b:?\s*/i, (m, x) => 'P' + ({ one: 1, two: 2, three: 3, four: 4, five: 5 }[String(x).toLowerCase()] || x) + ' ').trim();
 function cdPhaseName(id, ph) {
+  if (cdNames && cdNames[id]) return cdShortPh(cdNames[id][0]);
   if (Number.isInteger(id)) return 'P' + id;
   const ints = (ph || []).map(x => x[1]).filter(x => !Number.isInteger(x));
   const k = ints.indexOf(id);
@@ -58,6 +61,7 @@ function cooldownsRender() {
   if (!C || !C.bosses || !C.bosses.length) { el.innerHTML = intro + '<div class="card"><p class="empty">Loads after the next weekly read.</p></div>'; return; }
   const raids = []; C.bosses.forEach(b => { let r = raids.find(x => x.name === b.raid); if (!r) raids.push(r = { name: b.raid, bosses: [] }); r.bosses.push(b); });
   const boss = C.bosses.find(b => b.slug === cdBoss) || C.bosses[0];
+  cdNames = (C.phaseNames || {})[boss.slug] || null;
   const chips = raids.map(r => `<div class="cd-raid"><span class="cd-raid-n">${esc(r.name)}</span>${r.bosses.map(b => `<button type="button" class="chip${b === boss ? ' on' : ''}" data-cdboss="${esc(b.slug)}">${esc(b.name)}</button>`).join('')}</div>`).join('');
   const by = cdRaiders(), rows = [];
   Object.values(by).forEach(r => { const f = (C.fights || {})[r.slug + '|' + boss.slug], sp = C.spells[r.slug] || {};
@@ -82,6 +86,7 @@ const cdNorm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 function cdRaidHtml(bossName) {
   const C = STATE.cooldowns; if (!C || !C.bosses) return '';
   const boss = C.bosses.find(b => cdNorm(b.name) === cdNorm(bossName)); if (!boss) return '';
+  cdNames = (C.phaseNames || {})[boss.slug] || null;
   const by = cdRaiders(), bs = (C.bossSpells || {})[boss.slug] || {}, uses = [];
   let ph = [], phN = 0; const durs = [];
   Object.values(by).forEach(r => { const f = (C.fights || {})[r.slug + '|' + boss.slug], sp = C.spells[r.slug] || {};
@@ -118,6 +123,7 @@ function cdPlayerHtml(x) {
   if (!list.length) return '';
   const key = x.p.player, mine = list.find(b => cdNorm(b.name) === cdNorm(x.entries[0].boss));
   const boss = list.find(b => b.slug === cdTileBoss[key]) || mine || list[0], f = C.fights[slug + '|' + boss.slug], ph = f.ph || [];
+  cdNames = (C.phaseNames || {})[boss.slug] || null;
   const ids = Object.keys(f.cds).filter(id => want((sp[id] || [])[4])).sort((a, b) => ((sp[b] || [])[2] || 0) - ((sp[a] || [])[2] || 0));
   const chips = list.length > 1 ? `<div class="filters ro-bosses">${list.map(b => `<button type="button" class="chip${b === boss ? ' on' : ''}" data-cdtile="${esc(key + '|' + b.slug)}">${esc(b.name)}</button>`).join('')}</div>` : '';
   return `<div class="sec-title" style="margin-top:12px"><span>Cooldowns</span><span class="hint">${esc(boss.name)} &middot; when the top Heroic ${esc(x.spec)}s use them (${f.n} logs, ~${cdT(f.dur)} kill)</span></div>${chips}
