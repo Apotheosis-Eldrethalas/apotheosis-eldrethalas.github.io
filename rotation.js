@@ -3,7 +3,7 @@
    One tile per raider; open it for what to work on. Data: STATE.rotation = { fetched, left, kills, top, abil } (Apps Script refreshRotation). */
 let rotOpen = new Set(), rotRole = 'all';
 const rotPretty = s => String(s || '').replace(/([a-z])([A-Z])/g, '$1 $2');
-const rotIcon = g => { const a = ((STATE.rotation || {}).abil || {})[g]; return a && a[1] ? `<img class="rot-ic" src="${ICON_BASE}${esc(a[1])}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="rot-ic"></span>'; };
+const rotIcon = g => { const a = ((STATE.rotation || {}).abil || {})[g]; return a && a[1] ? `<img class="rot-ic" src="https://wow.zamimg.com/images/wow/icons/medium/${esc(a[1])}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="rot-ic"></span>'; };
 const rotName = g => (((STATE.rotation || {}).abil || {})[g] || ['Spell ' + g])[0];
 const rotF = v => v >= 10 ? v.toFixed(0) : v.toFixed(1);
 
