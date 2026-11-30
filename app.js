@@ -19,7 +19,7 @@ const NAV = [
   { id: 'housing', label: 'Housing' },
   { id: 'requests', label: 'Requests' },
   { id: 'officer', label: 'Officer', off: true, kids: [{ id: 'approvals', label: 'Approvals' }, { id: 'upload', label: 'Upload Sims' }, { id: 'attendance', label: 'Attendance' },
-    { id: 'performance', label: 'Performance' }, { id: 'stratnotes', label: 'Strat Notes' }] }];
+    { id: 'performance', label: 'Performance' }, { id: 'stratnotes', label: 'Strat Notes' }, { id: 'lootaddon', label: 'Loot addon' }] }];
 const navPath = id => { const walk = (list, path) => { for (const n of list) { const p = path.concat(n); if (n.id === id) return p; if (n.kids) { const r = walk(n.kids, p); if (r) return r; } } return null; };
   return walk(NAV, []) || []; };
 const navLast = {};
@@ -1397,6 +1397,7 @@ function render() {
   if (typeof revampRender === 'function') revampRender();
   if (typeof rotationRender === 'function') rotationRender();
   if (typeof cooldownsRender === 'function') cooldownsRender();
+  if (typeof lootAddonRender === 'function' && officerKey) lootAddonRender();
   tidyHeads();
 }
 
@@ -1511,7 +1512,7 @@ document.addEventListener('click', e => {
   if (tb2) { talBoss = tb2.dataset.talboss; save('apoTalBoss', talBoss); render(); return; }
   const cp = e.target.closest('[data-copy]');
   if (cp) { const code = cp.dataset.copy, done = () => { const t = cp.textContent; cp.textContent = 'Copied ✓'; setTimeout(() => { cp.textContent = t; }, 1500); };
-    (navigator.clipboard ? navigator.clipboard.writeText(code).then(done) : Promise.reject()).catch(() => prompt('Copy this talent string (Ctrl+C):', code)); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(code).then(done) : Promise.reject()).catch(() => prompt('Copy this (Ctrl+C):', code)); return; }
   const dt = e.target.closest('[data-droptoggle]');
   if (dt && !e.target.closest('a')) { const k = dt.dataset.droptoggle; dropOpen.has(k) ? dropOpen.delete(k) : dropOpen.add(k); render(); return; }
   const sv = e.target.closest('[data-simview]');

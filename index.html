@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="apo.css?v=69">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="theme.css?v=15">
+<link rel="stylesheet" href="theme.css?v=16">
 </head>
 <body>
 <div class="container">
@@ -106,6 +106,7 @@
   <section class="tab" id="tab-housing"><div id="housing-body"></div></section>
   <section class="tab" id="tab-strats"><div id="strats-body"></div></section>
   <section class="tab" id="tab-stratnotes"><div id="sn-body"></div></section>
+  <section class="tab" id="tab-lootaddon"><div id="la-body"></div></section>
 
   <section class="tab" id="tab-rules">
     <div class="rules-nav">
@@ -234,13 +235,13 @@
       <div class="table-wrap"><table class="logs-table rules-matrix">
         <thead><tr><th>Group</th><th>Character</th><th>Role</th><th>Super-Roll</th><th>Main-spec</th><th>Off-spec</th><th>Transmog</th></tr></thead>
         <tbody>
-          <tr class="g-core"><td rowspan="3"><b>Core</b></td><td rowspan="2">Primary</td><td>Main-spec</td><td class="p1">1</td><td class="p1">1</td><td class="p2">2</td><td rowspan="3" class="tm">Equippable 1<br>Non-equippable 2</td></tr>
+          <tr class="g-core"><td rowspan="3"><b>Core</b></td><td rowspan="2">Primary</td><td>Main-spec</td><td class="p1">1</td><td class="p1">1</td><td class="p2">2</td><td rowspan="7" class="tm">Everyone, any group:<br>Equippable 1<br>Non-equippable 2</td></tr>
           <tr class="g-core"><td><a data-jump="r-utility">Guild utility off-spec</a></td><td></td><td></td><td class="p1">1</td></tr>
           <tr class="g-core"><td>Secondary mains</td><td>Main-spec</td><td></td><td class="p1">1</td><td class="p2">2</td></tr>
-          <tr><td><b>Initiate</b></td><td>Player / character</td><td>Main-spec</td><td></td><td class="p2">2</td><td class="p2">2</td><td></td></tr>
-          <tr><td rowspan="3"><b>Casual</b></td><td>Alts</td><td>Coordinated</td><td></td><td class="p2">2</td><td class="p2">2</td><td></td></tr>
-          <tr><td>Farm</td><td>Damage</td><td></td><td class="p2">2</td><td class="p2">2</td><td></td></tr>
-          <tr><td>Friends &amp; family</td><td>Damage</td><td></td><td class="p2">2</td><td class="p2">2</td><td></td></tr>
+          <tr><td><b>Initiate</b></td><td>Player / character</td><td>Main-spec</td><td></td><td class="p2">2</td><td class="p2">2</td></tr>
+          <tr><td rowspan="3"><b>Casual</b></td><td>Alts</td><td>Coordinated</td><td></td><td class="p2">2</td><td class="p2">2</td></tr>
+          <tr><td>Farm</td><td>Damage</td><td></td><td class="p2">2</td><td class="p2">2</td></tr>
+          <tr><td>Friends &amp; family</td><td>Damage</td><td></td><td class="p2">2</td><td class="p2">2</td></tr>
           <tr class="roll-row"><td colspan="3">What to type in game</td><td>/roll 101</td><td>/roll 100 &middot; 99</td><td>/roll 50</td><td>/roll 25</td></tr>
         </tbody></table></div>
 
@@ -318,12 +319,13 @@
 </div>
 <div class="tip" id="tip"></div>
 <script src="shared.js?v=5"></script>
-<script src="app.js?v=80"></script>
+<script src="app.js?v=81"></script>
   <script src="strats.js?v=17"></script>
   <script src="housing.js?v=2"></script>
   <script src="revamp.js?v=4"></script>
   <script src="rotation.js?v=17"></script>
   <script src="priority.js?v=1"></script>
+  <script src="lootaddon.js?v=1"></script>
   <script src="cooldowns.js?v=8"></script>
 </body>
 </html>

@@ -326,3 +326,7 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .openq { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .openq a { padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 10px; font-size: 12px; font-weight: 600; }
 .rot-sec { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 8px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #b9c7bd; vertical-align: 2px; }
 .sec-ilvl-h { margin: 10px 0 4px; padding-top: 8px; border-top: 1px solid var(--line-2); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--g2); }
+.la-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.la-g { border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; } .la-g h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--g2); }
+.la-names { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+.la-text { width: 100%; font: 12px/1.4 ui-monospace, monospace; background: rgba(0,0,0,.3); color: inherit; border: 1px solid var(--line-2); border-radius: 6px; padding: 6px; }
