@@ -45,6 +45,7 @@ function rotPlayer(p) {
   if (healer) {
     const dmg = rotCompare(dl, dmgKeep);   // damage spells vs the top damage logs of the spec
     x.dmg = dmg;
+    x.overall = x.match == null && dmg.match == null ? null : Math.min(100, (x.match || 0) + (dmg.match || 0));   // healing + damage share of their time
     x.filler = dmg.rows.filter(r => r.t >= 0.3).sort((a, b) => b.t - a.t).slice(0, 5);   // the top damage healers' most-cast damage spells
     x.tips = rotTips(main1.rows, 0, 0, null, 'heal').concat(rotTips(dmg.rows, 0, 0, null, 'dmg')).sort((a, b) => b.w - a.w).slice(0, 5);
   } else {
@@ -88,7 +89,7 @@ function rotTile(x) {
   const head = x.tips.length ? x.tips.slice(0, 2).map(t => t.h).join(' · ') + (x.tips.length > 2 ? ` · +${x.tips.length - 2} more` : '') : (x.n ? 'Close to the top players' : 'Waiting for top-player numbers');
   const roleN = x.role === 'tanks' ? 'Tank' : x.healer ? 'Healer' : 'DPS';
   const badges = x.healer
-    ? `<span class="rot-role">Healer</span>${rotBadge(x.match, 'healing', 'Healing casts vs the top healing logs of your spec')}${rotBadge(x.dmg ? x.dmg.match : null, 'damage', 'Damage spells vs the top damage logs of your spec')}`
+    ? `<span class="rot-role">Healer</span>${rotBadge(x.overall, 'overall', 'Healing + damage together (up to 100%): healers split their time, healing when there is damage to heal and doing damage in the downtime')}<div class="rot-split"><span class="${rotMatchCls(x.match)}" data-tip="Healing casts vs the top healing logs of your spec">${x.match == null ? '&ndash;' : x.match + '%'} <small>heal</small></span><span class="${rotMatchCls(x.dmg ? x.dmg.match : null)}" data-tip="Damage spells vs the top damage logs of your spec">${x.dmg && x.dmg.match != null ? x.dmg.match + '%' : '&ndash;'} <small>dmg</small></span></div>`
     : rotBadge(x.match, 'match', "How close your casts per minute are to the top players' (100% = the same)");
   return `<div class="rot-tile${open ? ' open' : ''}" style="--accent:${accentFor(x.cls)}">
     <div class="rot-top" data-rotopen="${esc(key)}">${classIcon(x.cls)}<div class="rot-who"><span class="rot-n" style="color:${classHex(x.cls)}">${esc(x.name)}</span><small>${roleIcon(roleN)} ${esc(x.spec)}</small></div>
@@ -116,7 +117,7 @@ function rotDetail(x) {
     ? rotTable(x.list, 'Healing: casts per minute', `top healing ${x.spec} ${x.cls}s`) + (x.dmg ? rotTable(x.dmg.rows, 'Damage: casts per minute', `top damage ${x.spec} ${x.cls}s`) : '')
     : rotTable(x.list, 'Casts per minute', `top ${x.spec} ${x.cls} players`);
   const bosses = x.entries.map(e => { const one = (top, keep) => top ? rotCompare([{ e, top }], keep).match : null, m = one(e.top, x.healKeep), dm = x.healer ? one(e.dtop, x.dmgKeep) : null;
-    return `<span class="rot-boss"><b>${esc(e.boss)}</b> <span class="rot-mini ${rotMatchCls(m)}">${m == null ? 'no top data yet' : (x.healer ? 'heal ' : '') + m + '%'}</span>${x.healer && dm != null ? `<span class="rot-mini ${rotMatchCls(dm)}">dmg ${dm}%</span>` : ''}
+    return `<span class="rot-boss"><b>${esc(e.boss)}</b> ${x.healer && (m != null || dm != null) ? `<span class="rot-mini ${rotMatchCls(Math.min(100, (m || 0) + (dm || 0)))}">${Math.min(100, (m || 0) + (dm || 0))}%</span><span class="hint">heal ${m == null ? '–' : m + '%'} + dmg ${dm == null ? '–' : dm + '%'}</span>` : `<span class="rot-mini ${rotMatchCls(m)}">${m == null ? 'no top data yet' : m + '%'}</span>`}
       <a href="https://www.warcraftlogs.com/reports/${esc(e.k.code)}#fight=${e.k.fight}" target="_blank" rel="noopener">log</a> &middot; <a href="https://wowanalyzer.com/report/${esc(e.k.code)}/${e.k.fight}" target="_blank" rel="noopener">WoWAnalyzer</a></span>`; }).join('');
   const who = [...new Set(x.entries.filter(e => e.top).flatMap(e => e.top.who || []))].slice(0, 8);
   return `<div class="rot-more">
@@ -131,7 +132,7 @@ function rotationRender() {
   if (!el || !STATE) return;
   const R = STATE.rotation;
   const intro = `<div class="card"><div class="card-head"><h2>Rotational</h2><span class="hint">${R && R.fetched ? 'updated ' + new Date(R.fetched).toLocaleDateString([], { month: 'short', day: 'numeric' }) : ''}</span></div>
-    <p class="lead">Your casts per minute on the guild's latest Heroic kill of each boss, next to the <b>top-ranked players of your spec</b> on the same boss (Warcraft Logs). DPS and tanks also get the top players' <b>opener</b>. Healers get two scores: <b>healing</b> (vs the top healers) and <b>damage</b> (vs the top damage logs of their spec), because you can only heal what there is to heal. Click a raider for what to work on.
+    <p class="lead">Your casts per minute on the guild's latest Heroic kill of each boss, next to the <b>top-ranked players of your spec</b> on the same boss (Warcraft Logs). DPS and tanks also get the top players' <b>opener</b>. Healers get an <b>overall</b> score = <b>healing</b> (vs the top healers) + <b>damage</b> (vs the top damage logs of their spec), up to 100%: you can only heal what there is to heal, so damage in the downtime counts too. Click a raider for what to work on.
       <span class="info" data-tip="Match = how close your casts per minute are to the top players' across all your abilities.<br>Tips list the biggest differences: buttons you skip, under-use or over-use.<br>Fight length and mechanics change things, so treat it as a nudge, not a grade. For a deep dive open the log in WoWAnalyzer.">i</span></p>
     ${R && R.left ? `<p class="hint" style="margin:0">Still collecting top-player numbers for ${R.left} spec/boss pairs: more fills in over the next few minutes.</p>` : ''}
     <div class="filters" style="margin-top:10px">${[['all', 'Everyone'], ['tanks', 'Tanks'], ['healers', 'Healers'], ['dps', 'DPS']].map(([k, l]) => `<button type="button" class="chip${rotRole === k ? ' on' : ''}" data-rotrole="${k}">${l}</button>`).join('')}</div></div>`;

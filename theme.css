@@ -211,3 +211,6 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .rot-arrow { color: var(--muted); font-size: 16px; }
 .rot-fill { display: inline-flex; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 8px; border: 1px solid rgba(255,143,107,.35); background: rgba(255,143,107,.06); font-size: 13px; font-weight: 600; }
 .rot-fill small { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.rot-split { display: flex; flex-direction: column; gap: 2px; font-size: 12px; font-weight: 800; line-height: 1.1; }
+.rot-split small { font-weight: 600; color: var(--muted); text-transform: uppercase; font-size: 9.5px; letter-spacing: .05em; }
+.rot-split .good { color: #6fe39b; } .rot-split .ok { color: #f0c050; } .rot-split .low { color: #ff8f6b; }
