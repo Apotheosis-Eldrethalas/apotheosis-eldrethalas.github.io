@@ -20,10 +20,21 @@ function lootAddonLines() {
 function lootAddonRender() {
   const el = document.getElementById('la-body'); if (!el || !STATE) return;
   const lines = lootAddonLines(), by = g => lines.filter(x => x.g === g);
-  const text = '# Apotheosis roster for KonasAddon Rolling (' + new Date().toISOString().slice(0, 10) + ')\n' + lines.map(x => x.k + ':' + x.g).join('\n');
+  // Raidbots sim upgrades (best % per item over the guild's sims) and remaining BiS, only for characters on the list
+  const extra = [];
+  let nSim = 0, nBis = 0;
+  lines.forEach(x => {
+    const best = {};
+    (typeof simsOf === 'function' ? simsOf(x.t) : []).forEach(sm => (sm.rows || []).forEach(r => { if (r.id && r.pct > 0 && (best[r.id] == null || r.pct > best[r.id])) best[r.id] = r.pct; }));
+    const ids = Object.keys(best);
+    if (ids.length) { extra.push('@sim ' + x.k + ':' + ids.map(id => id + '=' + (Math.round(best[id] * 100) / 100)).join(',')); nSim++; }
+    const bis = ((x.t.bis && x.t.bis.need) || []).map(n => String(n.item || '').replace(/[|\r\n]/g, ' ').trim()).filter(Boolean);
+    if (bis.length) { extra.push('@bis ' + x.k + ':' + bis.join('|')); nBis++; }
+  });
+  const text = '# Apotheosis roster for KonasAddon Rolling (' + new Date().toISOString().slice(0, 10) + ')\n' + lines.map(x => x.k + ':' + x.g).join('\n') + (extra.length ? '\n' + extra.join('\n') : '');
   const LABEL = { primary: 'Core: primary mains', secondary: 'Core: secondary mains', initiate: 'Initiates', casual: 'Everyone else (Casual / alts)' };
-  el.innerHTML = `<div class="card"><div class="card-head"><h2>Loot addon import</h2><span class="hint">${lines.length} characters from the roster</span></div>
-    <p class="lead">For the loot master running <b>KonasAddon &rarr; Gargul / Rolling</b>. Copy this, then in game: <b>/kona</b> &rarr; Gargul / Rolling &rarr; <b>Import from the guild site</b> &rarr; paste &rarr; Accept. It tells the addon who is a primary main, secondary main, Initiate or anyone else, so rolls are ranked by the loot rules. Re-import after roster changes.</p>
+  el.innerHTML = `<div class="card"><div class="card-head"><h2>Loot addon import</h2><span class="hint">${lines.length} characters &middot; sims for ${nSim} &middot; BiS lists for ${nBis}</span></div>
+    <p class="lead">For the loot master running <b>KonasAddon &rarr; Gargul / Rolling</b>. Copy this, then in game: <b>/kona</b> &rarr; Gargul / Rolling &rarr; <b>Import from the guild site</b> &rarr; paste &rarr; Accept. It tells the addon who is a primary main, secondary main, Initiate or anyone else, so rolls are ranked by the loot rules. It also carries each character's <b>Raidbots sim %</b> per item and their <b>BiS list</b>, shown next to their roll. Re-import after roster changes or new sims.</p>
     <p><button type="button" class="rb-btn big" data-copy="${esc(text)}">Copy the import</button></p>
     <div class="la-groups">${['primary', 'secondary', 'initiate', 'casual'].map(g => `<div class="la-g"><h4>${LABEL[g]} <span class="hint">${by(g).length}</span></h4>
       <div class="la-names">${by(g).map(x => nameHtml(x.t)).join('') || '<span class="hint">none</span>'}</div></div>`).join('')}</div>
