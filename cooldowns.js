@@ -11,7 +11,8 @@ const cdPhShort = n => { const m = String(n).match(/^(P\d+|Intermission(?:\s*\d+
 let cdNames = null;   // Warcraft Logs phase names for the boss being drawn: { id: [name, isIntermission] }
 const cdShortPh = n => String(n).replace(/^Stage\s+(One|Two|Three|Four|Five|\d+)\b:?\s*/i, (m, x) => 'P' + ({ one: 1, two: 2, three: 3, four: 4, five: 5 }[String(x).toLowerCase()] || x) + ' ').trim();
 function cdPhaseName(id, ph) {
-  if (cdNames && cdNames[id]) return cdShortPh(cdNames[id][0]);
+  if (cdNames && cdNames[id]) { const n = cdShortPh(cdNames[id][0]);
+    return /^(P\d+|Intermission)/i.test(n) ? n : (cdNames[id][1] ? 'Intermission: ' : 'P' + id + ' ') + n; }
   if (Number.isInteger(id)) return 'P' + id;
   const ints = (ph || []).map(x => x[1]).filter(x => !Number.isInteger(x));
   const k = ints.indexOf(id);
