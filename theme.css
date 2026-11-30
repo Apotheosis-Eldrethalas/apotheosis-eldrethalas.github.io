@@ -140,3 +140,9 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .rot-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .rot-links a { padding: 7px 14px; border-radius: 8px; border: 1px solid #2a4a37; background: #0f1c15; text-decoration: none; font-weight: 600; }
 .rot-links a:hover { border-color: var(--g1); }
+@media (max-width: 640px) {
+  .brand { align-items: flex-start; gap: 12px; }
+  .brand-logo { width: 56px; height: 56px; border-radius: 14px; }
+  .topbar h1 { font-size: 28px; text-align: left; }
+  .main-tabs a { padding: 7px 13px; font-size: 13.5px; }
+}
