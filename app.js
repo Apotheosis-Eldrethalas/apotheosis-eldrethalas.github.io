@@ -850,12 +850,21 @@ const offNeed = () => `<div class="card"><p class="empty">${offErr ? 'Could not 
 
 /* Run panel (Upload Sims tab, officers): apply the guild setup, open every ready raider in Raidbots, see who is due */
 let openQueue = [];
+/* The queue is real links: Ctrl+click (or middle-click) opens each in a background tab and keeps you on this page */
 function openQueueMsg(lead) {
   const m = document.getElementById('openall-msg'); if (!m) return;
-  m.innerHTML = (lead ? lead + ' ' : '') + (openQueue.length
-    ? `<button type="button" class="rb-btn" data-opennext="1">Open next: ${esc(openQueue[0].name)} (${openQueue.length} left)</button> <span class="hint">or allow pop-ups for this site to open them all at once</span>`
-    : '');
+  const q = openQueue;
+  m.innerHTML = (lead ? lead + ' ' : '') + (q.length
+    ? `<a class="rb-btn" href="${rbUrl('droptimizer', q[0])}" target="_blank" rel="noopener" data-openq="${esc(q[0].name)}">Open next: ${esc(q[0].name)} (${q.length} left)</a>
+       <span class="hint"><b>Ctrl+click</b> (or middle-click) to open in the background and stay here.</span>
+       <div class="openq">${q.map(c => `<a href="${rbUrl('droptimizer', c)}" target="_blank" rel="noopener" data-openq="${esc(c.name)}">${esc(c.name)}</a>`).join('')}</div>`
+    : (lead ? '' : 'All opened.'));
 }
+function openQueueDone(a) {
+  const name = a.dataset.openq;
+  setTimeout(() => { openQueue = openQueue.filter(c => c.name !== name); openQueueMsg(''); }, 0);   // after the browser follows the link
+}
+document.addEventListener('auxclick', e => { const a = e.target.closest('[data-openq]'); if (a && e.button === 1) openQueueDone(a); });
 let uploadKind = store('apoUploadKind', 'drops');
 const readyToons = () => simPlayers().map(simStatus).filter(x => x.ok).map(x => x.c);
 function runPanel(kind) {
@@ -1405,12 +1414,7 @@ document.addEventListener('click', e => {
     openQueueMsg(list.length ? (left.length ? `Opened ${list.length - left.length}; your browser blocked the rest.` : `Opened ${list.length} tabs.`) : 'Everyone is up to date.');
     return;
   }
-  if (e.target.closest('[data-opennext]')) {
-    const c = openQueue.shift();
-    if (c) { const w = window.open(rbUrl('droptimizer', c), '_blank'); if (!w) openQueue.unshift(c); else { try { w.opener = null; } catch (er) { /* */ } } }
-    openQueueMsg(c ? `Opened ${esc(c.name)}.` : '');
-    return;
-  }
+  if (e.target.closest('[data-openq]')) { openQueueDone(e.target.closest('[data-openq]')); return; }
   const rc = e.target.closest('[data-rankchip]');
   if (rc) {
     const n = Number(rc.dataset.rankchip), cur = (rankOffLocal || offList(OFF.ranks.map.officer)).slice(), i = cur.indexOf(n);

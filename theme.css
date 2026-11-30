@@ -323,3 +323,4 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .rg-proc { border-left: 3px solid #d9a24a; } .rg-proc h4 { color: #e8b866; }
 .rg-fill { border-left: 3px solid #6c9be0; } .rg-fill h4 { color: #94b8ee; }
 @media (max-width: 760px) { .rg-grid { grid-template-columns: 1fr; } }
+.openq { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .openq a { padding: 2px 9px; border: 1px solid var(--line-2); border-radius: 10px; font-size: 12px; font-weight: 600; }
