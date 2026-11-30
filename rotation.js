@@ -108,6 +108,31 @@ function rotTile(x) {
     <div class="rot-head" data-rotopen="${esc(key)}">${x.tips.length ? `<span class="rot-dot ${x.tips[0].k}"></span>` : '<span class="rot-dot ok"></span>'}${esc(head)}<span class="hint"> &middot; ${x.n} boss${x.n === 1 ? '' : 'es'} compared</span></div>
     ${open ? rotDetail(x) : ''}</div>`;
 }
+/* Opener: the top players' first casts down the left, with a mark per spell (green = you pressed it at the same step,
+   orange = within 3 steps, red = not at all); your casts on the right, one per row stepping down like a timeline. */
+const rotOpBoss = {};
+function rotOpenerGrid(x) {
+  const both = x.entries.filter(e => e.top && e.top.op && e.top.op.length && e.me.op && e.me.op.length);
+  const anyTop = x.entries.filter(e => e.top && e.top.op && e.top.op.length);
+  if (!anyTop.length) return '';
+  const key = x.p.player, list = both.length ? both : anyTop;
+  const pick = list.find(e => e.boss === rotOpBoss[key]) || list[0];
+  const top = pick.top.op.slice(0, 10).map(String), mine = (pick.me.op || []).slice(0, 10).map(String);
+  const mark = (g, i) => { if (!mine.length) return '';
+    const at = mine.indexOf(g), near = mine.some((m, j) => m === g && Math.abs(j - i) <= 3);
+    return mine[i] === g ? '<b class="om ok" data-tip="Pressed at the same step">&#10003;</b>'
+      : near ? '<b class="om mid" data-tip="Pressed, but out of order">&#10003;</b>'
+      : at >= 0 ? '<b class="om mid" data-tip="Pressed, but much later">&#10003;</b>' : '<b class="om no" data-tip="Not pressed in your opener">&#10007;</b>'; };
+  const yourCls = (g, i) => top[i] === g ? 'ok' : top.indexOf(g) >= 0 ? 'mid' : 'no';
+  const rows = Math.max(top.length, mine.length);
+  const chips = list.length > 1 ? `<div class="filters ro-bosses">${list.map(e => `<button type="button" class="chip${e === pick ? ' on' : ''}" data-ropboss="${esc(key + '|' + e.boss)}">${esc(e.boss)}</button>`).join('')}</div>` : '';
+  return `<div class="sec-title" style="margin-top:12px"><span>Opener</span><span class="hint">${esc(pick.boss)} &middot; first ${top.length} casts of the pull</span></div>${chips}
+    <div class="ro-grid"><div class="ro-h">Top opener</div><div class="ro-h">Your opener</div>
+    ${Array.from({ length: rows }, (_, i) => `<div class="ro-top">${top[i] ? `<span class="ro-n">${i + 1}</span>${rotIcon(top[i])}<span class="ro-nm">${esc(rotName(top[i]))}</span>${mark(top[i], i)}` : ''}</div>
+      <div class="ro-you">${mine[i] ? `<span class="ro-cast ${yourCls(mine[i], i)}" style="margin-left:${Math.min(i, 9) * 18}px" data-tip="${esc('Your cast ' + (i + 1) + ': ' + rotName(mine[i]))}">${rotIcon(mine[i])}<span>${esc(rotName(mine[i]))}</span></span>` : ''}</div>`).join('')}</div>
+    ${mine.length ? '' : '<p class="hint">Your opener on this boss wasn\'t in the log.</p>'}
+    <p class="hint ro-key"><b class="om ok">&#10003;</b> same step <b class="om mid">&#10003;</b> out of order <b class="om no">&#10007;</b> not pressed</p>`;
+}
 function rotTable(rows, title, hint) {
   const shown = rows.filter(a => Math.max(a.m, a.t) >= 0.3).slice(0, 14), max = Math.max(1, ...shown.map(a => Math.max(a.m, a.t)));
   return `<div class="sec-title" style="margin-top:12px"><span>${title}</span><span class="hint"><span class="rb-key me"></span>you <span class="rb-key top"></span>${esc(hint)}</span></div>
@@ -118,23 +143,24 @@ function rotDetail(x) {
   const tips = !x.n ? '<p class="hint">The top players\' numbers for your spec aren\'t in yet: check back in a few minutes.</p>'
     : x.tips.length ? `<ul class="rot-tips">${x.tips.map(t => `<li class="${t.k}">${t.t}</li>`).join('')}</ul>` : '<p class="rot-good">Your casts line up with the top players. Keep it up!</p>';
   const op = x.opener;
-  const opener = op ? `<div class="sec-title" style="margin-top:12px"><span>Opener</span><span class="hint">top players' first casts on ${esc(op.boss)}${op.has ? ' &middot; &#10003; = you press it early in your pulls too' : ''}</span></div>
-      <div class="rot-op">${op.steps.map((s, i) => `<span class="rot-step${op.has ? (s.ok ? ' ok' : ' no') : ''}" data-tip="${esc((i + 1) + '. ' + rotName(s.g))}">${rotIcon(s.g)}<small>${i + 1}</small>${op.has ? `<b>${s.ok ? '&#10003;' : '&#10007;'}</b>` : ''}</span>`).join('<span class="rot-arrow">&rsaquo;</span>')}</div>
-      ${op.mine.length ? `<div class="rot-op mine"><span class="hint">Yours:</span>${op.mine.slice(0, 8).map(g => `<span class="rot-step" data-tip="${esc(rotName(g))}">${rotIcon(g)}</span>`).join('')}</div>` : ''}` : '';
+  const opener = op ? rotOpenerGrid(x) : '';
   const filler = x.healer && x.filler && x.filler.length ? `<div class="sec-title" style="margin-top:12px"><span>Damage between heals</span><span class="hint">what the top damage ${esc(x.spec)}s press most</span></div>
       <div class="rot-op">${x.filler.map(r => `<span class="rot-fill">${rotIcon(r.g)}${esc(rotName(r.g))} <small>${rotF(r.t)}/min</small></span>`).join('<span class="rot-arrow">&rsaquo;</span>')}</div>
       <p class="hint" style="margin:4px 0 0">When nobody needs healing, keep these going instead of standing idle (most used first).</p>` : '';
   const tables = x.healer
     ? rotTable(x.list, 'Healing: casts per minute', `top healing ${x.spec} ${x.cls}s`) + (x.dmg ? rotTable(x.dmg.rows, 'Damage: casts per minute', `top damage ${x.spec} ${x.cls}s`) : '')
     : rotTable(x.list, 'Casts per minute', `top ${x.spec} ${x.cls} players`);
-  const bosses = x.entries.map(e => { const one = (top, keep) => top ? rotCompare([{ e, top }], keep).match : null, m = one(e.top, x.healKeep), dm = x.healer ? one(e.dtop, x.dmgKeep) : null;
-    return `<span class="rot-boss"><b>${esc(e.boss)}</b> ${x.healer && (m != null || dm != null) ? `<span class="rot-mini ${rotMatchCls(Math.min(100, (m || 0) + (dm || 0)))}">${Math.min(100, (m || 0) + (dm || 0))}%</span><span class="hint">heal ${m == null ? '–' : m + '%'} + dmg ${dm == null ? '–' : dm + '%'}</span>` : `<span class="rot-mini ${rotMatchCls(m)}">${m == null ? 'no top data yet' : m + '%'}</span>`}
-      <a href="https://www.warcraftlogs.com/reports/${esc(e.k.code)}#fight=${e.k.fight}" target="_blank" rel="noopener">log</a> &middot; <a href="https://wowanalyzer.com/report/${esc(e.k.code)}/${e.k.fight}" target="_blank" rel="noopener">WoWAnalyzer</a></span>`; }).join('');
+  const bossRow = e => { const one = (top, keep) => top ? rotCompare([{ e, top }], keep).match : null, m = one(e.top, x.healKeep), dm = x.healer ? one(e.dtop, x.dmgKeep) : null;
+    const pct = x.healer && (m != null || dm != null) ? Math.min(100, (m || 0) + (dm || 0)) : m;
+    return `<div class="rb-row"><span class="rb-name">${esc(e.boss)}</span><span class="rot-mini ${rotMatchCls(pct)}"${x.healer && pct != null ? ` data-tip="heal ${m == null ? '-' : m + '%'} + dmg ${dm == null ? '-' : dm + '%'}"` : ''}>${pct == null ? '&ndash;' : pct + '%'}</span>
+      <a href="https://www.warcraftlogs.com/reports/${esc(e.k.code)}#fight=${e.k.fight}" target="_blank" rel="noopener">log</a><a href="https://wowanalyzer.com/report/${esc(e.k.code)}/${e.k.fight}" target="_blank" rel="noopener">WoWAnalyzer</a></div>`; };
+  const raidsOf = [...new Set(x.entries.map(e => raidOf(e.boss) || 'Other'))].sort(raidOrder);
+  const bosses = raidsOf.map(r => `<div class="rb-col"><div class="rb-raid">${esc(r)}</div>${x.entries.filter(e => (raidOf(e.boss) || 'Other') === r).sort((a, b) => bossIdx(a.boss) - bossIdx(b.boss)).map(bossRow).join('')}</div>`).join('');
   const who = [...new Set(x.entries.filter(e => e.top).flatMap(e => e.top.who || []))].slice(0, 8);
   return `<div class="rot-more">
     <div class="sec-title"><span>What to work on</span><span class="hint">from your latest Heroic kills</span></div>${tips}
     ${opener}${filler}${tables}
-    <div class="sec-title" style="margin-top:12px"><span>Per boss</span></div><div class="rot-bosses">${bosses}</div>
+    <div class="sec-title" style="margin-top:12px"><span>Per boss</span></div><div class="rb-cols">${bosses}</div>
     ${who.length ? `<p class="hint" style="margin:8px 0 0">Compared with: ${who.map(esc).join(', ')} (top Heroic logs of your spec on each boss).</p>` : ''}</div>`;
 }
 
@@ -159,6 +185,7 @@ function rotationRender() {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-rotopen]');
   if (t && !e.target.closest('a')) { const k = t.dataset.rotopen; rotOpen.has(k) ? rotOpen.delete(k) : rotOpen.add(k); rotationRender(); return; }
+  const ob = e.target.closest('[data-ropboss]'); if (ob) { const v = ob.dataset.ropboss, i = v.indexOf('|'); rotOpBoss[v.slice(0, i)] = v.slice(i + 1); rotationRender(); return; }
   const r = e.target.closest('[data-rotrole]'); if (r) { rotRole = r.dataset.rotrole; rotationRender(); }
 });
 if (typeof STATE !== 'undefined' && STATE) rotationRender();
