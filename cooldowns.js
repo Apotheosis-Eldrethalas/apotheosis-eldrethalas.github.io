@@ -24,10 +24,14 @@ const cdIcon = (sp, cls) => `<img class="cd-ic ${cls || ''}" src="https://wow.za
 /* Which raiders play which spec (the spec they logged most on the latest kills) */
 function cdRaiders() {
   const by = {};
+  const HEAL = /^(restoration|holy|discipline|mistweaver|preservation)$/i;
+  const add = (p, name, cls, spec, role) => { if (!cls || !spec) return; const s = cdSpecSlug(cls, spec);
+    const r = by[s] = by[s] || { slug: s, cls, spec, role, who: [] }; if (!r.who.some(w => w.p === p)) r.who.push({ p, name, cls }); };
   (typeof raidPlayers === 'function' ? raidPlayers() : []).forEach(p => {
-    const x = typeof rotPlayer === 'function' ? rotPlayer(p) : null; if (!x || !x.entries.length) return;
-    const me = x.entries[0].me, s = cdSpecSlug(me.cls, me.spec);
-    (by[s] = by[s] || { slug: s, cls: x.cls, spec: x.spec, role: x.role, who: [] }).who.push({ p, name: x.name, cls: x.cls });
+    const m = p.main || {};   // their main spec from the roster, plus the spec they logged on the latest kills if different
+    add(p, m.name, m.cls, m.spec, HEAL.test(String(m.spec).replace(/\s/g, '')) ? 'healers' : m.role === 'TANK' ? 'tanks' : 'dps');
+    const x = typeof rotPlayer === 'function' ? rotPlayer(p) : null;
+    if (x && x.entries.length) add(p, x.name, x.cls, x.spec, x.role);
   });
   return by;
 }
