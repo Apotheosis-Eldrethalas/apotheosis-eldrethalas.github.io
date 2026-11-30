@@ -36,7 +36,7 @@ function rotPlayer(p) {
 /* A few plain tips, biggest first */
 function rotTips(list, totM, totT, act) {
   const tips = [];
-  if (totT && totM < totT * 0.9) tips.push({ w: (totT - totM) * 1.5, k: 'abc', h: 'Press more buttons', t: `<b>Press more buttons.</b> You average ${rotF(totM)} casts a minute, top players ${rotF(totT)}${act != null && act < 92 ? ` (you were active ${act}% of the fight)` : ''}. Keep casting while you move and between mechanics.` });
+  if (totT && totM < totT * 0.85) tips.push({ w: (totT - totM) * 1.2, k: 'abc', h: 'Press more buttons', t: `<b>Press more buttons.</b> You average ${rotF(totM)} casts a minute, top players ${rotF(totT)}${act != null && act < 92 ? ` (you were active ${act}% of the fight)` : ''}. Keep casting while you move and between mechanics.` });
   list.forEach(x => { const nm = `${rotIcon(x.g)}<b>${esc(rotName(x.g))}</b>`;
     if (x.t >= 0.5 && x.m < 0.1) tips.push({ w: x.t * 1.2, k: 'miss', h: 'Not using ' + rotName(x.g), t: `${nm}: you didn't use it. Top players cast it <b>${rotF(x.t)}</b> times a minute (check your talents if you don't have it).` });
     else if (x.t >= 0.8 && x.m / x.t < 0.75) tips.push({ w: x.t - x.m, k: 'low', h: 'Use ' + rotName(x.g) + ' more', t: `${nm}: cast it more, <b>${rotF(x.m)}</b> vs <b>${rotF(x.t)}</b> a minute (about ${Math.round((x.t - x.m) * 5)} more in a 5-minute fight). If it has a cooldown, use it as soon as it's ready.` });
@@ -61,7 +61,7 @@ function rotDetail(x) {
   const tips = !x.n ? '<p class="hint">The top players\' numbers for your spec aren\'t in yet: check back in a few minutes.</p>'
     : x.tips.length ? `<ul class="rot-tips">${x.tips.map(t => `<li class="${t.k}">${t.t}</li>`).join('')}</ul>` : '<p class="rot-good">Your casts line up with the top players. Keep it up!</p>';
   const max = Math.max(1, ...x.list.map(a => Math.max(a.m, a.t)));
-  const rows = x.list.slice(0, 14).map(a => `<tr><td class="rot-ab">${rotIcon(a.g)}${esc(rotName(a.g))}</td><td class="r"><b>${rotF(a.m)}</b></td><td class="r hint">${rotF(a.t)}</td>
+  const rows = x.list.filter(a => Math.max(a.m, a.t) >= 0.3).slice(0, 14).map(a => `<tr><td class="rot-ab">${rotIcon(a.g)}${esc(rotName(a.g))}</td><td class="r"><b>${rotF(a.m)}</b></td><td class="r hint">${rotF(a.t)}</td>
     <td class="rot-bars"><span class="rb me" style="width:${(a.m / max * 100).toFixed(1)}%"></span><span class="rb top" style="width:${(a.t / max * 100).toFixed(1)}%"></span></td></tr>`).join('');
   const bosses = x.entries.map(e => { const top = e.top, mins = e.k.dur / 60000;
     let m = null; if (top) { const gs = new Set(Object.keys(e.me.c).concat(Object.keys(top.cpm))); let lo = 0, hi = 0;
