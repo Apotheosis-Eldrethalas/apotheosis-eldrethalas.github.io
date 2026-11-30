@@ -849,6 +849,13 @@ async function loadOfficer() {
 const offNeed = () => `<div class="card"><p class="empty">${offErr ? 'Could not load: ' + esc(offErr) : 'Loading officer data…'}</p></div>`;
 
 /* Run panel (Upload Sims tab, officers): apply the guild setup, open every ready raider in Raidbots, see who is due */
+let openQueue = [];
+function openQueueMsg(lead) {
+  const m = document.getElementById('openall-msg'); if (!m) return;
+  m.innerHTML = (lead ? lead + ' ' : '') + (openQueue.length
+    ? `<button type="button" class="rb-btn" data-opennext="1">Open next: ${esc(openQueue[0].name)} (${openQueue.length} left)</button> <span class="hint">or allow pop-ups for this site to open them all at once</span>`
+    : '');
+}
 let uploadKind = store('apoUploadKind', 'drops');
 const readyToons = () => simPlayers().map(simStatus).filter(x => x.ok).map(x => x.c);
 function runPanel(kind) {
@@ -1391,11 +1398,17 @@ document.addEventListener('click', e => {
   if (oa) {
     const kind = oa.dataset.openall, onlyStale = !!oa.dataset.stale;
     const list = simPlayers().map(simStatus).filter(x => x.ok).map(x => x.c).filter(c => !onlyStale || !simOf(c, kind) || ageDays(simOf(c, kind).date) > STALE_DAYS);
-    let blocked = 0;
-    list.forEach(c => { const w = window.open(rbUrl('droptimizer', c), '_blank'); if (!w) blocked++; else { try { w.opener = null; } catch (er) { /* */ } } });
-    const m = document.getElementById('openall-msg');
-    if (m) m.innerHTML = !list.length ? 'Everyone is up to date.' : blocked >= list.length - 1 && list.length > 1
-      ? `Your browser blocked the pop-ups: allow pop-ups for this site (icon at the right of the address bar), then click again.` : `Opened ${list.length} tabs.`;
+    const left = [];
+    list.forEach(c => { const w = window.open(rbUrl('droptimizer', c), '_blank'); if (!w) left.push(c); else { try { w.opener = null; } catch (er) { /* */ } } });
+    // Browsers allow one new tab per click unless pop-ups are allowed: the rest go in a queue, one click each
+    openQueue = left;
+    openQueueMsg(list.length ? (left.length ? `Opened ${list.length - left.length}; your browser blocked the rest.` : `Opened ${list.length} tabs.`) : 'Everyone is up to date.');
+    return;
+  }
+  if (e.target.closest('[data-opennext]')) {
+    const c = openQueue.shift();
+    if (c) { const w = window.open(rbUrl('droptimizer', c), '_blank'); if (!w) openQueue.unshift(c); else { try { w.opener = null; } catch (er) { /* */ } } }
+    openQueueMsg(c ? `Opened ${esc(c.name)}.` : '');
     return;
   }
   const rc = e.target.closest('[data-rankchip]');
