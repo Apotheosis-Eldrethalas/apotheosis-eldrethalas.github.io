@@ -1296,6 +1296,7 @@ function render() {
   guildHtml();
   mplusHtml();
   if (typeof stratsRender === 'function') { stratsRender(); stratNotesTabRender(); }
+  if (typeof housingRender === 'function') housingRender();
   tidyHeads();
 }
 

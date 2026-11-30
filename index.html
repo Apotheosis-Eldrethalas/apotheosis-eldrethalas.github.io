@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="favicon.png?v=1">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
 <link rel="stylesheet" href="app.css?v=1">
-<link rel="stylesheet" href="apo.css?v=68">
+<link rel="stylesheet" href="apo.css?v=69">
 </head>
 <body>
 <div class="container">
@@ -25,7 +25,7 @@
   </div>
   <div class="guild-links" id="guild-links"></div>
   <nav class="nav apo-tabs" id="tabs">
-    <a href="#guild" data-tab="guild">Guild</a><a href="#roster" data-tab="roster">Roster</a><a href="#loot" data-tab="loot">Loot Targets</a><a href="#priority" data-tab="priority">BiS Priority</a><a href="#sims" data-tab="sims">Sims Priority</a><a href="#talents" data-tab="talents">Talents Check</a><a href="#vault" data-tab="vault">Great Vault</a><a href="#mplus" data-tab="mplus">Mythic+</a><a href="#requests" data-tab="requests">Requests</a><a href="#strats" data-tab="strats">Raid Boss Strats</a><a href="#rules" data-tab="rules">Raiding &amp; Loot Rules</a>
+    <a href="#guild" data-tab="guild">Guild</a><a href="#roster" data-tab="roster">Roster</a><a href="#loot" data-tab="loot">Loot Targets</a><a href="#priority" data-tab="priority">BiS Priority</a><a href="#sims" data-tab="sims">Sims Priority</a><a href="#talents" data-tab="talents">Talents Check</a><a href="#vault" data-tab="vault">Great Vault</a><a href="#mplus" data-tab="mplus">Mythic+</a><a href="#requests" data-tab="requests">Requests</a><a href="#housing" data-tab="housing">Housing</a><a href="#strats" data-tab="strats">Raid Boss Strats</a><a href="#rules" data-tab="rules">Raiding &amp; Loot Rules</a>
   </nav>
 
   <section class="tab" id="tab-guild">
@@ -97,6 +97,7 @@
     <div class="req-grid" id="req-forms"></div>
   </section>
 
+  <section class="tab" id="tab-housing"><div id="housing-body"></div></section>
   <section class="tab" id="tab-strats"><div id="strats-body"></div></section>
   <section class="tab" id="tab-stratnotes"><div id="sn-body"></div></section>
 
@@ -139,7 +140,7 @@
     <div class="card" id="r-join"><div class="card-head"><h2>Joining &amp; the Initiate trial</h2></div>
       <p class="lead">We aren't formal; we'll talk you through the next steps.</p>
       <div class="rules-steps">
-        <div class="rstep"><b>1</b><div><h4>Send an Initiate request</h4><p>Fill out <b>Join the raid</b> on the <a href="#requests" data-tab="requests">Requests</a> tab with your character, class and spec.</p></div></div>
+        <div class="rstep"><b>1</b><div><h4>Send an Initiate request</h4><p>Fill out <b>Join the raid</b> on the <a href="#requests" data-tab="requests">Requests</a><a href="#housing" data-tab="housing">Housing</a> tab with your character, class and spec.</p></div></div>
         <div class="rstep"><b>2</b><div><h4>Let us know on Discord</h4><p>Drop a message in <b>raid_discussion</b> on <a id="rules-discord" href="#" target="_blank" rel="noopener">Discord</a> so an officer can approve it.</p></div></div>
         <div class="rstep"><b>3</b><div><h4>2-week Initiate trial</h4><p>All eyes will be on you. (JK, we aren't that bad.)</p></div></div>
         <div class="rstep"><b>4</b><div><h4>We pick your raid role</h4><p>During or after the trial: <b>Core</b>, <b>Casual / Farm</b>, or we part ways.</p></div></div>
@@ -312,7 +313,8 @@
 </div>
 <div class="tip" id="tip"></div>
 <script src="shared.js?v=2"></script>
-<script src="app.js?v=69"></script>
+<script src="app.js?v=70"></script>
   <script src="strats.js?v=16"></script>
+  <script src="housing.js?v=1"></script>
 </body>
 </html>
