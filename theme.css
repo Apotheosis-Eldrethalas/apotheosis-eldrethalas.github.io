@@ -306,3 +306,8 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .cdr-with { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted, #b9c7bd); }
 @media (max-width: 760px) { .cd-row { grid-template-columns: 1fr; } .cd-list { grid-column: 1; } .cd-axis { margin-left: 0; } .cd-raid-n { min-width: 0; width: 100%; } }
 .cd-list-tile { margin-top: 6px; }
+/* Rotation tiles: section titles that stand out */
+.rot-more .sec-title { margin: 18px 0 8px !important; padding: 7px 12px; border-left: 4px solid var(--accent, #4fbf7f); border-radius: 6px;
+  background: linear-gradient(90deg, rgba(79,191,127,.16), rgba(79,191,127,.02)); align-items: center; }
+.rot-more .sec-title > span:first-child { font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #e9f5ee; }
+.rot-more .sec-title:first-child { margin-top: 8px !important; }
