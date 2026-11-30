@@ -510,7 +510,7 @@ function simsHtml() {
   });
   const bars = Object.keys(byBoss).map(b => ({ b, who: byBoss[b].sort((x, y) => y.r.pct - x.r.pct), total: byBoss[b].reduce((a, x) => a + x.r.pct, 0) })).sort((a, b) => b.total - a.total);
   const simmed = team.filter(c => simOf(c, simKind)).length;
-  $('sim-chart-hint').textContent = `${SIM_KINDS[simKind]}${sizeOn() ? ' · ' + (simSize === 'major' ? 'Major' : 'Minor') + ' upgrades only' : ''} · ${simmed} of ${team.length} raiders · each bar = total % DPS the raid gains from that boss's best upgrades`;
+  $('sim-chart-hint').textContent = `${SIM_KINDS[simKind]}${sizeOn() ? ' (' + (simSize === 'major' ? 'Major' : 'Minor') + ' upgrades only)' : ''} · ${simmed} of ${team.length} raiders · each bar = total % DPS the raid gains from that boss's best upgrades`;
   const barList = list => { const max = list.length ? list[0].total : 1;
     return `<div class="bars">${list.map(x => `<div class="bar-row"><span class="bl">${esc(x.b)}</span>
       <div class="bt"><div class="bf" style="width:${(x.total / max * 100).toFixed(1)}%"></div><span class="bv">+${x.total.toFixed(2)}%</span></div>
