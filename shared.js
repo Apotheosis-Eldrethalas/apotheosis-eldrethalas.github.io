@@ -21,7 +21,7 @@ function profileLinks(name, realmSlug, region) {
   return `<span class="links">
     <a class="rio" href="https://raider.io/characters/${g}/${r}/${n}" target="_blank" rel="noopener" data-tip="Raider.io profile">${fav('raider.io', 'R')}</a>
     <a class="wcl" href="https://www.warcraftlogs.com/character/${g}/${r}/${nl}" target="_blank" rel="noopener" data-tip="Warcraft Logs">${fav('warcraftlogs.com', 'W')}</a>
-    <a class="arm" href="https://worldofwarcraft.blizzard.com/en-us/worldsoul/${g}/armory/character/${r}/${nl}" target="_blank" rel="noopener" data-tip="Blizzard Armory">${fav('worldofwarcraft.blizzard.com', 'A')}</a></span>`;
+    <a class="arm" href="https://worldofwarcraft.blizzard.com/en-us/worldsoul/${g}/armory/character/${r}/${nl}" target="_blank" rel="noopener noreferrer" data-tip="Blizzard Armory">${fav('worldofwarcraft.blizzard.com', 'A')}</a></span>`;
 }
 const pctColor = p => p == null ? '#666' : p >= 100 ? '#e5cc80' : p >= 99 ? '#e268a8' : p >= 95 ? '#ff8000' : p >= 75 ? '#a335ee' : p >= 50 ? '#0070ff' : p >= 25 ? '#1eff00' : '#888';
 const pctHtml = p => p == null ? '<span class="pct" style="color:#666">-</span>' : `<span class="pct" style="color:${pctColor(p)}">${Math.floor(p)}</span>`;

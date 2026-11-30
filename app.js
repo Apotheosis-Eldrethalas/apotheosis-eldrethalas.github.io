@@ -1287,7 +1287,7 @@ function guildLinks() {
     ['discord.com', 'Discord', g.discord || '']
   ].filter(l => l[2]);
   const rd = document.getElementById('rules-discord'); if (rd) { if (g.discord) rd.href = g.discord; else rd.removeAttribute('href'); }
-  $('guild-links').innerHTML = links.map(([d, l, u]) => `<a class="glink" href="${esc(u)}" target="_blank" rel="noopener">${fav(d, l[0])}<span>${l}</span></a>`).join('');
+  $('guild-links').innerHTML = links.map(([d, l, u]) => `<a class="glink" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${fav(d, l[0])}<span>${l}</span></a>`).join('');
 }
 
 /* ---------- Tidy-up helpers ---------- */

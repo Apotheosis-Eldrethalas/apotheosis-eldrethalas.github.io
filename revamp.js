@@ -36,7 +36,7 @@ function guildMembersHtml() {
     const ms = shown.filter(m => m.r === r).sort((a, b) => a.n.localeCompare(b.n));
     return `<div class="gm-group"><div class="gm-rank"><b>${esc(rankName(r))}</b><span class="hint">${ms.length}</span></div><div class="gm-list">${ms.map(m => {
       const base = m.n.split('-')[0], cls = GM_CLASS[m.c] || '';
-      return `<a class="gm-m" href="${armoryUrl(base, m.rl)}" target="_blank" rel="noopener" style="color:${classHex(cls)}" data-tip="${esc(m.n + (cls ? ' &middot; ' + cls : '') + ' &middot; ' + rankName(m.r) + '<br>Opens the Armory')}">${cls ? classIcon(cls, 'sm') : ''}${esc(m.n)}</a>`; }).join('')}</div></div>`;
+      return `<a class="gm-m" href="${armoryUrl(base, m.rl)}" target="_blank" rel="noopener noreferrer" style="color:${classHex(cls)}" data-tip="${esc(m.n + (cls ? ' &middot; ' + cls : '') + ' &middot; ' + rankName(m.r) + '<br>Opens the Armory')}">${cls ? classIcon(cls, 'sm') : ''}${esc(m.n)}</a>`; }).join('')}</div></div>`;
   }).join('');
   return chips + `<div id="gm-groups">${groups || '<p class="empty">Nobody matches.</p>'}</div>`;
 }
