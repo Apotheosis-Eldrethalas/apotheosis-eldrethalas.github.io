@@ -107,13 +107,18 @@ function secIlvlHtml() {
 function summaryHtml(toons) {
   const ok = toons.filter(t => !t.error);
   const sorted = ok.slice().sort((a, b) => (b.ilvl || 0) - (a.ilvl || 0)), top = ilvlAll ? sorted : sorted.slice(0, 5);
-  const issues = ok.map(t => {
+  const issueOf = t => {
     const bits = [];
     if ((t.missingEnchants || []).length) bits.push('Enchant: ' + t.missingEnchants.map(slotName).join(', '));
     if (t.gems && t.gems.empty) bits.push(t.gems.empty + ' empty socket' + (t.gems.empty > 1 ? 's' : ''));
     if (t.gems && !t.gems.diamond) bits.push('No Eversong Diamond');
     return bits.length ? { t, bits } : null;
-  }).filter(Boolean);
+  };
+  const issues = ok.map(issueOf).filter(Boolean);
+  const secAll = raidPlayers().flatMap(p => (p.alts || []).filter(a => a && !a.error && a.ilvl).map(a => ({ a, p })));
+  const secIss = secAll.map(({ a, p }) => { const x = issueOf(a); return x && { ...x, p }; }).filter(Boolean);
+  const secHtml = secAll.length ? `<div class="sec-ilvl-h">Secondary mains <span class="hint">${secIss.length} of ${secAll.length}</span></div>
+      ${secIss.length ? `<div class="issue-list">${secIss.map(x => `<div class="sum-row">${nameHtml(x.t)}<span class="hint">${esc(x.p.main.name)}'s</span><span class="r issue">${esc(x.bits.join(' · '))}</span></div>`).join('')}</div>` : '<p class="empty" style="color:var(--ok)">All secondary mains are enchanted and gemmed.</p>'}` : '';
   const roles = { Tank: 0, Healer: 0, DPS: 0 };
   ok.forEach(t => roles[ROLE(t)]++);
   const avg = ok.length ? ok.reduce((a, t) => a + (t.ilvl || 0), 0) / ok.length : 0;
@@ -123,7 +128,7 @@ function summaryHtml(toons) {
       ${sorted.length > 5 ? `<button type="button" class="toggle-btn" style="margin-top:8px" data-ilvlall="1">${ilvlAll ? 'Show top 5' : 'Show all ' + sorted.length}</button>` : ''}
       <div class="sum-roles"><span>Tanks <b>${roles.Tank}</b></span><span>Healers <b>${roles.Healer}</b></span><span>DPS <b>${roles.DPS}</b></span><span>Total <b>${ok.length}</b></span></div></div>
     <div class="card"><div class="card-head"><h2>Missing enchants &amp; gems</h2><span class="hint">${issues.length} of ${ok.length} players</span></div>
-      ${issues.length ? `<div class="issue-list">${issues.map(x => `<div class="sum-row">${nameHtml(x.t)}<span class="r issue">${esc(x.bits.join(' · '))}</span></div>`).join('')}</div>` : '<p class="empty" style="color:var(--ok)">Everyone is enchanted and gemmed.</p>'}</div>`;
+      ${issues.length ? `<div class="issue-list">${issues.map(x => `<div class="sum-row">${nameHtml(x.t)}<span class="r issue">${esc(x.bits.join(' · '))}</span></div>`).join('')}</div>` : '<p class="empty" style="color:var(--ok)">Everyone is enchanted and gemmed.</p>'}${secHtml}</div>`;
 }
 
 function bossBreakdown(toons) {
