@@ -20,6 +20,17 @@ const rotIcon = g => { const a = rotAbil(g); return a && a[1] ? `<img class="rot
 const rotName = g => (rotAbil(g) || ['Spell ' + g])[0];
 const rotF = v => v >= 10 ? v.toFixed(0) : v.toFixed(1);
 const rotLc = s => String(s || '').toLowerCase();
+/* Real button presses only: the cast events also log each hit of a spell (Fracture x3, Felblade x2) and procs like
+   Soul Fragment / Shattered Souls. A spell counts if it is in a casts table (what you actually press), or it's a potion. */
+let rotPressSrc = null, rotPressSet = new Set();
+function rotIsPress(g) {
+  const R = STATE.rotation || {};
+  if (rotPressSrc !== R) { rotPressSrc = R; rotPressSet = new Set();
+    Object.values(R.kills || {}).forEach(k => Object.values(k.players || {}).forEach(p => Object.keys(p.c || {}).forEach(x => rotPressSet.add(x))));
+    Object.values(R.top || {}).forEach(t => Object.keys(t.cpm || {}).forEach(x => rotPressSet.add(x))); }
+  return rotPressSet.has(String(g)) || /potion/i.test(rotName(g));
+}
+const rotOp = op => (op || []).map(String).filter(rotIsPress).slice(0, 10);
 
 /* Average casts per minute per ability over the kills that have top numbers; keep(guid) filters the abilities */
 function rotCompare(list, keep) {
@@ -70,12 +81,12 @@ function rotPlayer(p) {
 
 /* Opener: the top players' typical first casts (newest kill that has one) and whether this raider presses each spell early */
 function rotOpenerOf(mine) {
-  const withOp = mine.filter(e => e.top && e.top.op && e.top.op.length);
+  const withOp = mine.filter(e => e.top && rotOp(e.top.op).length);
   if (!withOp.length) return null;
-  const ref = withOp[0], steps = ref.top.op.slice(0, 8), ours = mine.filter(e => e.me.op && e.me.op.length);
-  const early = g => ours.length > 0 && ours.filter(e => e.me.op.map(String).indexOf(String(g)) >= 0).length * 2 >= ours.length;
+  const ref = withOp[0], steps = rotOp(ref.top.op).slice(0, 8), ours = mine.filter(e => rotOp(e.me.op).length);
+  const early = g => ours.length > 0 && ours.filter(e => rotOp(e.me.op).indexOf(String(g)) >= 0).length * 2 >= ours.length;
   const uniq = [...new Set(steps.map(String))];
-  return { boss: ref.boss, steps: steps.map(g => ({ g, ok: early(g) })), mine: ((ref.me.op && ref.me.op.length ? ref.me : (ours[0] || {}).me) || {}).op || [],
+  return { boss: ref.boss, steps: steps.map(g => ({ g, ok: early(g) })), mine: rotOp(((rotOp(ref.me.op).length ? ref.me : (ours[0] || {}).me) || {}).op),
     missing: ours.length ? uniq.filter(g => !early(g)) : [], has: ours.length };
 }
 
@@ -112,12 +123,12 @@ function rotTile(x) {
    orange = within 3 steps, red = not at all); your casts on the right, one per row stepping down like a timeline. */
 const rotOpBoss = {};
 function rotOpenerGrid(x) {
-  const both = x.entries.filter(e => e.top && e.top.op && e.top.op.length && e.me.op && e.me.op.length);
-  const anyTop = x.entries.filter(e => e.top && e.top.op && e.top.op.length);
+  const both = x.entries.filter(e => e.top && rotOp(e.top.op).length && rotOp(e.me.op).length);
+  const anyTop = x.entries.filter(e => e.top && rotOp(e.top.op).length);
   if (!anyTop.length) return '';
   const key = x.p.player, list = both.length ? both : anyTop;
   const pick = list.find(e => e.boss === rotOpBoss[key]) || list[0];
-  const top = pick.top.op.slice(0, 10).map(String), mine = (pick.me.op || []).slice(0, 10).map(String);
+  const top = rotOp(pick.top.op), mine = rotOp(pick.me.op);
   const mark = (g, i) => { if (!mine.length) return '';
     const at = mine.indexOf(g), near = mine.some((m, j) => m === g && Math.abs(j - i) <= 3);
     return mine[i] === g ? '<b class="om ok" data-tip="Pressed at the same step">&#10003;</b>'
@@ -126,7 +137,7 @@ function rotOpenerGrid(x) {
   const yourCls = (g, i) => top[i] === g ? 'ok' : top.indexOf(g) >= 0 ? 'mid' : 'no';
   const rows = Math.max(top.length, mine.length);
   const chips = list.length > 1 ? `<div class="filters ro-bosses">${list.map(e => `<button type="button" class="chip${e === pick ? ' on' : ''}" data-ropboss="${esc(key + '|' + e.boss)}">${esc(e.boss)}</button>`).join('')}</div>` : '';
-  return `<div class="sec-title" style="margin-top:12px"><span>Opener</span><span class="hint">${esc(pick.boss)} &middot; first ${top.length} casts of the pull</span></div>${chips}
+  return `<div class="sec-title" style="margin-top:12px"><span>Opener</span><span class="hint">${esc(pick.boss)} &middot; first ${top.length} button presses of the pull</span></div>${chips}
     <div class="ro-grid"><div class="ro-h">Top opener</div><div class="ro-h">Your opener</div>
     ${Array.from({ length: rows }, (_, i) => `<div class="ro-top">${top[i] ? `<span class="ro-n">${i + 1}</span>${rotIcon(top[i])}<span class="ro-nm">${esc(rotName(top[i]))}</span>${mark(top[i], i)}` : ''}</div>
       <div class="ro-you">${mine[i] ? `<span class="ro-cast ${yourCls(mine[i], i)}" style="margin-left:${Math.min(i, 9) * 18}px" data-tip="${esc('Your cast ' + (i + 1) + ': ' + rotName(mine[i]))}">${rotIcon(mine[i])}<span>${esc(rotName(mine[i]))}</span></span>` : ''}</div>`).join('')}</div>
