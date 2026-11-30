@@ -60,7 +60,9 @@ function abilLink(b, html) {
     return pre + `<span class="ab${abilPic(b, a.n) ? ' has-pic' : ''}" data-tip="${esc(abilTip(b, a))}">${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${name}</span>`; });
 }
 
-fetch('strats.json?v=8', { cache: 'no-cache' }).then(r => r.json()).then(j => { STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
+// Newest season first (and the default): Season 3, Season 2, Season 1 ...
+const seasonNum = s => { const m = (String(s.id || '') + ' ' + String(s.name || '')).match(/\d+/); return m ? Number(m[0]) : 0; };
+fetch('strats.json?v=8', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
   .catch(e => { stratErr = e.message; stratsRender(); });
 
 const stratAll = () => (STRATS ? STRATS.seasons : []).flatMap(s => s.raids.flatMap(r => r.bosses.map(b => ({ s, r, b }))));

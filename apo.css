@@ -584,3 +584,11 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .ach-pace.burn { --pc: #e5484d; } .ach-pace.hold { --pc: #f0c24b; } .ach-pace.slow { --pc: #f08a3c; }
 .pace-chip { display: inline-block; font-weight: 800; font-size: 12.5px; color: var(--pc); background: #1f2026; border: 1px solid var(--pc); border-radius: 999px; padding: 2px 10px; }
 .ach-pace p { margin: 7px 0 0; font-size: 13px; color: #ddd; line-height: 1.5; }
+
+/* Sims Priority: Major / Minor upgrade filter and the officer setting */
+.chip-sep { display: inline-block; width: 1px; height: 22px; background: #444; margin: 0 6px; vertical-align: middle; }
+.chip.size-major.on { border-color: #ff8000; color: #ffb066; }
+.chip.size-minor.on { border-color: #3987e5; color: #8fbdf5; }
+.tier-form { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #333; border-radius: 8px; background: rgba(255,255,255,.02); }
+.tier-form label { display: inline-flex; align-items: center; gap: 6px; color: #ccc; }
+.tier-form input[type=number] { flex: 0 0 auto; width: 80px; }

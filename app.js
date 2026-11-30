@@ -257,7 +257,12 @@ function priorityHtml() {
 
 /* ------------------------------------------------------------------ Loot Targets tab: BiS + Raidbots + manual entries in one list */
 let lootView = store('apoLootView', 'boss');
-const GOLD_PCT = 1;
+// Upgrade sizes from the sims (officers set them on the Upload Sims tab; stored on the sheet's Settings tab).
+// Major = at or above the Major %, Minor = at or above the Minor % and below Major. Major upgrades are also the "gold" items.
+const simCut = () => { const g = (STATE && STATE.guild) || {}, n = (v, d) => v === '' || v == null || isNaN(Number(v)) ? d : Number(v);
+  const major = n(g.simMajor, 1); return { major, minor: Math.min(n(g.simMinor, 0), major) }; };
+const simTier = pct => { const t = simCut(); return pct >= t.major ? 'major' : pct > 0 && pct >= t.minor ? 'minor' : 'small'; };
+const fmtCut = v => (Math.round(v * 100) / 100) + '%';
 const lootOpen = new Set();
 const SRC_TAG = { bis: 'BiS', sim: 'Sim', bonus: 'Bonus', wish: 'Wish' };
 const TRACKS = ['Explorer', 'Adventurer', 'Veteran', 'Champion', 'Hero', 'Myth'];
@@ -292,7 +297,7 @@ function lootWants() {
     // Already wearing it? Same track as the sim (or better) = upgrade it with crests, not a drop to chase.
     // A lower track (wearing Hero, the sim wants Myth) stays a drop target, noted on the chip.
     const own = {}; (c.tracks || []).forEach(t => { own[t.n.toLowerCase()] = t; });
-    Object.values(by).forEach(w => { w.n = Object.keys(w.src).length; w.strong = !!w.src.wish || (!!w.src.sim && w.pct >= GOLD_PCT); w.best = Math.max(w.pct, w.bonusPct);
+    Object.values(by).forEach(w => { w.n = Object.keys(w.src).length; w.strong = !!w.src.wish || (!!w.src.sim && simTier(w.pct) === 'major'); w.best = Math.max(w.pct, w.bonusPct);
       const o = own[String(w.item).toLowerCase()];
       if (o && (w.src.sim || w.src.bonus)) {
         const want = w.src.bonus ? 'Myth' : 'Hero';
@@ -429,6 +434,7 @@ const SIM_KINDS = { drops: 'Heroic drops (6/6)', bonus: 'Bonus rolls & vault' };
 const SIM_TABS = Object.assign({}, SIM_KINDS, { manual: 'Manual entry' });   // Raidbots kinds + hand-picked items
 let simKind = store('apoSimKind', 'drops');
 let simMsg = '';
+let tierMsg = '';
 let simView = store('apoSimView', 'player');
 let wishMsg = '';
 let setupMsg = '';   // Drops section: by player or by boss
@@ -443,7 +449,13 @@ const ageDays = d => { const t = Date.parse(String(d).replace(' ', 'T')); return
 const dateHtml = sim => { if (!sim) return '<span class="stale">never</span>'; const a = ageDays(sim.date);
   return `<span class="${a != null && a > STALE_DAYS ? 'stale' : 'fresh'}" data-tip="${a != null ? Math.floor(a) + ' days ago' : ''}${a > STALE_DAYS ? ': older than 2 weeks, run it again' : ''}">${esc(String(sim.date).slice(0, 10))}</span>`; };
 const pctTxt = v => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
-const pctCls = v => v >= 1 ? 'up2' : v > 0 ? 'up' : 'down';
+const pctCls = v => simTier(v) === 'major' ? 'up2' : v > 0 ? 'up' : 'down';
+// Sims Priority filter: all upgrades, only Major, or only Minor (not on the Manual entry tab, which has no sim %)
+let simSize = store('apoSimSize', 'all');
+const sizeOn = () => simKind !== 'manual' && simSize !== 'all';
+const sizeOk = pct => !sizeOn() || simTier(pct) === simSize;
+const SIZE_CHIPS = () => { const t = simCut(); return [['all', 'All upgrades', ''], ['major', 'Major', fmtCut(t.major) + '+'], ['minor', 'Minor', t.minor > 0 ? fmtCut(t.minor) + ' to ' + fmtCut(t.major) : 'under ' + fmtCut(t.major)]]; };
+const sizeChipsHtml = () => `<span class="chip-sep"></span>${SIZE_CHIPS().map(([k, l, h]) => `<button type="button" class="chip size-${k}${simSize === k ? ' on' : ''}" data-simsize="${k}">${l}${h ? ` <span class="hint">${h}</span>` : ''}</button>`).join('')}`;
 
 function simList(sim, n) {
   if (!sim) return '<p class="empty">No report imported yet.</p>';
@@ -493,12 +505,12 @@ function simsHtml() {
   const byBoss = {};
   team.forEach(c => { const sim = simOf(c, simKind); if (!sim) return;
     const bestPer = {};
-    sim.rows.filter(r => r.pct > 0 && r.boss).forEach(r => { const b = isTrashName(r.boss) ? TRASH : r.boss; if (!bestPer[b] || r.pct > bestPer[b].pct) bestPer[b] = r; });
+    sim.rows.filter(r => r.pct > 0 && r.boss && sizeOk(r.pct)).forEach(r => { const b = isTrashName(r.boss) ? TRASH : r.boss; if (!bestPer[b] || r.pct > bestPer[b].pct) bestPer[b] = r; });
     Object.keys(bestPer).forEach(b => { (byBoss[b] = byBoss[b] || []).push({ c, r: bestPer[b] }); });
   });
   const bars = Object.keys(byBoss).map(b => ({ b, who: byBoss[b].sort((x, y) => y.r.pct - x.r.pct), total: byBoss[b].reduce((a, x) => a + x.r.pct, 0) })).sort((a, b) => b.total - a.total);
   const simmed = team.filter(c => simOf(c, simKind)).length;
-  $('sim-chart-hint').textContent = `${SIM_KINDS[simKind]} · ${simmed} of ${team.length} raiders · each bar = total % DPS the raid gains from that boss's best upgrades`;
+  $('sim-chart-hint').textContent = `${SIM_KINDS[simKind]}${sizeOn() ? ' · ' + (simSize === 'major' ? 'Major' : 'Minor') + ' upgrades only' : ''} · ${simmed} of ${team.length} raiders · each bar = total % DPS the raid gains from that boss's best upgrades`;
   const barList = list => { const max = list.length ? list[0].total : 1;
     return `<div class="bars">${list.map(x => `<div class="bar-row"><span class="bl">${esc(x.b)}</span>
       <div class="bt"><div class="bf" style="width:${(x.total / max * 100).toFixed(1)}%"></div><span class="bv">+${x.total.toFixed(2)}%</span></div>
@@ -508,19 +520,19 @@ function simsHtml() {
       (dungBars.length ? `<div class="sec-title" style="margin-top:14px"><span>Dungeons (Mythic+)</span><span class="hint">from the bonus roll &amp; vault sim</span></div>${barList(dungBars)}` : '')
     : `<p class="empty">${simmed ? 'No upgrades in the imported reports.' : 'Import Droptimizer reports to fill this chart.'}</p>`;
   // Drops: by player or by boss (for the selected kind); healers' open wishlist items count under their boss
-  $('sim-view-chips').innerHTML = DROP_VIEWS.map(([k, l]) => `<button type="button" class="chip${simView === k ? ' on' : ''}" data-simview="${k}">${l}</button>`).join('');
+  $('sim-view-chips').innerHTML = DROP_VIEWS.map(([k, l]) => `<button type="button" class="chip${simView === k ? ' on' : ''}" data-simview="${k}">${l}</button>`).join('') + sizeChipsHtml();
   if (simView === 'boss') {
     const order = b => bossList().indexOf(b) + 1 || 99;
     const names = bars.map(x => x.b);
     $('sim-cards').innerHTML = names.length ? `<div class="sim-grid">${names.sort((a, b) => order(a) - order(b)).map(b => {
       const x = bars.find(y => y.b === b);
       const rows = [];
-      team.forEach(c => { const sim = simOf(c, simKind); if (!sim) return; sim.rows.filter(r => r.pct > 0 && r.boss === b).forEach(r => rows.push({ c, r })); });
+      team.forEach(c => { const sim = simOf(c, simKind); if (!sim) return; sim.rows.filter(r => r.pct > 0 && r.boss === b && sizeOk(r.pct)).forEach(r => rows.push({ c, r })); });
       rows.sort((a, c2) => c2.r.pct - a.r.pct);
       return `<div class="char sim-card"><div class="name-row"><span class="char-name">${esc(b)}</span><span class="hint" style="margin-left:auto">${x ? `${x.who.length} simmed &middot; best total <b class="sp up2">+${x.total.toFixed(2)}%</b>` : ''}</span></div>
         <div class="sim-rows">${rows.map(({ c, r }) => `<div class="sim-row boss-row"><span>${nameHtml(c)}</span><span class="sn"><span class="si" data-tip="${esc(r.item)}${r.ilvl ? ' (' + r.ilvl + ')' : ''}">${esc(r.item)}</span><span class="hint sb">${esc(slotLabel(r.slot))}${r.ilvl ? ' &middot; ' + r.ilvl : ''}</span></span>
           <b class="sp ${pctCls(r.pct)}" data-tip="${r.dps > 0 ? '+' : ''}${Math.round(r.dps).toLocaleString()} DPS">${pctTxt(r.pct)}</b></div>`).join('')}</div></div>`; }).join('')}</div>`
-      : `<p class="empty">No upgrades imported for ${esc(SIM_KINDS[simKind])} yet.</p>`;
+      : `<p class="empty">${sizeOn() ? 'No ' + simSize + ' upgrades' : 'No upgrades imported'} for ${esc(SIM_KINDS[simKind])}${sizeOn() ? '' : ' yet'}.</p>`;
     return;
   }
   $('sim-cards').innerHTML = dropCardsHtml();
@@ -534,8 +546,8 @@ const bucketOf = p => { const s2 = playerSection(p); return s2 === 'Tanks' || s2
 function dropItems(c) {
   const out = [];
   [['drops', 'sim'], ['bonus', 'bonus']].forEach(([kind, src]) => { const sim = simOf(c, kind);
-    if (sim) sim.rows.filter(r => r.pct > 0).forEach(r => out.push({ src, item: r.item, slot: slotLabel(r.slot), boss: bossOfSrc(r.boss) || r.boss || 'Other', pct: r.pct, dps: r.dps, ilvl: r.ilvl })); });
-  wishOf(c).forEach(w => out.push({ src: 'wish', item: w.item, slot: w.slot || '', boss: w.boss || 'Other', have: w.have, note: w.note, added: w.added, w }));
+    if (sim) sim.rows.filter(r => r.pct > 0 && sizeOk(r.pct)).forEach(r => out.push({ src, item: r.item, slot: slotLabel(r.slot), boss: bossOfSrc(r.boss) || r.boss || 'Other', pct: r.pct, dps: r.dps, ilvl: r.ilvl })); });
+  if (!sizeOn()) wishOf(c).forEach(w => out.push({ src: 'wish', item: w.item, slot: w.slot || '', boss: w.boss || 'Other', have: w.have, note: w.note, added: w.added, w }));
   return out;
 }
 function dropCard(p, st) {
@@ -835,7 +847,14 @@ function uploadHtml() {
     `<button type="button" class="sim-tab${uploadKind === 'manual' ? ' on' : ''}" data-uploadkind="manual"><span>Manual entry <span class="st-ic">${roleIcon('Healer')}</span></span><span class="hint">${(STATE.wishlist || []).filter(w => !w.have).length} wanted</span></button>`;
   if (uploadKind === 'manual') $('upload-run').innerHTML = manualForm(); else runPanel(uploadKind);
   // Import (officers): the kind is worked out from the report's settings
-  $('sim-import').innerHTML = `<div class="card-head"><h2>Import reports</h2><span class="hint">${officerKey ? 'officer mode' : 'officers: click the lock button to import'}</span></div>
+  const cut = simCut();
+  const tiersHtml = officerKey
+    ? `<form class="sim-form tier-form" id="tier-form"><span><b>Upgrade sizes</b> <span class="hint">(% DPS from the sims)</span></span>
+        <label>Major at <input id="tier-major" type="number" step="0.05" min="0" value="${cut.major}"> % or more</label>
+        <label>Minor at <input id="tier-minor" type="number" step="0.05" min="0" value="${cut.minor}"> % or more</label>
+        <button type="submit" class="toggle-btn" id="tier-go">Save</button><span class="hint" id="tier-msg">${esc(tierMsg)}</span></form>`
+    : `<p class="hint">Upgrade sizes: <b>Major</b> ${fmtCut(cut.major)} or more &middot; <b>Minor</b> ${cut.minor > 0 ? fmtCut(cut.minor) + ' to ' + fmtCut(cut.major) : 'under ' + fmtCut(cut.major)} (officers set these here).</p>`;
+  $('sim-import').innerHTML = `<div class="card-head"><h2>Import reports</h2><span class="hint">${officerKey ? 'officer mode' : 'officers: click the lock button to import'}</span></div>${tiersHtml}
     ${officerKey ? `<form class="sim-form" id="sim-form"><textarea id="sim-url" rows="3" placeholder="Paste one or more Raidbots report links (one per line)" required></textarea>
       <select id="sim-kindsel"><option value="auto" selected>Auto-detect (matches the guild setups)</option>${Object.keys(SIM_KINDS).map(k => `<option value="${k}">Import as ${SIM_KINDS[k]}</option>`).join('')}</select>
       <button type="submit" class="toggle-btn" id="sim-go">Import</button></form><div class="hint" id="sim-msg" style="margin-top:6px;white-space:pre-line">${esc(simMsg)}</div>`
@@ -1396,6 +1415,8 @@ document.addEventListener('click', e => {
   if (sv) { simView = sv.dataset.simview; save('apoSimView', simView); render(); return; }
   const uk = e.target.closest('[data-uploadkind]');
   if (uk) { setupMsg = ''; uploadKind = uk.dataset.uploadkind; save('apoUploadKind', uploadKind); render(); return; }
+  const ss = e.target.closest('[data-simsize]');
+  if (ss) { simSize = ss.dataset.simsize; save('apoSimSize', simSize); render(); return; }
   const sk = e.target.closest('[data-simkind]');
   if (sk) { setupMsg = ''; simKind = sk.dataset.simkind; save('apoSimKind', simKind); render(); return; }
   const sd = e.target.closest('[data-simdel]');
@@ -1488,6 +1509,17 @@ document.addEventListener('submit', e => {
     officerPost({ action: 'setSetup', kind: e.target.dataset.kind, url })
       .then(msg => { setupMsg = '✓ ' + msg; return load(); }).catch(err => { setupMsg = 'Not saved: ' + err.message; render(); })
       .finally(() => { const b = document.getElementById('setup-go'); if (b) b.disabled = false; });
+    return;
+  }
+  if (e.target.id === 'tier-form') {
+    e.preventDefault();
+    const major = $('tier-major').value, minor = $('tier-minor').value;
+    if (major === '' || minor === '' || Number(minor) > Number(major)) { $('tier-msg').textContent = 'Enter both numbers; Minor has to be lower than Major.'; return; }
+    $('tier-go').disabled = true; $('tier-msg').textContent = 'Saving…';
+    officerPost({ action: 'setSimTiers', major: Number(major), minor: Number(minor) })
+      .then(msg => { tierMsg = '✓ ' + msg; return load(); })
+      .catch(err => { tierMsg = 'Not saved: ' + err.message; render(); })
+      .finally(() => { const b = document.getElementById('tier-go'); if (b) b.disabled = false; });
     return;
   }
   if (e.target.id !== 'sim-form') return;
