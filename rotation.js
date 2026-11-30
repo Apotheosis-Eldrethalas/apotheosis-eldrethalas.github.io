@@ -5,8 +5,19 @@
    One tile per raider; open it for what to work on. Data: STATE.rotation = { fetched, left, kills, top, abil } (Apps Script refreshRotation). */
 let rotOpen = new Set(), rotRole = 'all';
 const rotPretty = s => String(s || '').replace(/([a-z])([A-Z])/g, '$1 $2');
-const rotIcon = g => { const a = ((STATE.rotation || {}).abil || {})[g]; return a && a[1] ? `<img class="rot-ic" src="https://wow.zamimg.com/images/wow/icons/medium/${esc(a[1])}" alt="" onerror="this.style.visibility='hidden'">` : '<span class="rot-ic"></span>'; };
-const rotName = g => (((STATE.rotation || {}).abil || {})[g] || ['Spell ' + g])[0];
+// Spell names / icons: from the logs, else looked up on Wowhead (opener casts can use a different spell id than the casts table)
+let rotWH = (() => { try { return JSON.parse(localStorage.getItem('apoRotWH') || '{}'); } catch (e) { return {}; } })();
+const rotWHq = new Set(); let rotWHt = null;
+function rotLookup(g) {
+  if (rotWH[g] || rotWHq.has(g) || !/^\d+$/.test(String(g))) return;
+  rotWHq.add(g);
+  fetch('https://nether.wowhead.com/tooltip/spell/' + g + '?dataEnv=1&locale=0').then(r => r.ok ? r.json() : null).then(j => {
+    if (j && j.name) rotWH[g] = [j.name, j.icon ? j.icon + '.jpg' : ''];
+  }).catch(() => {}).finally(() => { clearTimeout(rotWHt); rotWHt = setTimeout(() => { try { localStorage.setItem('apoRotWH', JSON.stringify(rotWH)); } catch (e) { /* full */ } rotationRender(); }, 300); });
+}
+const rotAbil = g => { const a = ((STATE.rotation || {}).abil || {})[g]; if (a && a[0]) return a; if (rotWH[g]) return rotWH[g]; rotLookup(g); return null; };
+const rotIcon = g => { const a = rotAbil(g); return a && a[1] ? `<img class="rot-ic" src="https://wow.zamimg.com/images/wow/icons/medium/${esc(a[1])}" alt="" onerror="this.style.visibility='hidden'">` : '<span class="rot-ic"></span>'; };
+const rotName = g => (rotAbil(g) || ['Spell ' + g])[0];
 const rotF = v => v >= 10 ? v.toFixed(0) : v.toFixed(1);
 const rotLc = s => String(s || '').toLowerCase();
 
