@@ -1,78 +1,126 @@
 /* Raid > Informational > Rotational: like Kona's addon tuning, each raider's casts per minute per ability on the guild's
    newest kill of each boss, against the top-ranked players of the same spec on that boss (Warcraft Logs).
+   DPS / tanks: one match score + their opener vs the top players'. Healers: a Healing score (vs the top healing logs) and a
+   Damage score (their damage spells vs the top damage logs of their spec), plus the top healers' damage filler.
    One tile per raider; open it for what to work on. Data: STATE.rotation = { fetched, left, kills, top, abil } (Apps Script refreshRotation). */
 let rotOpen = new Set(), rotRole = 'all';
 const rotPretty = s => String(s || '').replace(/([a-z])([A-Z])/g, '$1 $2');
 const rotIcon = g => { const a = ((STATE.rotation || {}).abil || {})[g]; return a && a[1] ? `<img class="rot-ic" src="https://wow.zamimg.com/images/wow/icons/medium/${esc(a[1])}" alt="" onerror="this.style.visibility='hidden'">` : '<span class="rot-ic"></span>'; };
 const rotName = g => (((STATE.rotation || {}).abil || {})[g] || ['Spell ' + g])[0];
 const rotF = v => v >= 10 ? v.toFixed(0) : v.toFixed(1);
+const rotLc = s => String(s || '').toLowerCase();
 
-/* Everything we know about one raider: their character's kills that have top-player numbers, averaged per ability */
+/* Average casts per minute per ability over the kills that have top numbers; keep(guid) filters the abilities */
+function rotCompare(list, keep) {
+  const n = list.length, ab = {};
+  list.forEach(({ e, top }) => { const mins = e.k.dur / 60000;
+    new Set(Object.keys(e.me.c).concat(Object.keys(top.cpm))).forEach(g => { if (keep && !keep(g)) return;
+      const x = ab[g] = ab[g] || { g, m: 0, t: 0 }; x.m += (e.me.c[g] || 0) / mins / n; x.t += (top.cpm[g] || 0) / n; }); });
+  const rows = Object.values(ab).filter(x => x.m >= 0.1 || x.t >= 0.1).sort((a, b) => Math.max(b.m, b.t) - Math.max(a.m, a.t));
+  const big = rows.filter(x => Math.max(x.m, x.t) >= 0.3), hi = big.reduce((a, x) => a + Math.max(x.m, x.t), 0);
+  return { n, rows, match: n && hi ? Math.round(big.reduce((a, x) => a + Math.min(x.m, x.t), 0) / hi * 100) : null };
+}
+
+/* Everything we know about one raider (the character + spec they logged most) */
 function rotPlayer(p) {
   const R = STATE.rotation || {}, keys = toonsOfP(p).concat(p.extras || []).map(t => t.name.toLowerCase() + '|' + t.realm);
   const entries = [];
   Object.keys(R.kills || {}).forEach(boss => { const k = R.kills[boss];
     keys.forEach(key => { const me = k.players[key]; if (!me) return;
-      const top = (R.top || {})[me.spec + '|' + me.cls + '|' + boss];
-      entries.push({ boss, k, me, top: top && top.n ? top : null }); }); });
+      const base = me.spec + '|' + me.cls + '|' + boss, top = (R.top || {})[base], dtop = (R.top || {})[base + '|dps'];
+      entries.push({ boss, k, me, top: top && top.n ? top : null, dtop: dtop && dtop.n ? dtop : null }); }); });
   if (!entries.length) return null;
-  // The character + spec they logged most
   const cnt = {}; entries.forEach(e => { const s = e.me.n + '|' + e.me.spec; cnt[s] = (cnt[s] || 0) + 1; });
   const main = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
-  const mine = entries.filter(e => e.me.n + '|' + e.me.spec === main), withTop = mine.filter(e => e.top);
-  const me0 = mine[0].me;
-  const ab = {}, n = withTop.length;
-  withTop.forEach(e => { const mins = e.k.dur / 60000;
-    const all = new Set(Object.keys(e.me.c).concat(Object.keys(e.top.cpm)));
-    all.forEach(g => { const x = ab[g] = ab[g] || { g, m: 0, t: 0 }; x.m += (e.me.c[g] || 0) / mins / n; x.t += (e.top.cpm[g] || 0) / n; }); });
-  const list = Object.values(ab).filter(x => x.m >= 0.1 || x.t >= 0.1).sort((a, b) => Math.max(b.m, b.t) - Math.max(a.m, a.t));
-  const big = list.filter(x => Math.max(x.m, x.t) >= 0.3);
-  const match = n && big.length ? Math.round(big.reduce((a, x) => a + Math.min(x.m, x.t), 0) / big.reduce((a, x) => a + Math.max(x.m, x.t), 0) * 100) : null;
-  const totM = list.reduce((a, x) => a + x.m, 0), totT = n ? withTop.reduce((a, e) => a + (e.top.tot || 0), 0) / n : 0;
+  const mine = entries.filter(e => e.me.n + '|' + e.me.spec === main), me0 = mine[0].me, healer = me0.role === 'healers';
+  // Healers: spells that did damage (theirs or the top damage healers') go in the damage comparison only
+  const dl = healer ? mine.filter(e => e.dtop).map(e => ({ e, top: e.dtop })) : [];
+  const dmgSet = new Set(); if (healer) mine.forEach(e => (e.me.dn || []).concat((e.dtop || {}).dn || []).forEach(nm => dmgSet.add(rotLc(nm))));
+  const healKeep = healer ? g => !dmgSet.has(rotLc(rotName(g))) : null, dmgKeep = g => dmgSet.has(rotLc(rotName(g)));
+  const main1 = rotCompare(mine.filter(e => e.top).map(e => ({ e, top: e.top })), healKeep);
+  const totM = main1.rows.reduce((a, x) => a + x.m, 0), withTop = mine.filter(e => e.top);
+  const totT = withTop.length ? withTop.reduce((a, e) => a + (e.top.tot || 0), 0) / withTop.length : 0;
   const act = mine.filter(e => e.me.act != null), actAvg = act.length ? Math.round(act.reduce((a, e) => a + e.me.act, 0) / act.length) : null;
-  return { p, name: me0.n, cls: rotPretty(me0.cls), spec: rotPretty(me0.spec), role: me0.role, entries: mine, n, list, match, totM, totT, act: actAvg, tips: rotTips(list, totM, totT, actAvg) };
+  const x = { healKeep, dmgKeep, p, name: me0.n, cls: rotPretty(me0.cls), spec: rotPretty(me0.spec), role: me0.role, healer, entries: mine, n: main1.n, list: main1.rows, match: main1.match, totM, totT, act: actAvg };
+  if (healer) {
+    const dmg = rotCompare(dl, dmgKeep);   // damage spells vs the top damage logs of the spec
+    x.dmg = dmg;
+    x.filler = dmg.rows.filter(r => r.t >= 0.3).sort((a, b) => b.t - a.t).slice(0, 5);   // the top damage healers' most-cast damage spells
+    x.tips = rotTips(main1.rows, 0, 0, null, 'heal').concat(rotTips(dmg.rows, 0, 0, null, 'dmg')).sort((a, b) => b.w - a.w).slice(0, 5);
+  } else {
+    x.opener = rotOpenerOf(mine);
+    x.tips = rotTips(main1.rows, totM, totT, actAvg, '');
+    if (x.opener && x.opener.missing.length >= 2) x.tips.push({ w: 2.5, k: 'open', h: 'Opener', t: `<b>Opener:</b> top players start with ${x.opener.missing.slice(0, 3).map(g => `${rotIcon(g)}<b>${esc(rotName(g))}</b>`).join(', ')}, which you don't press early in the pull. See the opener below.` });
+    x.tips = x.tips.sort((a, b) => b.w - a.w).slice(0, 5);
+  }
+  return x;
 }
 
-/* A few plain tips, biggest first */
-function rotTips(list, totM, totT, act) {
-  const tips = [];
-  if (totT && totM < totT * 0.85) tips.push({ w: (totT - totM) * 1.2, k: 'abc', h: 'Press more buttons', t: `<b>Press more buttons.</b> You average ${rotF(totM)} casts a minute, top players ${rotF(totT)}${act != null && act < 92 ? ` (you were active ${act}% of the fight)` : ''}. Keep casting while you move and between mechanics.` });
-  list.forEach(x => { const nm = `${rotIcon(x.g)}<b>${esc(rotName(x.g))}</b>`;
-    if (x.t >= 0.5 && x.m < 0.1) tips.push({ w: x.t * 1.2, k: 'miss', h: 'Not using ' + rotName(x.g), t: `${nm}: you didn't use it. Top players cast it <b>${rotF(x.t)}</b> times a minute (check your talents if you don't have it).` });
-    else if (x.t >= 0.8 && x.m / x.t < 0.75) tips.push({ w: x.t - x.m, k: 'low', h: 'Use ' + rotName(x.g) + ' more', t: `${nm}: cast it more, <b>${rotF(x.m)}</b> vs <b>${rotF(x.t)}</b> a minute (about ${Math.round((x.t - x.m) * 5)} more in a 5-minute fight). If it has a cooldown, use it as soon as it's ready.` });
-    else if (x.m >= 1 && x.t < 0.1) tips.push({ w: x.m * 0.6, k: 'extra', h: 'Less ' + rotName(x.g), t: `${nm}: top players hardly press it (you: <b>${rotF(x.m)}</b> a minute). Those casts could go to the buttons above.` });
-    else if (x.m >= 1.5 && x.m > x.t * 1.5 + 0.5) tips.push({ w: (x.m - x.t) * 0.5, k: 'high', h: 'Less ' + rotName(x.g), t: `${nm}: more than the top players (<b>${rotF(x.m)}</b> vs <b>${rotF(x.t)}</b> a minute). Usually a filler taking time from stronger spells.` });
+/* Opener: the top players' typical first casts (newest kill that has one) and whether this raider presses each spell early */
+function rotOpenerOf(mine) {
+  const withOp = mine.filter(e => e.top && e.top.op && e.top.op.length);
+  if (!withOp.length) return null;
+  const ref = withOp[0], steps = ref.top.op.slice(0, 8), ours = mine.filter(e => e.me.op && e.me.op.length);
+  const early = g => ours.length > 0 && ours.filter(e => e.me.op.map(String).indexOf(String(g)) >= 0).length * 2 >= ours.length;
+  const uniq = [...new Set(steps.map(String))];
+  return { boss: ref.boss, steps: steps.map(g => ({ g, ok: early(g) })), mine: ((ref.me.op && ref.me.op.length ? ref.me : (ours[0] || {}).me) || {}).op || [],
+    missing: ours.length ? uniq.filter(g => !early(g)) : [], has: ours.length };
+}
+
+/* A few plain tips, biggest first. kind: '' (DPS / tank), 'heal' (healer casts), 'dmg' (healer damage spells) */
+function rotTips(list, totM, totT, act, kind) {
+  const tips = [], D = kind === 'dmg';
+  if (totT && totM < totT * 0.85) tips.push({ w: (totT - totM) * 1.2, k: 'abc', h: kind === 'heal' ? 'Cast more' : 'Press more buttons', t: `<b>${kind === 'heal' ? 'Cast more.' : 'Press more buttons.'}</b> You average ${rotF(totM)} casts a minute, top players ${rotF(totT)}${act != null && act < 92 ? ` (you were active ${act}% of the fight)` : ''}. ${kind === 'heal' ? 'When nobody needs healing, put out damage (see below).' : 'Keep casting while you move and between mechanics.'}` });
+  list.forEach(x => { const nm = `${rotIcon(x.g)}<b>${esc(rotName(x.g))}</b>`, pre = D ? '<span class="rot-tag dmg">Damage</span> ' : kind === 'heal' ? '<span class="rot-tag heal">Healing</span> ' : '';
+    if (x.t >= 0.5 && x.m < 0.1) tips.push({ w: x.t * (D ? 0.9 : 1.2), k: 'miss', h: 'Not using ' + rotName(x.g), t: `${pre}${nm}: you didn't use it. Top ${D ? 'damage ' : ''}players cast it <b>${rotF(x.t)}</b> times a minute${D ? '' : ' (check your talents if you don\'t have it)'}.` });
+    else if (x.t >= 0.8 && x.m / x.t < 0.75) tips.push({ w: (x.t - x.m) * (D ? 0.8 : 1), k: 'low', h: 'Use ' + rotName(x.g) + ' more', t: `${pre}${nm}: cast it more, <b>${rotF(x.m)}</b> vs <b>${rotF(x.t)}</b> a minute (about ${Math.round((x.t - x.m) * 5)} more in a 5-minute fight).${D ? ' A good filler when the raid is topped off.' : ' If it has a cooldown, use it as soon as it\'s ready.'}` });
+    else if (!D && x.m >= 1 && x.t < 0.1) tips.push({ w: x.m * 0.6, k: 'extra', h: 'Less ' + rotName(x.g), t: `${pre}${nm}: top players hardly press it (you: <b>${rotF(x.m)}</b> a minute). Those casts could go to the buttons above.` });
+    else if (!D && x.m >= 1.5 && x.m > x.t * 1.5 + 0.5) tips.push({ w: (x.m - x.t) * 0.5, k: 'high', h: 'Less ' + rotName(x.g), t: `${pre}${nm}: more than the top players (<b>${rotF(x.m)}</b> vs <b>${rotF(x.t)}</b> a minute). Usually a filler taking time from stronger spells.` });
   });
   return tips.sort((a, b) => b.w - a.w).slice(0, 5);
 }
 
 const rotMatchCls = m => m == null ? '' : m >= 85 ? 'good' : m >= 70 ? 'ok' : 'low';
+const rotBadge = (m, label, tip) => `<div class="rot-match ${rotMatchCls(m)}" data-tip="${esc(tip)}">${m == null ? '&ndash;' : m + '%'}<small>${label}</small></div>`;
 function rotTile(x) {
-  const key = x.p.player, open = rotOpen.has(key), c = { name: x.name, cls: x.cls };
+  const key = x.p.player, open = rotOpen.has(key);
   const head = x.tips.length ? x.tips.slice(0, 2).map(t => t.h).join(' · ') + (x.tips.length > 2 ? ` · +${x.tips.length - 2} more` : '') : (x.n ? 'Close to the top players' : 'Waiting for top-player numbers');
-  const roleN = x.role === 'tanks' ? 'Tank' : x.role === 'healers' ? 'Healer' : 'DPS';
+  const roleN = x.role === 'tanks' ? 'Tank' : x.healer ? 'Healer' : 'DPS';
+  const badges = x.healer
+    ? `<span class="rot-role">Healer</span>${rotBadge(x.match, 'healing', 'Healing casts vs the top healing logs of your spec')}${rotBadge(x.dmg ? x.dmg.match : null, 'damage', 'Damage spells vs the top damage logs of your spec')}`
+    : rotBadge(x.match, 'match', "How close your casts per minute are to the top players' (100% = the same)");
   return `<div class="rot-tile${open ? ' open' : ''}" style="--accent:${accentFor(x.cls)}">
     <div class="rot-top" data-rotopen="${esc(key)}">${classIcon(x.cls)}<div class="rot-who"><span class="rot-n" style="color:${classHex(x.cls)}">${esc(x.name)}</span><small>${roleIcon(roleN)} ${esc(x.spec)}</small></div>
-      <div class="rot-match ${rotMatchCls(x.match)}" data-tip="How close your casts per minute are to the top players' (100% = the same)">${x.match == null ? '&ndash;' : x.match + '%'}<small>match</small></div><span class="dc-caret">${open ? '&#9652;' : '&#9662;'}</span></div>
+      ${badges}<span class="dc-caret">${open ? '&#9652;' : '&#9662;'}</span></div>
     <div class="rot-head" data-rotopen="${esc(key)}">${x.tips.length ? `<span class="rot-dot ${x.tips[0].k}"></span>` : '<span class="rot-dot ok"></span>'}${esc(head)}<span class="hint"> &middot; ${x.n} boss${x.n === 1 ? '' : 'es'} compared</span></div>
     ${open ? rotDetail(x) : ''}</div>`;
+}
+function rotTable(rows, title, hint) {
+  const shown = rows.filter(a => Math.max(a.m, a.t) >= 0.3).slice(0, 14), max = Math.max(1, ...shown.map(a => Math.max(a.m, a.t)));
+  return `<div class="sec-title" style="margin-top:12px"><span>${title}</span><span class="hint"><span class="rb-key me"></span>you <span class="rb-key top"></span>${esc(hint)}</span></div>
+    ${shown.length ? `<table class="logs-table rot-table"><thead><tr><th>Ability</th><th class="r">You</th><th class="r">Top</th><th></th></tr></thead><tbody>${shown.map(a => `<tr><td class="rot-ab">${rotIcon(a.g)}${esc(rotName(a.g))}</td><td class="r"><b>${rotF(a.m)}</b></td><td class="r hint">${rotF(a.t)}</td>
+      <td class="rot-bars"><span class="rb me" style="width:${(a.m / max * 100).toFixed(1)}%"></span><span class="rb top" style="width:${(a.t / max * 100).toFixed(1)}%"></span></td></tr>`).join('')}</tbody></table>` : '<p class="empty">Not enough data yet.</p>'}`;
 }
 function rotDetail(x) {
   const tips = !x.n ? '<p class="hint">The top players\' numbers for your spec aren\'t in yet: check back in a few minutes.</p>'
     : x.tips.length ? `<ul class="rot-tips">${x.tips.map(t => `<li class="${t.k}">${t.t}</li>`).join('')}</ul>` : '<p class="rot-good">Your casts line up with the top players. Keep it up!</p>';
-  const max = Math.max(1, ...x.list.map(a => Math.max(a.m, a.t)));
-  const rows = x.list.filter(a => Math.max(a.m, a.t) >= 0.3).slice(0, 14).map(a => `<tr><td class="rot-ab">${rotIcon(a.g)}${esc(rotName(a.g))}</td><td class="r"><b>${rotF(a.m)}</b></td><td class="r hint">${rotF(a.t)}</td>
-    <td class="rot-bars"><span class="rb me" style="width:${(a.m / max * 100).toFixed(1)}%"></span><span class="rb top" style="width:${(a.t / max * 100).toFixed(1)}%"></span></td></tr>`).join('');
-  const bosses = x.entries.map(e => { const top = e.top, mins = e.k.dur / 60000;
-    let m = null; if (top) { const gs = new Set(Object.keys(e.me.c).concat(Object.keys(top.cpm))); let lo = 0, hi = 0;
-      gs.forEach(g => { const a = (e.me.c[g] || 0) / mins, b = top.cpm[g] || 0; if (Math.max(a, b) >= 0.3) { lo += Math.min(a, b); hi += Math.max(a, b); } }); m = hi ? Math.round(lo / hi * 100) : null; }
-    return `<span class="rot-boss"><b>${esc(e.boss)}</b> <span class="rot-mini ${rotMatchCls(m)}">${m == null ? 'no top data yet' : m + '%'}</span>
+  const op = x.opener;
+  const opener = op ? `<div class="sec-title" style="margin-top:12px"><span>Opener</span><span class="hint">top players' first casts on ${esc(op.boss)}${op.has ? ' &middot; &#10003; = you press it early in your pulls too' : ''}</span></div>
+      <div class="rot-op">${op.steps.map((s, i) => `<span class="rot-step${op.has ? (s.ok ? ' ok' : ' no') : ''}" data-tip="${esc((i + 1) + '. ' + rotName(s.g))}">${rotIcon(s.g)}<small>${i + 1}</small>${op.has ? `<b>${s.ok ? '&#10003;' : '&#10007;'}</b>` : ''}</span>`).join('<span class="rot-arrow">&rsaquo;</span>')}</div>
+      ${op.mine.length ? `<div class="rot-op mine"><span class="hint">Yours:</span>${op.mine.slice(0, 8).map(g => `<span class="rot-step" data-tip="${esc(rotName(g))}">${rotIcon(g)}</span>`).join('')}</div>` : ''}` : '';
+  const filler = x.healer && x.filler && x.filler.length ? `<div class="sec-title" style="margin-top:12px"><span>Damage between heals</span><span class="hint">what the top damage ${esc(x.spec)}s press most</span></div>
+      <div class="rot-op">${x.filler.map(r => `<span class="rot-fill">${rotIcon(r.g)}${esc(rotName(r.g))} <small>${rotF(r.t)}/min</small></span>`).join('<span class="rot-arrow">&rsaquo;</span>')}</div>
+      <p class="hint" style="margin:4px 0 0">When nobody needs healing, keep these going instead of standing idle (most used first).</p>` : '';
+  const tables = x.healer
+    ? rotTable(x.list, 'Healing: casts per minute', `top healing ${x.spec} ${x.cls}s`) + (x.dmg ? rotTable(x.dmg.rows, 'Damage: casts per minute', `top damage ${x.spec} ${x.cls}s`) : '')
+    : rotTable(x.list, 'Casts per minute', `top ${x.spec} ${x.cls} players`);
+  const bosses = x.entries.map(e => { const one = (top, keep) => top ? rotCompare([{ e, top }], keep).match : null, m = one(e.top, x.healKeep), dm = x.healer ? one(e.dtop, x.dmgKeep) : null;
+    return `<span class="rot-boss"><b>${esc(e.boss)}</b> <span class="rot-mini ${rotMatchCls(m)}">${m == null ? 'no top data yet' : (x.healer ? 'heal ' : '') + m + '%'}</span>${x.healer && dm != null ? `<span class="rot-mini ${rotMatchCls(dm)}">dmg ${dm}%</span>` : ''}
       <a href="https://www.warcraftlogs.com/reports/${esc(e.k.code)}#fight=${e.k.fight}" target="_blank" rel="noopener">log</a> &middot; <a href="https://wowanalyzer.com/report/${esc(e.k.code)}/${e.k.fight}" target="_blank" rel="noopener">WoWAnalyzer</a></span>`; }).join('');
   const who = [...new Set(x.entries.filter(e => e.top).flatMap(e => e.top.who || []))].slice(0, 8);
   return `<div class="rot-more">
     <div class="sec-title"><span>What to work on</span><span class="hint">from your latest Heroic kills</span></div>${tips}
-    <div class="sec-title" style="margin-top:12px"><span>Casts per minute</span><span class="hint"><span class="rb-key me"></span>you <span class="rb-key top"></span>top ${esc(x.spec)} ${esc(x.cls)} players</span></div>
-    ${x.list.length ? `<table class="logs-table rot-table"><thead><tr><th>Ability</th><th class="r">You</th><th class="r">Top</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="empty">No casts recorded.</p>'}
+    ${opener}${filler}${tables}
     <div class="sec-title" style="margin-top:12px"><span>Per boss</span></div><div class="rot-bosses">${bosses}</div>
     ${who.length ? `<p class="hint" style="margin:8px 0 0">Compared with: ${who.map(esc).join(', ')} (top Heroic logs of your spec on each boss).</p>` : ''}</div>`;
 }
@@ -82,13 +130,14 @@ function rotationRender() {
   if (!el || !STATE) return;
   const R = STATE.rotation;
   const intro = `<div class="card"><div class="card-head"><h2>Rotational</h2><span class="hint">${R && R.fetched ? 'updated ' + new Date(R.fetched).toLocaleDateString([], { month: 'short', day: 'numeric' }) : ''}</span></div>
-    <p class="lead">Your casts per minute on the guild's latest Heroic kill of each boss, next to the <b>top-ranked players of your spec</b> on the same boss (Warcraft Logs). Click a raider for what to work on.
+    <p class="lead">Your casts per minute on the guild's latest Heroic kill of each boss, next to the <b>top-ranked players of your spec</b> on the same boss (Warcraft Logs). DPS and tanks also get the top players' <b>opener</b>. Healers get two scores: <b>healing</b> (vs the top healers) and <b>damage</b> (vs the top damage logs of their spec), because you can only heal what there is to heal. Click a raider for what to work on.
       <span class="info" data-tip="Match = how close your casts per minute are to the top players' across all your abilities.<br>Tips list the biggest differences: buttons you skip, under-use or over-use.<br>Fight length and mechanics change things, so treat it as a nudge, not a grade. For a deep dive open the log in WoWAnalyzer.">i</span></p>
     ${R && R.left ? `<p class="hint" style="margin:0">Still collecting top-player numbers for ${R.left} spec/boss pairs: more fills in over the next few minutes.</p>` : ''}
     <div class="filters" style="margin-top:10px">${[['all', 'Everyone'], ['tanks', 'Tanks'], ['healers', 'Healers'], ['dps', 'DPS']].map(([k, l]) => `<button type="button" class="chip${rotRole === k ? ' on' : ''}" data-rotrole="${k}">${l}</button>`).join('')}</div></div>`;
   if (!R || !R.kills || !Object.keys(R.kills).length) { el.innerHTML = intro + '<div class="card"><p class="empty">Loads after the next weekly read of the raid logs.</p></div>'; return; }
+  const ord = { tanks: 0, healers: 1, dps: 2 };
   const all = raidPlayers().map(rotPlayer).filter(Boolean).filter(x => rotRole === 'all' || x.role === rotRole)
-    .sort((a, b) => ({ tanks: 0, healers: 1, dps: 2 }[a.role] - { tanks: 0, healers: 1, dps: 2 }[b.role]) || a.name.localeCompare(b.name));
+    .sort((a, b) => (ord[a.role] - ord[b.role]) || a.name.localeCompare(b.name));
   const missing = raidPlayers().filter(p => !rotPlayer(p));
   el.innerHTML = intro + `<div class="rot-grid">${all.map(rotTile).join('') || '<p class="empty">Nobody here yet.</p>'}</div>` +
     (missing.length && rotRole === 'all' ? `<p class="hint">Not in the latest kills: ${missing.map(p => nameHtml(p.main)).join(' &middot; ')}</p>` : '');
