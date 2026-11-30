@@ -311,3 +311,15 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
   background: linear-gradient(90deg, rgba(79,191,127,.16), rgba(79,191,127,.02)); align-items: center; }
 .rot-more .sec-title > span:first-child { font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #e9f5ee; }
 .rot-more .sec-title:first-child { margin-top: 8px !important; }
+
+/* Rotation tiles: Priority */
+.rg-grid { display: grid; grid-template-columns: minmax(260px, 1.1fr) 1fr; gap: 10px; }
+.rg-col { display: flex; flex-direction: column; gap: 10px; }
+.rg-box { border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 12px; background: rgba(0,0,0,.18); font-size: 13px; }
+.rg-box h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.rg-box ol, .rg-box ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; }
+.rg-pri { border-left: 3px solid #4fbf7f; } .rg-pri h4 { color: #7fd8a4; }
+.rg-burst { border-left: 3px solid #c070e0; } .rg-burst h4 { color: #d49cf0; }
+.rg-proc { border-left: 3px solid #d9a24a; } .rg-proc h4 { color: #e8b866; }
+.rg-fill { border-left: 3px solid #6c9be0; } .rg-fill h4 { color: #94b8ee; }
+@media (max-width: 760px) { .rg-grid { grid-template-columns: 1fr; } }

@@ -193,7 +193,7 @@ function rotDetail(x) {
   const who = [...new Set(x.entries.filter(e => e.top).flatMap(e => e.top.who || []))].slice(0, 8);
   return `<div class="rot-more">
     <div class="sec-title"><span>What to work on</span><span class="hint">from your latest Heroic kills</span></div>${tips}
-    ${opener}${filler}${typeof cdPlayerHtml === 'function' ? cdPlayerHtml(x) : ''}${tables}
+    ${opener}${typeof rotGuideHtml === 'function' ? rotGuideHtml(x) : ''}${filler}${typeof cdPlayerHtml === 'function' ? cdPlayerHtml(x) : ''}${tables}
     <div class="sec-title" style="margin-top:12px"><span>Per boss</span></div><div class="rb-cols">${bosses}</div>
     ${who.length ? `<p class="hint" style="margin:8px 0 0">Compared with: ${who.map(esc).join(', ')} (top Heroic logs of your spec on each boss).</p>` : ''}</div>`;
 }
