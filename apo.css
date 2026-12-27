@@ -633,3 +633,22 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .hs-table tr[data-hsrow] { cursor: pointer; }
 .hs-table tr.sel td { background: rgba(201,167,74,.12); }
 .hs-filters { display: inline-flex; gap: 6px; }
+
+/* Raid > Addons */
+.ad-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ad-chip { text-decoration: none; }
+.ad-chip:hover { border-color: #3987e5; color: #fff; }
+.ad-head { cursor: pointer; }
+.ad-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; }
+.ad-readme { margin-top: 8px; }
+.ad-sec { margin: 14px 0 0; }
+.ad-sec h3 { font-size: 15px; margin: 0 0 6px; color: var(--g3, #e6c36a); }
+.ad-sec ul, .ad-sec ol { margin: 0; padding-left: 20px; line-height: 1.55; font-size: 13.5px; }
+.ad-sec p { margin: 0; line-height: 1.55; font-size: 13.5px; }
+.ad-sec code { background: #222; border: 1px solid #333; border-radius: 4px; padding: 0 5px; font-size: 12.5px; }
+.ad-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-top: 12px; }
+.ad-shots figure { margin: 0; }
+.ad-shots img { width: 100%; border-radius: 8px; border: 1px solid #333; display: block; }
+.ad-shots figcaption { margin-top: 4px; font-size: 12px; }
+.ad-cmds { border-collapse: collapse; font-size: 13.5px; width: auto !important; }
+.ad-cmds td { padding: 3px 14px 3px 0; vertical-align: top; }

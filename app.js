@@ -12,7 +12,7 @@ let STATE = null, WHEN = '';
 const NAV = [
   { id: 'guild', label: 'Guild' },
   { id: 'raid', label: 'Raid', kids: [
-    { id: 'roster', label: 'Roster' }, { id: 'rules', label: 'Raiding & Loot Rules' }, { id: 'strats', label: 'Raid Boss Strats' },
+    { id: 'roster', label: 'Roster' }, { id: 'rules', label: 'Raiding & Loot Rules' }, { id: 'strats', label: 'Raid Boss Strats' }, { id: 'addons', label: 'Addons' },
     { id: 'lootgrp', label: 'Loot', kids: [{ id: 'loot', label: 'Boss Priority' }, { id: 'priority', label: 'BiS Priority' }, { id: 'sims', label: 'Sims Priority' }] },
     { id: 'info', label: 'Informational', kids: [{ id: 'vault', label: 'Great Vault' }, { id: 'talents', label: 'Talents Check' }, { id: 'rotation', label: 'Rotation' }, { id: 'cooldowns', label: 'Cooldowns' }] }] },
   { id: 'mythic', label: 'Mythic+', kids: [{ id: 'mguild', label: 'Guild' }, { id: 'mplus', label: 'Teams' }] },
@@ -1398,6 +1398,7 @@ function render() {
   if (typeof rotationRender === 'function') rotationRender();
   if (typeof cooldownsRender === 'function') cooldownsRender();
   if (typeof lootAddonRender === 'function' && officerKey) lootAddonRender();
+  if (typeof addonsRender === 'function') addonsRender();
   tidyHeads();
 }
 
