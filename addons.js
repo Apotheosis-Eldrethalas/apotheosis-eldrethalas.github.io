@@ -1,5 +1,5 @@
-/* Raid > Addons: the guild's own addons - a download chip for each, and a read-me on what it does,
-   how it looks and how to use it. The zips live in addons/ next to this page; to update one, replace
+/* Raid > Addons: the guild's own addons - a card for each with its read-me and download.
+   Rotation also has class / spec tiles; their data is in rotation-specs.js. The zips live in addons/ next to this page; to update one, replace
    its zip (and bump `version` / `updated` below). */
 const ADDONS = [
   {
@@ -76,16 +76,26 @@ const ADDONS = [
   },
 ];
 let adOpen = 'rolls';
+let adSpec = '';                       // the class / spec picked under Rotation
+const adRacial = store('apoAddonRacial', {});   // { r: 'Blood Fury' }
 
+/* One card per addon: what it is, its read-me and its download. The read-me opens underneath. */
 function addonsRender() {
   const el = document.getElementById('addons-body'); if (!el) return;
-  const chip = a => `<a class="st-chip big ad-chip" href="${a.zip}" download title="Download ${esc(a.name)} ${a.version}">&#11015; ${esc(a.name)} <span class="n">${a.version}</span></a>`;
-  const card = a => `<div class="card ad-card${adOpen === a.id ? ' open' : ''}" id="ad-${a.id}">
-    <div class="card-head ad-head" data-ad="${a.id}"><h2>${esc(a.name)}</h2><span class="hint">v${a.version} &middot; updated ${a.updated}</span></div>
-    <p class="lead">${a.tagline} <span class="hint">For: ${esc(a.who)}.</span></p>
-    <p class="ad-actions"><a class="rb-btn big" href="${a.zip}" download>&#11015; Download ${esc(a.name)}.zip</a>
-      <button type="button" class="rb-btn big" data-ad="${a.id}">${adOpen === a.id ? 'Hide' : 'Show'} the read-me</button></p>
-    ${adOpen === a.id ? `<div class="ad-readme">
+  const tile = a => `<div class="ad-tile${adOpen === a.id ? ' on' : ''}">
+    <div class="ad-tile-top"><h3>${esc(a.name)}</h3><span class="hint">v${a.version} &middot; updated ${a.updated}</span></div>
+    <p>${a.tagline}</p>
+    <p class="hint">For: ${esc(a.who)}</p>
+    <div class="ad-actions">
+      <button type="button" class="rb-btn big ad-read" data-ad="${a.id}" aria-expanded="${adOpen === a.id}" aria-controls="ad-panel">${adOpen === a.id ? 'Close read-me' : a.id === 'rotation' ? 'Read-me &amp; spec setup' : 'Read-me'}</button>
+      <a class="rb-btn big" href="${a.zip}?d=${a.updated}" download="${esc(a.name)}.zip">&#11015; Download</a>
+    </div></div>`;
+  const a = ADDONS.find(x => x.id === adOpen);
+  el.innerHTML = `<div class="card"><div class="card-head"><h2>Guild addons</h2></div>
+    <p class="lead">Addons made for Apotheosis.</p>
+    <div class="ad-tiles">${ADDONS.map(tile).join('')}</div></div>
+    <div id="ad-panel">${a ? `${a.id === 'rotation' ? `<div class="card">${specsHtml()}</div>` : ''}
+    <div class="card"><div class="card-head"><h2>${esc(a.name)} read-me</h2></div>
       <div class="ad-sec"><h3>Installing</h3><ol>
         <li>Download <b>${esc(a.name)}.zip</b> and unzip it.</li>
         <li>Put the folder inside into <code>World of Warcraft\\_retail_\\Interface\\AddOns\\</code> (the folder goes straight in there, not inside another folder).</li>
@@ -93,18 +103,66 @@ function addonsRender() {
         <li>Updating: download again and replace the folder. Your settings stay.</li></ol></div>
       ${a.images.length ? `<div class="ad-shots">${a.images.map(i => `<figure><a href="${i.src}" target="_blank" rel="noopener"><img src="${i.src}" alt="${esc(a.name)} screenshot" loading="lazy"></a><figcaption class="hint">${esc(i.cap)}</figcaption></figure>`).join('')}</div>` : ''}
       ${a.sections.map(([h, body]) => `<div class="ad-sec"><h3>${esc(h)}</h3>${body}</div>`).join('')}
-    </div>` : ''}
-  </div>`;
-  el.innerHTML = `<div class="card"><div class="card-head"><h2>Guild addons</h2><span class="hint">click to download</span></div>
-    <p class="lead">Addons made for Apotheosis. Click one to download it; the read-me for each is below.</p>
-    <div class="ad-chips">${ADDONS.map(chip).join('')}</div></div>
-    ${ADDONS.map(card).join('')}`;
+    </div>` : ''}</div>`;
+}
+
+const RS_LABEL = { ready: 'Ready', test: 'Needs testing', none: 'Not yet' };
+function specsHtml() {
+  const row = ([cls, specs]) => `<div class="rs-class" style="--cc:${classHex(cls)}"><div class="rs-name">${classIcon(cls)}<b>${esc(cls)}</b></div>
+    <div class="rs-specs">${specs.map(sp => { const key = cls + '|' + sp, st = (ROT_SPECS[key] || { st: 'none' }).st;
+      return `<button type="button" class="rs-spec ${st}${adSpec === key ? ' on' : ''}" data-rs="${esc(key)}" aria-pressed="${adSpec === key}"><span>${esc(sp)}</span><i>${RS_LABEL[st]}</i></button>`; }).join('')}</div></div>`;
+  return `<div class="card-head"><h2>Is my spec ready?</h2></div>
+    <p class="lead">Pick your spec for its macros and Cooldown Manager setup.</p>
+    <p class="rs-key"><span class="ready">Ready</span> played in game and tuned. <span class="test">Needs testing</span> its engine is finished and checked in sims, but not played yet. <span class="none">Not yet</span> no engine: it only follows Blizzard's suggestion.</p>
+    <div class="rs-grid">${ROT_CLASSES.map(row).join('')}</div>
+    <div id="rs-detail" aria-live="polite">${adSpec ? specDetail(adSpec) : ''}</div>`;
+}
+
+const macroText = m => m.lines.filter(l => l !== '{racial}' || adRacial.r).map(l => l === '{racial}' ? '/cast ' + adRacial.r : l).join('\n');
+function specDetail(key) {
+  const [cls, sp] = key.split('|'), d = ROT_SPECS[key];
+  const head = `<h3 class="rs-title" style="color:${classHex(cls)}">${esc(sp)} ${esc(cls)}</h3>`;
+  if (!d) return `<div class="rs-box">${head}<p>There's no engine for this spec yet. The addon still works, but it only shows Blizzard's own suggestion, so there are no macros or Cooldown Manager entries to set up.</p></div>`;
+  const racial = d.macros.some(m => m.lines.includes('{racial}'));
+  const groups = [...new Set(d.cdm.map(c => c.where))];
+  return `<div class="rs-box">${head}
+    <p><b>${RS_LABEL[d.st]}.</b> ${d.note}</p>
+    <h4>Macros</h4>
+    <p class="hint">Make each one in game with <code>/macro</code>. Swap <b>Light's Potential</b> for the potion you use. 13 and 14 are your trinket slots.</p>
+    ${racial ? `<label class="rs-racial">Your damage racial <select id="rs-racial"><option value="">None</option>${['Ancestral Call', 'Berserking', 'Blood Fury', 'Fireblood'].map(r => `<option${adRacial.r === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}
+    <div class="rs-macros">${d.macros.map((m, i) => `<div class="rs-macro"><div class="rs-mhead"><b>${esc(m.name)}</b><button type="button" class="rb-btn" data-mcopy="${i}">Copy</button></div><pre>${esc(macroText(m))}</pre></div>`).join('')}</div>
+    <p>${d.after}</p>
+    <h4>Blizzard's Cooldown Manager</h4>
+    <p class="hint">Open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. A missing spell only makes the helper guess more.</p>
+    <div class="rs-cdm">${groups.map(g => `<div class="rs-group"><h5>${esc(g)}</h5><ul>${d.cdm.filter(c => c.where === g).map(c => `<li><a href="https://www.wowhead.com/spell=${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.maybe ? ' <em>if it\'s offered</em>' : ''}${c.why ? `<span>${esc(c.why)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>
+    ${d.cdm.some(c => c.maybe) ? `<p class="hint"><em>If it's offered</em>: we haven't confirmed the game lists this one. If you can't find it, skip it.</p>` : ''}
+    <p>Then type <code>/konarot cdm</code> out of combat. It lists what it found and what's missing.</p></div>`;
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-ad]');
-  if (!t || !document.getElementById('addons-body')) return;
-  adOpen = adOpen === t.dataset.ad ? '' : t.dataset.ad;
+  if (!document.getElementById('addons-body')) return;
+  const t = e.target.closest('[data-ad]'), s = e.target.closest('[data-rs]'), c = e.target.closest('[data-mcopy]');
+  if (t) {
+    adOpen = adOpen === t.dataset.ad ? '' : t.dataset.ad;
+    addonsRender();
+    const b = document.querySelector(`[data-ad="${t.dataset.ad}"]`); if (b) b.focus({ preventScroll: true });
+  } else if (s) {
+    const key = s.dataset.rs;
+    adSpec = adSpec === key ? '' : key;
+    addonsRender();
+    const b = [...document.querySelectorAll('[data-rs]')].find(x => x.dataset.rs === key); if (b) b.focus({ preventScroll: true });
+    if (adSpec) document.getElementById('rs-detail').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  } else if (c) {
+    const text = macroText(ROT_SPECS[adSpec].macros[+c.dataset.mcopy]);
+    const done = ok => { c.textContent = ok ? 'Copied' : 'Select the text to copy'; setTimeout(() => { c.textContent = 'Copy'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); else done(false);
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id !== 'rs-racial') return;
+  adRacial.r = e.target.value;
+  try { localStorage.setItem('apoAddonRacial', JSON.stringify(adRacial)); } catch (err) { /* blocked */ }
   addonsRender();
+  const b = document.getElementById('rs-racial'); if (b) b.focus({ preventScroll: true });
 });
 addonsRender();
