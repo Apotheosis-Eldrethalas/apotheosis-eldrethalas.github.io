@@ -48,16 +48,17 @@ const ADDONS = [
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-27', slash: '/konarot',
-    tagline: 'A rotation helper: what to press next, with procs, cooldowns, trinkets and a PvP mode.',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', slash: '/konarot',
+    tagline: 'A rotation helper: what to press next, with its own priority engine for eight specs, plus procs, cooldowns, trinkets and a PvP mode.',
     who: 'Anyone who wants a next-button helper',
     images: [],
     sections: [
       ['What it does', `<p>Shows the next few buttons to press, built on Blizzard's own suggestion plus a SimC-style priority for your spec, with procs, burst windows, defensives and interrupts.
-        Feral (Wildstalker) and Frost Death Knight have their own full priority engines.</p>`],
+        Eight specs have their own full priority engine: Feral (Wildstalker), Frost Death Knight, Unholy, Blood, Vengeance, Havoc, Guardian and Beast Mastery (Pack Leader).
+        All but Feral have been checked against SimulationCraft. Every other spec just follows Blizzard's suggestion.</p>`],
       ['How it looks', `<ul>
-        <li>A big icon for the next press, with the next three after it.</li>
-        <li>Off-GCD cooldowns (like Incarnation or Pillar of Frost) sit as small icons <b>above</b> the press they go with; trinkets and your potion ride along with your burst.</li>
+        <li>A big icon for the next press, with the next two after it.</li>
+        <li>Off-GCD cooldowns (like Incarnation or Pillar of Frost) sit as up to three small icons <b>above</b> the press they go with; trinkets and your potion ride along with your burst.</li>
         <li>Free procs (free Ferocious Bites, Rime Howling Blasts) show to the <b>left</b> of the big icon with a gold glow, one per stack, without changing the rotation.</li>
         <li>The finisher glows when you're at full combo points.</li>
       </ul>`],
@@ -65,9 +66,12 @@ const ADDONS = [
         <li><code>/konarot unlock</code> to drag it where you want it (mouse wheel = size), again to lock.</li>
         <li><code>/konarot cdm</code> lists the Cooldown Manager rows your spec's engine reads; make sure they're visible in Blizzard's Cooldown Manager.</li>
         <li><code>/konarot off</code> / <code>on</code> turns it off or on for the current spec only.</li>
+        <li><code>/konarot &lt;spec&gt;</code> lists that spec's options. The specs are <code>feral</code>, <code>frost</code>, <code>unholy</code>, <code>blood</code>, <code>vengeance</code>, <code>havoc</code>, <code>guardian</code> and <code>bm</code>.</li>
+        <li><code>/konarot &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
         <li><code>/konarot feral tf off</code> stops it suggesting Tiger's Fury, if you macro it into your other buttons.</li>
         <li><code>/konarot options</code> for everything else.</li>
       </ul>`],
+      ['Credits', `<p>Parts are ported from <a href="https://github.com/wealdly/JustAC" target="_blank" rel="noopener">JustAC</a> by wealdly. Licensed under GPL-3.0-or-later.</p>`],
     ],
   },
 ];
