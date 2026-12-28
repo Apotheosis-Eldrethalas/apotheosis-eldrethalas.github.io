@@ -7,5 +7,15 @@
  "GuardianEngine.lua": "e84321b4d0d45ab1454cb01b2832adb681c7158c943061481c9b2a8985193c18",
  "HavocEngine.lua": "0f30f17325c0d5d998043ce124f21ff8925128a7b03e304355519c58972f4229",
  "UnholyEngine.lua": "ec53fffbb20d47caa6a40143261b8c8a8d6c0727d032de0f32ce7a53dea1270b",
- "VengeanceEngine.lua": "42bc64bbfdd183ee81a0a76e962d3ae584aa4f90842a03a9cf6b1b58f1110165"
+ "VengeanceEngine.lua": "42bc64bbfdd183ee81a0a76e962d3ae584aa4f90842a03a9cf6b1b58f1110165",
+ "EvokerEngines.lua": "cb45c7c9c0fdc1ac0d6d3d893dbefa0a6d27930bb4ead0c9fe854ade39870122",
+ "HealerEngines.lua": "39593a804caca750c5af6ab8bf9a51d74464b16b292265bb3b7d0769047c5737",
+ "HunterEngines.lua": "114b5bf6d83b0f2b680c60c1d0bf36a62c8ec79ede9b051b503d945967525c0a",
+ "MageEngines.lua": "e209e83759aeb0dda75d6c68ff94875055385870d925cb0d02ee8bfb8e710331",
+ "PaladinShamanEngines.lua": "2dde891ca28559dc53802d870ed625a5d8180ddb328161bd9f7ec1da737b1a0f",
+ "PriestMonkDHEngines.lua": "b6121b9241507d64ff5a6f9ed9b40be934c93d6d3773ac77facedf3b38ba3a2e",
+ "RogueBalanceEngines.lua": "105a9a586c27e8d8df85938c4210b6960c96afba1934201d2d7a43374d953230",
+ "WarlockEngines.lua": "bf7c6003aa631ad288cdb8a2ee07be2b4a4b65022e2689114422d7a52d3ba392",
+ "WarriorEngines.lua": "4565c0510708264cafabc2608f6ca488adb41a2f8f73ee8498f5cc808b62de8d",
+ "anchors": "61a241ef106646d4194b28708471b907dd7f2eca429e7462e845019803f78839"
 }

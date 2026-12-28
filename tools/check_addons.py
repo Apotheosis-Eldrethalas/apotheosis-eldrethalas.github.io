@@ -14,6 +14,7 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ADDON = os.path.join(sys.argv[1], 'Custom Addon')
 STATE = os.path.join(SITE, 'tools', 'addon-specs.json')
 norm = lambda b: b.replace(b'\r\n', b'\n')
+code = lambda files: {k: re.sub(rb'^\s*--(?!\[).*\n', b'', v, flags=re.M) if k.endswith('.lua') and '/Libs/' not in k else v for k, v in files.items()}  # without comment lines
 todo = False
 
 
@@ -44,7 +45,7 @@ with tempfile.TemporaryDirectory() as tmp:
         d = diff(site, built)
         print(f'{name}: ' + ('current' if not d else 'OUT OF DATE, differs in ' + ', '.join(d)))
         todo |= bool(d)
-        d = diff(built, fresh)
+        d = diff(code(built), code(fresh))
         if d:
             print(f'{name}: note - the source is newer than its committed build: ' + ', '.join(d))
             todo = True
@@ -53,6 +54,12 @@ now = {'macros': hashlib.sha256(norm(open(os.path.join(ADDON, 'KonasAddon', 'Per
 for p in sorted(glob.glob(os.path.join(ADDON, 'KonasAddon', 'Modules', '*Engine.lua'))):
     m = re.search(rb'^E\.NEEDS = \{.*?^\}', norm(open(p, 'rb').read()), re.S | re.M)
     now[os.path.basename(p)] = hashlib.sha256(m.group(0) if m else b'').hexdigest()
+for p in sorted(glob.glob(os.path.join(ADDON, 'KonasAddon', 'Modules', '*Engines.lua'))):  # several specs per file
+    text = norm(open(p, 'rb').read())
+    parts = re.findall(rb'\bkey = "[A-Z]+_\d"', text) + re.findall(rb'^\s*needs = \{.*?\} \},?$', text, re.S | re.M)
+    now[os.path.basename(p)] = hashlib.sha256(b'\n'.join(parts)).hexdigest()
+tuning = norm(open(os.path.join(ADDON, 'KonasAddon', 'Personal', 'Tuning.lua'), 'rb').read())
+now['anchors'] = hashlib.sha256(b'\n'.join(re.findall(rb'anchor = \{[^}]*\}', tuning))).hexdigest()
 if '--accept' in sys.argv:
     json.dump(now, open(STATE, 'w'), indent=1)
     print('Spec tiles: remembered')

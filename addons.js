@@ -49,13 +49,14 @@ const ADDONS = [
   },
   {
     id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', slash: '/konarot',
-    tagline: 'A rotation helper: what to press next, with its own priority engine for eight specs, plus procs, cooldowns, trinkets and a PvP mode.',
+    tagline: 'A rotation helper: what to press next, with its own priority engine for every spec, plus procs, cooldowns, trinkets and a PvP mode.',
     who: 'Anyone who wants a next-button helper',
     images: [],
     sections: [
       ['What it does', `<p>Shows the next few buttons to press, built on Blizzard's own suggestion plus a SimC-style priority for your spec, with procs, burst windows, defensives and interrupts.
-        Eight specs have their own full priority engine: Feral (Wildstalker), Frost Death Knight, Unholy, Blood, Vengeance, Havoc, Guardian and Beast Mastery (Pack Leader).
-        All but Feral have been checked against SimulationCraft. Every other spec just follows Blizzard's suggestion.</p>`],
+        Every spec has its own full priority engine. Most are brand new: check your spec above to see whether it has been played in game yet.
+        Healer specs suggest damage by default, and healing too in delves or when you're the healer in a 5-player group.
+        <code>/konarot &lt;spec&gt; heal on</code>, <code>off</code> or <code>auto</code> changes that.</p>`],
       ['How it looks', `<ul>
         <li>A big icon for the next press, with the next two after it.</li>
         <li>Off-GCD cooldowns (like Incarnation or Pillar of Frost) sit as up to three small icons <b>above</b> the press they go with; trinkets and your potion ride along with your burst.</li>
@@ -66,7 +67,7 @@ const ADDONS = [
         <li><code>/konarot unlock</code> to drag it where you want it (mouse wheel = size), again to lock.</li>
         <li><code>/konarot cdm</code> lists the Cooldown Manager rows your spec's engine reads; make sure they're visible in Blizzard's Cooldown Manager.</li>
         <li><code>/konarot off</code> / <code>on</code> turns it off or on for the current spec only.</li>
-        <li><code>/konarot &lt;spec&gt;</code> lists that spec's options. The specs are <code>feral</code>, <code>frost</code>, <code>unholy</code>, <code>blood</code>, <code>vengeance</code>, <code>havoc</code>, <code>guardian</code> and <code>bm</code>.</li>
+        <li><code>/konarot &lt;spec&gt;</code> lists that spec's options. Your spec's word is on its tile above.</li>
         <li><code>/konarot &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
         <li><code>/konarot feral tf off</code> stops it suggesting Tiger's Fury, if you macro it into your other buttons.</li>
         <li><code>/konarot options</code> for everything else.</li>
@@ -113,7 +114,7 @@ function specsHtml() {
       return `<button type="button" class="rs-spec ${st}${adSpec === key ? ' on' : ''}" data-rs="${esc(key)}" aria-pressed="${adSpec === key}"><span>${esc(sp)}</span><i>${RS_LABEL[st]}</i></button>`; }).join('')}</div></div>`;
   return `<div class="card-head"><h2>Is my spec ready?</h2></div>
     <p class="lead">Pick your spec for its macros and Cooldown Manager setup.</p>
-    <p class="rs-key"><span class="ready">Ready</span> played in game and tuned. <span class="test">Needs testing</span> its engine is finished and checked in sims, but not played yet. <span class="none">Not yet</span> no engine: it only follows Blizzard's suggestion.</p>
+    <p class="rs-key"><span class="ready">Ready</span> played in game. <span class="test">Needs testing</span> its engine is built, but not played in game yet.</p>
     <div class="rs-grid">${ROT_CLASSES.map(row).join('')}</div>
     <div id="rs-detail" aria-live="polite">${adSpec ? specDetail(adSpec) : ''}</div>`;
 }
@@ -126,17 +127,17 @@ function specDetail(key) {
   const racial = d.macros.some(m => m.lines.includes('{racial}'));
   const groups = [...new Set(d.cdm.map(c => c.where))];
   return `<div class="rs-box">${head}
-    <p><b>${RS_LABEL[d.st]}.</b> ${d.note}</p>
+    <p><b>${RS_LABEL[d.st]}.</b> ${d.note} Its options: <code>/konarot ${d.word}</code>.</p>
     <h4>Macros</h4>
-    <p class="hint">Make each one in game with <code>/macro</code>. Swap <b>Light's Potential</b> for the potion you use. 13 and 14 are your trinket slots.</p>
+    ${d.macros.length ? `<p class="hint">Make each one in game with <code>/macro</code>. Swap <b>Light's Potential</b> for the potion you use. 13 and 14 are your trinket slots.</p>` : `<p>No macro has been worked out for this spec yet.${d.burst ? ` The helper shows your trinkets and potion with <b>${esc(d.burst)}</b>.` : ''}</p>`}
     ${racial ? `<label class="rs-racial">Your damage racial <select id="rs-racial"><option value="">None</option>${['Ancestral Call', 'Berserking', 'Blood Fury', 'Fireblood'].map(r => `<option${adRacial.r === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}
     <div class="rs-macros">${d.macros.map((m, i) => `<div class="rs-macro"><div class="rs-mhead"><b>${esc(m.name)}</b><button type="button" class="rb-btn" data-mcopy="${i}">Copy</button></div><pre>${esc(macroText(m))}</pre></div>`).join('')}</div>
-    <p>${d.after}</p>
+    ${d.after ? `<p>${d.after}</p>` : ''}
     <h4>Blizzard's Cooldown Manager</h4>
-    <p class="hint">Open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. A missing spell only makes the helper guess more.</p>
+    ${d.cdm.length ? `<p class="hint">Open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. A missing spell only makes the helper guess more.</p>
     <div class="rs-cdm">${groups.map(g => `<div class="rs-group"><h5>${esc(g)}</h5><ul>${d.cdm.filter(c => c.where === g).map(c => `<li><a href="https://www.wowhead.com/spell=${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.maybe ? ' <em>if it\'s offered</em>' : ''}${c.why ? `<span>${esc(c.why)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>
     ${d.cdm.some(c => c.maybe) ? `<p class="hint"><em>If it's offered</em>: we haven't confirmed the game lists this one. If you can't find it, skip it.</p>` : ''}
-    <p>Then type <code>/konarot cdm</code> out of combat. It lists what it found and what's missing.</p></div>`;
+    <p>Then type <code>/konarot cdm</code> out of combat. It lists what it found and what's missing.</p>` : '<p>The addon has no list for this spec yet, so there\'s nothing to set up.</p>'}</div>`;
 }
 
 document.addEventListener('click', e => {
