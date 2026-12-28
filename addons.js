@@ -7,8 +7,8 @@ const ADDONS = [
     tagline: 'Our loot rolls, the way we run them: a roll popup for raiders and a roll window for the loot master.',
     who: 'Everyone in the raid',
     images: [
-      { src: 'addons/img/rolls-popup.png', cap: 'The roll popup a raider gets when an item is put up (shown in test mode).' },
-      { src: 'addons/img/rolls-window.png', cap: 'The loot master\'s Rolling window: the rolls ranked by our rules, super rolls used this week on the left, items rolled this week on the right.' },
+      { src: 'addons/img/rolls-popup.png?v=2', cap: 'The roll popup a raider gets when an item is put up (shown in test mode).' },
+      { src: 'addons/img/rolls-window.png?v=2', cap: 'The loot master\'s Rolling window: the rolls ranked by our rules, super rolls used this week on the left, items rolled this week on the right.' },
     ],
     sections: [
       ['What it does', `<p>Rolls follows our <a href="#rules" data-tab="rules">loot rules</a>:
