@@ -1,6 +1,6 @@
 /* Raid > Addons: the guild's own addons - a card for each with its read-me and download.
    Rotation also has class / spec tiles; their data is in rotation-specs.js. The zips live in addons/ next to this page; to update one, replace
-   its zip (and bump `version` / `updated` below). */
+   its zip (and bump `version` / `updated` below, and `build` for a second zip on the same day). */
 const ADDONS = [
   {
     id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.97.0', updated: '2026-12-27', slash: '/apoth roll',
@@ -48,7 +48,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', slash: '/konarot',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', build: 3, slash: '/konarot',
     tagline: 'A rotation helper: what to press next, with its own priority engine for every spec, plus procs, cooldowns, trinkets and a PvP mode.',
     who: 'Anyone who wants a next-button helper',
     images: [],
@@ -64,8 +64,8 @@ const ADDONS = [
         <li>The finisher glows when you're at full combo points.</li>
       </ul>`],
       ['Setting it up', `<ul>
-        <li><code>/konarot unlock</code> to drag it where you want it (mouse wheel = size), again to lock.</li>
-        <li><code>/konarot cdm</code> lists the Cooldown Manager rows your spec's engine reads; make sure they're visible in Blizzard's Cooldown Manager.</li>
+        <li><code>/konarot unlock</code> to drag it where you want it (mouse wheel = size), again to lock. Or pick a spot in <code>/konarot options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
+        <li><code>/konarot cdm</code> lists the Cooldown Manager rows your spec's engine reads; make sure they're shown in Blizzard's Cooldown Manager. It also warns you if a whole section is hidden.</li>
         <li><code>/konarot off</code> / <code>on</code> turns it off or on for the current spec only.</li>
         <li><code>/konarot &lt;spec&gt;</code> lists that spec's options. Your spec's word is on its tile above.</li>
         <li><code>/konarot &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
@@ -89,7 +89,7 @@ function addonsRender() {
     <p class="hint">For: ${esc(a.who)}</p>
     <div class="ad-actions">
       <button type="button" class="rb-btn big ad-read" data-ad="${a.id}" aria-expanded="${adOpen === a.id}" aria-controls="ad-panel">${adOpen === a.id ? 'Close read-me' : a.id === 'rotation' ? 'Read-me &amp; spec setup' : 'Read-me'}</button>
-      <a class="rb-btn big" href="${a.zip}?d=${a.updated}" download="${esc(a.name)}.zip">&#11015; Download</a>
+      <a class="rb-btn big" href="${a.zip}?d=${a.updated}${a.build ? '-' + a.build : ''}" download="${esc(a.name)}.zip">&#11015; Download</a>
     </div></div>`;
   const a = ADDONS.find(x => x.id === adOpen);
   el.innerHTML = `<div class="card"><div class="card-head"><h2>Guild addons</h2></div>
