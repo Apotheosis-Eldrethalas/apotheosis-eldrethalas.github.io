@@ -51,7 +51,9 @@ const ADDONS = [
     id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', build: 5, slash: '/konarot',
     tagline: 'A rotation helper: what to press next, with its own priority engine for every spec, plus procs, cooldowns, trinkets and a PvP mode.',
     who: 'Anyone who wants a next-button helper',
-    images: [],
+    images: [
+      { src: 'addons/img/rotation-helper.png?v=1', width: 390, cap: 'The helper in game: the big icon is what to press now, the next two presses are to its right, and the small icons above are cooldowns to use along with it.' },
+    ],
     sections: [
       ['What it does', `<p>Shows the next few buttons to press, built on Blizzard's own suggestion plus a SimC-style priority for your spec, with procs, burst windows, defensives and interrupts.
         Every spec has its own full priority engine. Most are brand new: check your spec above to see whether it has been played in game yet.
@@ -132,7 +134,7 @@ function addonsRender() {
         <li>Put the folder inside into <code>World of Warcraft\\_retail_\\Interface\\AddOns\\</code> (the folder goes straight in there, not inside another folder).</li>
         <li>Restart the game. It's listed as <b>${esc(a.name)}</b> under <b>Apotheosis</b> in the AddOns list on the character screen.</li>
         <li>Updating: download again and replace the folder. Your settings stay.</li></ol></div>
-      ${a.images.length ? `<div class="ad-shots">${a.images.map(i => `<figure><a href="${i.src}" target="_blank" rel="noopener"><img src="${i.src}" alt="${esc(a.name)} screenshot" loading="lazy"></a><figcaption class="hint">${esc(i.cap)}</figcaption></figure>`).join('')}</div>` : ''}
+      ${a.images.length ? `<div class="ad-shots">${a.images.map(i => `<figure><a href="${i.src}" target="_blank" rel="noopener"><img src="${i.src}" alt="${esc(a.name)} screenshot" loading="lazy"${i.width ? ` style="width:min(${i.width}px,100%)"` : ''}></a><figcaption class="hint">${esc(i.cap)}</figcaption></figure>`).join('')}</div>` : ''}
       ${a.sections.map(([h, body]) => `<div class="ad-sec"><h3>${esc(h)}</h3>${body}</div>`).join('')}
     </div>` : ''}</div>`;
 }
