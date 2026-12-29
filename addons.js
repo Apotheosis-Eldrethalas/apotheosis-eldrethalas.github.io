@@ -3,7 +3,7 @@
    its zip (and bump `version` / `updated` below, and `build` for a second zip on the same day). */
 const ADDONS = [
   {
-    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.97.0', updated: '2026-12-28', slash: '/apoth roll',
+    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.97.0', updated: '2026-12-28', build: 2, slash: '/apoth roll',
     tagline: 'Our loot rolls, the way we run them: a roll popup for raiders and a roll window for the loot master.',
     who: 'Everyone in the raid',
     images: [
@@ -43,7 +43,7 @@ const ADDONS = [
         <tr><td><code>/apoth roll [item]</code></td><td>start a roll on an item (shift-click it in)</td></tr>
         <tr><td><code>/apoth roll import</code></td><td>paste the roster from the site</td></tr>
         <tr><td><code>/apoth roll test</code> &middot; <code>testall</code></td><td>try it solo</td></tr>
-        <tr><td><code>/konarolls options</code></td><td>settings (also Esc &rarr; Options &rarr; AddOns &rarr; Rolls)</td></tr>
+        <tr><td>Settings</td><td>Esc &rarr; Options &rarr; AddOns &rarr; Rolls</td></tr>
       </table>`],
     ],
   },
@@ -78,7 +78,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.97.0', updated: '2026-12-28', slash: '/konabars',
+    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.97.0', updated: '2026-12-28', build: 2, slash: '/apothbars',
     tagline: "Fades Blizzard's action bars, bags, micro menu and more until you mouse over them.",
     who: 'Anyone who wants a cleaner screen',
     images: [],
@@ -90,7 +90,7 @@ const ADDONS = [
         <li>The Cooldown Manager's four sections. They turn invisible but aren't hidden, so <b>Rotation</b> can still read them.</li>
       </ul>`],
       ['Setting it up', `<ul>
-        <li><code>/konabars</code> opens the settings, or go to Esc &rarr; Options &rarr; AddOns &rarr; Bars.</li>
+        <li><code>/apothbars</code> opens the settings, or go to Esc &rarr; Options &rarr; AddOns &rarr; Bars.</li>
         <li><b>Out of the box</b> it fades Action Bars 4 to 8, the pet and stance bars, bags and the micro menu. Action Bars 1 to 3, buffs, debuffs and the Cooldown Manager stay visible until you tick them.</li>
         <li><b>In combat:</b> tick this under Always show if you want every faded bar back during fights. It's off to start with.</li>
         <li>You can also change how fast bars fade, how long they wait first, and how see-through they get.</li>
@@ -100,8 +100,8 @@ const ADDONS = [
         <li>If Action Bar 1 is set to fade, it still shows while skyriding and in vehicles. You can turn either off.</li>
       </ul>`],
       ['Commands', `<table class="ad-cmds">
-        <tr><td><code>/konabars</code></td><td>open the settings</td></tr>
-        <tr><td><code>/konabars bars</code></td><td>show everything that's faded; type it again to go back</td></tr>
+        <tr><td><code>/apothbars</code></td><td>open the settings</td></tr>
+        <tr><td><code>/apothbars bars</code></td><td>show everything that's faded; type it again to go back</td></tr>
       </table>`],
       ['Good to know', `<p>Don't run it together with BlizzardBars_Mouseover, because both would control the same bars.</p>`],
       ['Credits', `<p>Parts are adapted from <a href="https://github.com/AvyAddons/BlizzardBars_Mouseover" target="_blank" rel="noopener">BlizzardBars_Mouseover</a> by Avyiel, used under its MIT-style license.</p>`],
