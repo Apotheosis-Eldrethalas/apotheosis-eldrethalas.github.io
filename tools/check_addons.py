@@ -57,6 +57,7 @@ for p in sorted(glob.glob(os.path.join(ADDON, 'KonasAddon', 'Modules', '*Engine.
 for p in sorted(glob.glob(os.path.join(ADDON, 'KonasAddon', 'Modules', '*Engines.lua'))):  # several specs per file
     text = norm(open(p, 'rb').read())
     parts = re.findall(rb'\bkey = "[A-Z]+_\d"', text) + re.findall(rb'^\s*needs = \{.*?\} \},?$', text, re.S | re.M)
+    parts += re.findall(rb'\bids = \{[^}]*\}|Kit\.Row\([^)]*\)', text)  # optional rows
     now[os.path.basename(p)] = hashlib.sha256(b'\n'.join(parts)).hexdigest()
 tuning = norm(open(os.path.join(ADDON, 'KonasAddon', 'Personal', 'Tuning.lua'), 'rb').read())
 now['anchors'] = hashlib.sha256(b'\n'.join(re.findall(rb'anchor = \{[^}]*\}', tuning))).hexdigest()

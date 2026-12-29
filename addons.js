@@ -48,7 +48,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', build: 3, slash: '/konarot',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', build: 4, slash: '/konarot',
     tagline: 'A rotation helper: what to press next, with its own priority engine for every spec, plus procs, cooldowns, trinkets and a PvP mode.',
     who: 'Anyone who wants a next-button helper',
     images: [],
@@ -65,7 +65,7 @@ const ADDONS = [
       </ul>`],
       ['Setting it up', `<ul>
         <li><code>/konarot unlock</code> to drag it where you want it (mouse wheel = size), again to lock. Or pick a spot in <code>/konarot options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
-        <li><code>/konarot cdm</code> lists the Cooldown Manager rows your spec's engine reads; make sure they're shown in Blizzard's Cooldown Manager. It also warns you if a whole section is hidden.</li>
+        <li><code>/konarot cdm</code> lists the Cooldown Manager rows your spec's engine reads, required or optional; make sure they're shown in Blizzard's Cooldown Manager. It also warns you if a whole section is hidden.</li>
         <li><code>/konarot off</code> / <code>on</code> turns it off or on for the current spec only.</li>
         <li><code>/konarot &lt;spec&gt;</code> lists that spec's options. Your spec's word is on its tile above.</li>
         <li><code>/konarot &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
@@ -134,10 +134,10 @@ function specDetail(key) {
     <div class="rs-macros">${d.macros.map((m, i) => `<div class="rs-macro"><div class="rs-mhead"><b>${esc(m.name)}</b><button type="button" class="rb-btn" data-mcopy="${i}">Copy</button></div><pre>${esc(macroText(m))}</pre></div>`).join('')}</div>
     ${d.after ? `<p>${d.after}</p>` : ''}
     <h4>Blizzard's Cooldown Manager</h4>
-    ${d.cdm.length ? `<p class="hint">Open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. A missing spell only makes the helper guess more.</p>
+    ${d.cdm.length ? `<p class="hint">Open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. ${d.optional ? 'None of these are required. Each one makes the helper more exact.' : 'A missing spell only makes the helper guess more.'}</p>
     <div class="rs-cdm">${groups.map(g => `<div class="rs-group"><h5>${esc(g)}</h5><ul>${d.cdm.filter(c => c.where === g).map(c => `<li><a href="https://www.wowhead.com/spell=${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.maybe ? ' <em>if it\'s offered</em>' : ''}${c.why ? `<span>${esc(c.why)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>
     ${d.cdm.some(c => c.maybe) ? `<p class="hint"><em>If it's offered</em>: we haven't confirmed the game lists this one. If you can't find it, skip it.</p>` : ''}
-    <p>Then type <code>/konarot cdm</code> out of combat. It lists what it found and what's missing.</p>` : '<p>The addon has no list for this spec yet, so there\'s nothing to set up.</p>'}</div>`;
+    <p>Then type <code>/konarot cdm</code> out of combat. It lists what it found and what's missing.</p>` : '<p>Nothing to set up: this spec\'s engine doesn\'t read anything from it.</p>'}</div>`;
 }
 
 document.addEventListener('click', e => {

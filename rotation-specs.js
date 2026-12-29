@@ -3,6 +3,7 @@
    branch konas-addon). tools/check_addons.py says when those change.
    st: ready (played in game) | test (engine done, not played yet). A spec that isn't here has no engine.
    word: its /konarot word. burst: the spell the helper shows trinkets and potion with (Personal/Tuning.lua "anchor").
+   optional: nothing in cdm is required, the engine works without (its `buffs` ids and Kit.Row reads).
    maybe: not confirmed that the game offers this entry. {racial} = the damage racial picked on the page. */
 const ROT_CLASSES = [
   ['Death Knight', ['Blood', 'Frost', 'Unholy']], ['Demon Hunter', ['Havoc', 'Vengeance', 'Devourer']],
@@ -13,7 +14,7 @@ const ROT_CLASSES = [
   ['Shaman', ['Elemental', 'Enhancement', 'Restoration']], ['Warlock', ['Affliction', 'Demonology', 'Destruction']],
   ['Warrior', ['Arms', 'Fury', 'Protection']],
 ];
-const RS_BUFF = 'Tracked Buffs', RS_BAR = 'Tracked Bars (or Tracked Buffs)', RS_ESS = 'Essential Cooldowns';
+const RS_BUFF = 'Tracked Buffs', RS_BAR = 'Tracked Bars (or Tracked Buffs)', RS_ESS = 'Essential Cooldowns', RS_ANY = 'Tracked Buffs or Tracked Bars';
 const rsBurst = spell => ({ name: spell + ' + burst', lines: ['#showtooltip ' + spell, "/use Light's Potential", '{racial}', '/use 13', '/use 14', '/cast ' + spell] });
 const rsAfter = (cmd, what) => `Once it's on your bar, type <code>/konarot ${cmd} macro on</code>. The helper then stops showing ${what || 'the potion and trinkets'} separately. Press the macro when the helper shows its spell.`;
 const ROT_SPECS = {
@@ -91,7 +92,7 @@ const ROT_SPECS = {
     ] },
   // the 2026-12-28 engines: no burst macro worked out yet
   "Demon Hunter|Devourer": { word: "devourer", st: 'test', burst: "Void Metamorphosis",
-    note: "Not checked in sims yet.", macros: [], cdm: [] },
+    note: "Not checked in sims yet.", macros: [], optional: true, cdm: [ { name: "Void Metamorphosis", id: 1217607, where: RS_ANY, maybe: true }, { name: "Soulburst", id: 1297433, where: RS_ANY, maybe: true } ] },
   "Druid|Balance": { word: "balance", st: 'test', burst: "Celestial Alignment or Incarnation",
     note: "In sims it lands 9 to 15% behind SimulationCraft's own list.", macros: [], cdm: [ { name: "Eclipse (Solar)", id: 48517, where: RS_BUFF, maybe: true }, { name: "Eclipse (Lunar)", id: 48518, where: RS_BUFF, maybe: true } ] },
   "Druid|Restoration": { word: "rdruid", st: 'test', burst: "",
@@ -113,33 +114,33 @@ const ROT_SPECS = {
   "Mage|Frost": { word: "frostmage", st: 'test', burst: "Frozen Orb",
     note: "In sims, Spellslinger lands 9 to 11% behind SimulationCraft's own list and Frostfire 6 to 22%, because addons can't read Freezing stacks.", macros: [], cdm: [ { name: "Brain Freeze", id: 190446, where: RS_BUFF, maybe: true }, { name: "Fingers of Frost", id: 44544, where: RS_BUFF, maybe: true } ] },
   "Monk|Brewmaster": { word: "brew", st: 'test', burst: "Invoke Niuzao",
-    note: "Not checked in sims yet.", macros: [], cdm: [] },
+    note: "Not checked in sims yet.", macros: [], optional: true, cdm: [ { name: "Blackout Combo", id: 228563, where: RS_ANY, maybe: true } ] },
   "Monk|Mistweaver": { word: "mw", st: 'test', burst: "",
-    note: "A healer: it suggests damage by default, and healing too in delves or when you're the healer in a 5-player group. Sims can't check healing.", macros: [], cdm: [] },
+    note: "A healer: it suggests damage by default, and healing too in delves or when you're the healer in a 5-player group. Sims can't check healing.", macros: [], optional: true, cdm: [ { name: "Teachings of the Monastery", id: 202090, where: RS_ANY, maybe: true } ] },
   "Monk|Windwalker": { word: "ww", st: 'test', burst: "Invoke Xuen",
-    note: "Not checked in sims yet.", macros: [], cdm: [] },
+    note: "Not checked in sims yet.", macros: [], optional: true, cdm: [ { name: "Zenith", id: 1249625, where: RS_ANY, maybe: true }, { name: "Dance of Chi-Ji", id: 325202, where: RS_ANY, maybe: true }, { name: "Blackout Kick!", id: 116768, where: RS_ANY, maybe: true } ] },
   "Paladin|Holy": { word: "holypal", st: 'test', burst: "Avenging Wrath",
-    note: "A healer: it suggests damage by default, and healing too in delves or when you're the healer in a 5-player group. Sims can't check healing.", macros: [], cdm: [] },
+    note: "A healer: it suggests damage by default, and healing too in delves or when you're the healer in a 5-player group. Sims can't check healing.", macros: [], optional: true, cdm: [ { name: "Infusion of Light", id: 54149, where: RS_ANY, maybe: true } ] },
   "Paladin|Protection": { word: "protpal", st: 'test', burst: "Avenging Wrath",
-    note: "Not checked in sims yet.", macros: [], cdm: [] },
+    note: "Not checked in sims yet.", macros: [], optional: true, cdm: [ { name: "Shining Light", id: 327510, where: RS_ANY, maybe: true } ] },
   "Paladin|Retribution": { word: "ret", st: 'test', burst: "Avenging Wrath",
-    note: "In sims it lands 7 to 11% behind SimulationCraft's own list.", macros: [], cdm: [] },
+    note: "In sims it lands 7 to 11% behind SimulationCraft's own list.", macros: [], optional: true, cdm: [ { name: "Art of War", id: 406086, where: RS_ANY, maybe: true }, { name: "Righteous Cause", id: 402916, where: RS_ANY, maybe: true }, { name: "Empyrean Power", id: 326733, where: RS_ANY, maybe: true }, { name: "Divine Arbiter", id: 1306161, where: RS_ANY, maybe: true }, { name: "Empyrean Legacy", id: 387178, where: RS_ANY, maybe: true } ] },
   "Priest|Discipline": { word: "disc", st: 'test', burst: "",
     note: "A healer: it suggests damage by default, and healing too in delves or when you're the healer in a 5-player group. Sims can't check healing.", macros: [], cdm: [] },
   "Priest|Holy": { word: "holypriest", st: 'test', burst: "",
     note: "A healer: it suggests damage by default, and healing too in delves or when you're the healer in a 5-player group. Sims can't check healing.", macros: [], cdm: [] },
   "Priest|Shadow": { word: "shadow", st: 'test', burst: "Voidform",
-    note: "Not checked in sims yet.", macros: [], cdm: [] },
+    note: "Not checked in sims yet.", macros: [], optional: true, cdm: [ { name: "Voidform", id: 194249, where: RS_ANY, maybe: true }, { name: "Mind Flay: Insanity", id: 391401, where: RS_ANY, maybe: true } ] },
   "Rogue|Assassination": { word: "assa", st: 'test', burst: "Deathmark",
     note: "In sims it lands 1 to 5% behind SimulationCraft's own list.", macros: [], cdm: [] },
   "Rogue|Outlaw": { word: "outlaw", st: 'test', burst: "Adrenaline Rush",
-    note: "In sims it lands 5 to 8% behind SimulationCraft's own list.", macros: [], cdm: [] },
+    note: "In sims it lands 5 to 8% behind SimulationCraft's own list.", macros: [], optional: true, cdm: [ { name: "Blade Flurry", id: 13877, where: RS_ANY, maybe: true }, { name: "Opportunity", id: 195627, where: RS_ANY, maybe: true }, { name: "Audacity", id: 386270, where: RS_ANY, maybe: true } ] },
   "Rogue|Subtlety": { word: "sub", st: 'test', burst: "Shadow Blades",
-    note: "In sims it lands 5 to 9% behind SimulationCraft's own list.", macros: [], cdm: [] },
+    note: "In sims it lands 5 to 9% behind SimulationCraft's own list.", macros: [], optional: true, cdm: [ { name: "Shadow Dance", id: 185422, where: RS_ANY, maybe: true }, { name: "Slice and Dice", id: 315496, where: RS_ANY, maybe: true }, { name: "Darkest Night", id: 457280, where: RS_ANY, maybe: true, why: "Deathstalker only" } ] },
   "Shaman|Elemental": { word: "ele", st: 'test', burst: "Ascendance",
-    note: "Not checked in sims yet.", macros: [], cdm: [] },
+    note: "Not checked in sims yet.", macros: [], optional: true, cdm: [ { name: "Stormkeeper", id: 191634, where: RS_ANY, maybe: true }, { name: "Master of the Elements", id: 260734, where: RS_ANY, maybe: true }, { name: "Lava Surge", id: 77762, where: RS_ANY, maybe: true }, { name: "Ascendance", id: 114050, where: RS_ANY, maybe: true } ] },
   "Shaman|Enhancement": { word: "enh", st: 'test', burst: "Doom Winds",
-    note: "Not checked in sims yet.", macros: [], cdm: [] },
+    note: "Not checked in sims yet.", macros: [], optional: true, cdm: [ { name: "Doom Winds", id: 384352, where: RS_ANY, maybe: true }, { name: "Crash Lightning", id: 187878, where: RS_ANY, maybe: true }, { name: "Hot Hand", id: 215785, where: RS_ANY, maybe: true }, { name: "Ascendance", id: 114051, where: RS_ANY, maybe: true } ] },
   "Shaman|Restoration": { word: "rsham", st: 'test', burst: "",
     note: "A healer: it suggests damage by default, and healing too in delves or when you're the healer in a 5-player group. Sims can't check healing.", macros: [], cdm: [] },
   "Warlock|Affliction": { word: "aff", st: 'test', burst: "Summon Darkglare",
@@ -149,9 +150,9 @@ const ROT_SPECS = {
   "Warlock|Destruction": { word: "destro", st: 'test', burst: "Summon Infernal",
     note: "In sims it lands 3 to 11% behind SimulationCraft's own list.", macros: [], cdm: [ { name: "Backdraft", id: 117828, where: RS_BUFF, maybe: true } ] },
   "Warrior|Arms": { word: "arms", st: 'test', burst: "Avatar",
-    note: "In sims it lands 1 to 3% behind SimulationCraft's own list.", macros: [], cdm: [] },
+    note: "In sims it lands 1 to 3% behind SimulationCraft's own list.", macros: [], optional: true, cdm: [ { name: "Sudden Death", id: 52437, where: RS_ANY, maybe: true }, { name: "Collateral Damage", id: 334783, where: RS_ANY, maybe: true }, { name: "Colossal Might", id: 440989, where: RS_ANY, maybe: true, why: "Colossus only" } ] },
   "Warrior|Fury": { word: "fury", st: 'test', burst: "Recklessness",
-    note: "In sims it lands 1 to 3% behind SimulationCraft's own list.", macros: [], cdm: [] },
+    note: "In sims it lands 1 to 3% behind SimulationCraft's own list.", macros: [], optional: true, cdm: [ { name: "Enrage", id: 184362, where: RS_ANY, maybe: true }, { name: "Whirlwind", id: 85739, where: RS_ANY, maybe: true }, { name: "Recklessness", id: 1719, where: RS_ANY, maybe: true }, { name: "Sudden Death", id: 280776, where: RS_ANY, maybe: true }, { name: "Hack and Slash", id: 383877, where: RS_ANY, maybe: true }, { name: "Thunder Blast", id: 435615, where: RS_ANY, maybe: true, why: "Mountain Thane only" } ] },
   "Warrior|Protection": { word: "protwar", st: 'test', burst: "Avatar",
-    note: "Not checked in sims yet.", macros: [], cdm: [] },
+    note: "Not checked in sims yet.", macros: [], optional: true, cdm: [ { name: "Revenge!", id: 5302, where: RS_ANY, maybe: true }, { name: "Sudden Death", id: 52437, where: RS_ANY, maybe: true }, { name: "Thunder Blast", id: 435615, where: RS_ANY, maybe: true, why: "Mountain Thane only" }, { name: "Colossal Might", id: 440989, where: RS_ANY, maybe: true, why: "Colossus only" } ] },
 };
