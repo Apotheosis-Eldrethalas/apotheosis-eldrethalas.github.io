@@ -2,7 +2,7 @@
    Taken from the addon itself: Personal/MacroData.lua and each engine's NEEDS list (repo World-of-Warcraft,
    branch konas-addon). tools/check_addons.py says when those change.
    st: ready (played in game) | test (engine done, not played yet). A spec that isn't here has no engine.
-   word: its /konarot word. burst: the spell the helper shows trinkets and potion with (Personal/Tuning.lua "anchor").
+   word: its /apoth word. burst: the spell the helper shows trinkets and potion with (Personal/Tuning.lua "anchor").
    optional: nothing in cdm is required, the engine works without (its `buffs` ids and Kit.Row reads).
    maybe: not confirmed that the game offers this entry. {racial} = the damage racial picked on the page. */
 const ROT_CLASSES = [
@@ -16,7 +16,7 @@ const ROT_CLASSES = [
 ];
 const RS_BUFF = 'Tracked Buffs', RS_BAR = 'Tracked Bars (or Tracked Buffs)', RS_ESS = 'Essential Cooldowns', RS_ANY = 'Tracked Buffs or Tracked Bars';
 const rsBurst = spell => ({ name: spell + ' + burst', lines: ['#showtooltip ' + spell, "/use Light's Potential", '{racial}', '/use 13', '/use 14', '/cast ' + spell] });
-const rsAfter = (cmd, what) => `Once it's on your bar, type <code>/konarot ${cmd} macro on</code>. The helper then stops showing ${what || 'the potion and trinkets'} separately. Press the macro when the helper shows its spell.`;
+const rsAfter = (cmd, what) => `Once it's on your bar, type <code>/apoth ${cmd} macro on</code>. The helper then stops showing ${what || 'the potion and trinkets'} separately. Press the macro when the helper shows its spell.`;
 const ROT_SPECS = {
   'Death Knight|Blood': { word: 'blood', st: 'test', note: "Covers San'layn and Deathbringer.",
     macros: [rsBurst('Dancing Rune Weapon')], after: rsAfter('blood'),
@@ -45,7 +45,7 @@ const ROT_SPECS = {
       { name: 'Essence of the Blood Queen', id: 433925, where: RS_BUFF, maybe: true, why: "San'layn only" },
       { name: 'Dark Transformation', id: 1233448, where: RS_BAR },
     ] },
-  'Demon Hunter|Havoc': { word: 'havoc', st: 'test', note: 'Covers Aldrachi Reaver and Fel-scarred. It suggests Vengeful Retreat as part of the rotation; <code>/konarot havoc vr off</code> removes the jump.',
+  'Demon Hunter|Havoc': { word: 'havoc', st: 'test', note: 'Covers Aldrachi Reaver and Fel-scarred. It suggests Vengeful Retreat as part of the rotation; <code>/apoth havoc vr off</code> removes the jump.',
     macros: [rsBurst('Vengeful Retreat')], after: rsAfter('havoc'),
     cdm: [
       { name: 'Rending Strike', id: 442442, where: RS_BUFF, why: 'Aldrachi Reaver only' },
@@ -67,7 +67,7 @@ const ROT_SPECS = {
       { name: "Frantic Frenzy + Tiger's Fury", lines: ['#showtooltip Frantic Frenzy', "/cast Tiger's Fury", '/cast Frantic Frenzy'] },
       { name: 'Incarnation + trinkets + potion', lines: ['#showtooltip Incarnation: Avatar of Ashamane', '/cast Incarnation: Avatar of Ashamane', '/use 13', '/use 14', "/use Light's Potential"] },
     ],
-    after: "With the Tiger's Fury macros on your bar, type <code>/konarot feral tf off</code> so the helper stops suggesting it separately.",
+    after: "With the Tiger's Fury macros on your bar, type <code>/apoth feral tf off</code> so the helper stops suggesting it separately.",
     cdm: [
       { name: 'Rake', id: 1822, where: RS_ESS, why: 'Shows it on your target, with the refresh glow' },
       { name: 'Rip', id: 1079, where: RS_ESS, why: 'Same as Rake' },

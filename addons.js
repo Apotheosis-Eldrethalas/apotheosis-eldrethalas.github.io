@@ -3,7 +3,7 @@
    its zip (and bump `version` / `updated` below, and `build` for a second zip on the same day). */
 const ADDONS = [
   {
-    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.97.0', updated: '2026-12-28', build: 2, slash: '/apoth roll',
+    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.97.0', updated: '2026-12-28', build: 3, slash: '/apoth roll',
     tagline: 'Our loot rolls, the way we run them: a roll popup for raiders and a roll window for the loot master.',
     who: 'Everyone in the raid',
     images: [
@@ -43,12 +43,12 @@ const ADDONS = [
         <tr><td><code>/apoth roll [item]</code></td><td>start a roll on an item (shift-click it in)</td></tr>
         <tr><td><code>/apoth roll import</code></td><td>paste the roster from the site</td></tr>
         <tr><td><code>/apoth roll test</code> &middot; <code>testall</code></td><td>try it solo</td></tr>
-        <tr><td>Settings</td><td>Esc &rarr; Options &rarr; AddOns &rarr; Rolls</td></tr>
+        <tr><td><code>/apoth roll options</code></td><td>settings (also Esc &rarr; Options &rarr; AddOns &rarr; Rolls)</td></tr>
       </table>`],
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', build: 5, slash: '/konarot',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', build: 6, slash: '/apoth',
     tagline: 'A rotation helper: what to press next, with its own priority engine for every spec, plus procs, cooldowns, trinkets and a PvP mode.',
     who: 'Anyone who wants a next-button helper',
     images: [
@@ -58,7 +58,7 @@ const ADDONS = [
       ['What it does', `<p>Shows the next few buttons to press, built on Blizzard's own suggestion plus a SimC-style priority for your spec, with procs, burst windows, defensives and interrupts.
         Every spec has its own full priority engine. Most are brand new: check your spec above to see whether it has been played in game yet.
         Healer specs suggest damage by default, and healing too in delves or when you're the healer in a 5-player group.
-        <code>/konarot &lt;spec&gt; heal on</code>, <code>off</code> or <code>auto</code> changes that.</p>`],
+        <code>/apoth &lt;spec&gt; heal on</code>, <code>off</code> or <code>auto</code> changes that.</p>`],
       ['How it looks', `<ul>
         <li>A big icon for the next press, with the next two after it.</li>
         <li>Off-GCD cooldowns (like Incarnation or Pillar of Frost) sit as up to three small icons <b>above</b> the press they go with; trinkets and your potion ride along with your burst.</li>
@@ -66,19 +66,19 @@ const ADDONS = [
         <li>The finisher glows when you're at full combo points.</li>
       </ul>`],
       ['Setting it up', `<ul>
-        <li><code>/konarot unlock</code> to drag it where you want it (mouse wheel = size), again to lock. Or pick a spot in <code>/konarot options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
-        <li><code>/konarot cdm</code> lists the Cooldown Manager rows your spec's engine reads, required or optional; make sure they're shown in Blizzard's Cooldown Manager. It also warns you if a whole section is hidden.</li>
-        <li><code>/konarot off</code> / <code>on</code> turns it off or on for the current spec only.</li>
-        <li><code>/konarot &lt;spec&gt;</code> lists that spec's options. Your spec's word is on its tile above.</li>
-        <li><code>/konarot &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
-        <li><code>/konarot feral tf off</code> stops it suggesting Tiger's Fury, if you macro it into your other buttons.</li>
-        <li><code>/konarot options</code> for everything else.</li>
+        <li><code>/apoth unlock</code> to drag it where you want it (mouse wheel = size), again to lock. Or pick a spot in <code>/apoth options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
+        <li><code>/apoth cdm</code> lists the Cooldown Manager rows your spec's engine reads, required or optional; make sure they're shown in Blizzard's Cooldown Manager. It also warns you if a whole section is hidden.</li>
+        <li><code>/apoth off</code> / <code>on</code> turns it off or on for the current spec only.</li>
+        <li><code>/apoth &lt;spec&gt;</code> lists that spec's options. Your spec's word is on its tile above.</li>
+        <li><code>/apoth &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
+        <li><code>/apoth feral tf off</code> stops it suggesting Tiger's Fury, if you macro it into your other buttons.</li>
+        <li><code>/apoth options</code> for everything else.</li>
       </ul>`],
       ['Credits', `<p>Parts are ported from <a href="https://github.com/wealdly/JustAC" target="_blank" rel="noopener">JustAC</a> by wealdly. Licensed under GPL-3.0-or-later.</p>`],
     ],
   },
   {
-    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.97.0', updated: '2026-12-28', build: 2, slash: '/apothbars',
+    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.97.0', updated: '2026-12-28', build: 3, slash: '/apoth bars',
     tagline: "Fades Blizzard's action bars, bags, micro menu and more until you mouse over them.",
     who: 'Anyone who wants a cleaner screen',
     images: [],
@@ -90,7 +90,7 @@ const ADDONS = [
         <li>The Cooldown Manager's four sections. They turn invisible but aren't hidden, so <b>Rotation</b> can still read them.</li>
       </ul>`],
       ['Setting it up', `<ul>
-        <li><code>/apothbars</code> opens the settings, or go to Esc &rarr; Options &rarr; AddOns &rarr; Bars.</li>
+        <li><code>/apoth bars</code> opens the settings, or go to Esc &rarr; Options &rarr; AddOns &rarr; Bars.</li>
         <li><b>Out of the box</b> it fades Action Bars 4 to 8, the pet and stance bars, bags and the micro menu. Action Bars 1 to 3, buffs, debuffs and the Cooldown Manager stay visible until you tick them.</li>
         <li><b>In combat:</b> tick this under Always show if you want every faded bar back during fights. It's off to start with.</li>
         <li>You can also change how fast bars fade, how long they wait first, and how see-through they get.</li>
@@ -100,8 +100,8 @@ const ADDONS = [
         <li>If Action Bar 1 is set to fade, it still shows while skyriding and in vehicles. You can turn either off.</li>
       </ul>`],
       ['Commands', `<table class="ad-cmds">
-        <tr><td><code>/apothbars</code></td><td>open the settings</td></tr>
-        <tr><td><code>/apothbars bars</code></td><td>show everything that's faded; type it again to go back</td></tr>
+        <tr><td><code>/apoth bars</code></td><td>open the settings</td></tr>
+        <tr><td><code>/apoth bars show</code></td><td>show everything that's faded; type it again to go back</td></tr>
       </table>`],
       ['Good to know', `<p>Don't run it together with BlizzardBars_Mouseover, because both would control the same bars.</p>`],
       ['Credits', `<p>Parts are adapted from <a href="https://github.com/AvyAddons/BlizzardBars_Mouseover" target="_blank" rel="noopener">BlizzardBars_Mouseover</a> by Avyiel, used under its MIT-style license.</p>`],
@@ -159,7 +159,7 @@ function specDetail(key) {
   const racial = d.macros.some(m => m.lines.includes('{racial}'));
   const groups = [...new Set(d.cdm.map(c => c.where))];
   return `<div class="rs-box">${head}
-    <p><b>${RS_LABEL[d.st]}.</b> ${d.note} Its options: <code>/konarot ${d.word}</code>.</p>
+    <p><b>${RS_LABEL[d.st]}.</b> ${d.note} Its options: <code>/apoth ${d.word}</code>.</p>
     <h4>Macros</h4>
     ${d.macros.length ? `<p class="hint">Make each one in game with <code>/macro</code>. Swap <b>Light's Potential</b> for the potion you use. 13 and 14 are your trinket slots.</p>` : `<p>No macro has been worked out for this spec yet.${d.burst ? ` The helper shows your trinkets and potion with <b>${esc(d.burst)}</b>.` : ''}</p>`}
     ${racial ? `<label class="rs-racial">Your damage racial <select id="rs-racial"><option value="">None</option>${['Ancestral Call', 'Berserking', 'Blood Fury', 'Fireblood'].map(r => `<option${adRacial.r === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}
@@ -169,7 +169,7 @@ function specDetail(key) {
     ${d.cdm.length ? `<p class="hint">Open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. ${d.optional ? 'None of these are required. Each one makes the helper more exact.' : 'A missing spell only makes the helper guess more.'}</p>
     <div class="rs-cdm">${groups.map(g => `<div class="rs-group"><h5>${esc(g)}</h5><ul>${d.cdm.filter(c => c.where === g).map(c => `<li><a href="https://www.wowhead.com/spell=${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.maybe ? ' <em>if it\'s offered</em>' : ''}${c.why ? `<span>${esc(c.why)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>
     ${d.cdm.some(c => c.maybe) ? `<p class="hint"><em>If it's offered</em>: we haven't confirmed the game lists this one. If you can't find it, skip it.</p>` : ''}
-    <p>Then type <code>/konarot cdm</code> out of combat. It lists what it found and what's missing.</p>` : '<p>Nothing to set up: this spec\'s engine doesn\'t read anything from it.</p>'}</div>`;
+    <p>Then type <code>/apoth cdm</code> out of combat. It lists what it found and what's missing.</p>` : '<p>Nothing to set up: this spec\'s engine doesn\'t read anything from it.</p>'}</div>`;
 }
 
 document.addEventListener('click', e => {
