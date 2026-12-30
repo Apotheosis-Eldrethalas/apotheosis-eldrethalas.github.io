@@ -3,7 +3,7 @@
    its zip (and bump `version` / `updated` below, and `build` for a second zip on the same day). */
 const ADDONS = [
   {
-    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.97.0', updated: '2026-12-28', build: 3, slash: '/apoth roll',
+    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.97.1', updated: '2026-12-29', slash: '/apoth roll',
     tagline: 'Our loot rolls, the way we run them: a roll popup for raiders and a roll window for the loot master.',
     who: 'Everyone in the raid',
     images: [
@@ -48,7 +48,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.0', updated: '2026-12-28', build: 6, slash: '/apoth',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.1', updated: '2026-12-29', slash: '/apoth',
     tagline: 'A rotation helper: what to press next, with its own priority engine for every spec, plus procs, cooldowns, trinkets and a PvP mode.',
     who: 'Anyone who wants a next-button helper',
     images: [
@@ -78,7 +78,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.97.0', updated: '2026-12-28', build: 3, slash: '/apoth bars',
+    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.97.1', updated: '2026-12-29', slash: '/apoth bars',
     tagline: "Fades Blizzard's action bars, bags, micro menu and more until you mouse over them.",
     who: 'Anyone who wants a cleaner screen',
     images: [],

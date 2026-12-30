@@ -152,7 +152,10 @@ const ROT_SPECS = {
   "Warrior|Arms": { word: "arms", st: 'test', burst: "Avatar",
     note: "In sims it lands 1 to 3% behind SimulationCraft's own list.", macros: [], optional: true, cdm: [ { name: "Sudden Death", id: 52437, where: RS_ANY, maybe: true }, { name: "Collateral Damage", id: 334783, where: RS_ANY, maybe: true }, { name: "Colossal Might", id: 440989, where: RS_ANY, maybe: true, why: "Colossus only" } ] },
   "Warrior|Fury": { word: "fury", st: 'test', burst: "Recklessness",
-    note: "In sims it lands 1 to 3% behind SimulationCraft's own list.", macros: [], optional: true, cdm: [ { name: "Enrage", id: 184362, where: RS_ANY, maybe: true }, { name: "Whirlwind", id: 85739, where: RS_ANY, maybe: true }, { name: "Recklessness", id: 1719, where: RS_ANY, maybe: true }, { name: "Sudden Death", id: 280776, where: RS_ANY, maybe: true }, { name: "Hack and Slash", id: 383877, where: RS_ANY, maybe: true }, { name: "Thunder Blast", id: 435615, where: RS_ANY, maybe: true, why: "Mountain Thane only" } ] },
+    note: "Rebuilt in 0.97.1, with separate lists for Slayer and Mountain Thane, on one target and on packs. This version hasn't been checked in sims yet.", macros: [], optional: true, cdm: [
+      { name: "Enrage", id: 184362, where: RS_BUFF, maybe: true }, { name: "Sudden Death", id: 280776, where: RS_BUFF, maybe: true }, { name: "Hack and Slash", id: 383873, where: RS_BUFF, maybe: true },
+      { name: "Whirlwind", id: 85739, where: RS_BUFF, maybe: true, why: "With Improved Whirlwind" }, { name: "Recklessness", id: 1719, where: RS_BUFF, maybe: true, why: "Only without Reckless Abandon" },
+      { name: "Thunder Blast", id: 435615, where: RS_BUFF, maybe: true, why: "Mountain Thane only" }, { name: "Avatar", id: 107574, where: RS_BUFF, maybe: true, why: "Mountain Thane only" } ] },
   "Warrior|Protection": { word: "protwar", st: 'test', burst: "Avatar",
     note: "Not checked in sims yet.", macros: [], optional: true, cdm: [ { name: "Revenge!", id: 5302, where: RS_ANY, maybe: true }, { name: "Sudden Death", id: 52437, where: RS_ANY, maybe: true }, { name: "Thunder Blast", id: 435615, where: RS_ANY, maybe: true, why: "Mountain Thane only" }, { name: "Colossal Might", id: 440989, where: RS_ANY, maybe: true, why: "Colossus only" } ] },
 };
