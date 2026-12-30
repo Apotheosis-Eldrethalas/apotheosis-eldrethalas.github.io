@@ -24,13 +24,14 @@ const ADDONS = [
         <li><b>Greyed out:</b> Super, Upgrade and Minor need your armor type and your spec's main stat. Off-spec needs a spec that can use it. Tmog greys out if you already have the look. A cloak counts as wearable by every class.</li>
         <li>On the guild-utility list, Off-spec reads <b>Guild OS</b>.</li>
         <li>Nothing on the item for you? No popup. You can turn that off in the settings.</li>
+        <li>Hover a button for its exact roll and the super-roll rules. You can also drag the popup directly.</li>
         <li>A tie asks only the tied players to roll again, on the same kind of roll.</li>
       </ul>
       <figure class="ad-inline"><a href="addons/img/rolls-popup.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rolls-popup.png?v=2" alt="Roll popup" loading="lazy"></a><figcaption class="hint">The roll popup a raider gets when an item is put up, shown in test mode.</figcaption></figure>`],
       ['Super rolls', `<ul>
         <li>Primary mains only, main spec. One contested win per week.</li>
         <li>It is used up only if you win and someone else rolled Super, Upgrade or Minor. Losing to another super roll, or nobody else rolling main spec, keeps it.</li>
-        <li>A 101 from someone who can't use a super roll counts as an upgrade roll of one less.</li>
+        <li>After you've used your super, a 101 counts as an upgrade roll of one less until the weekly reset.</li>
       </ul>`],
       ['For the loot master', `<ul>
         <li>Rolls rank live: the roll type first, then group, then the number. Main-spec rolls put Core primary and secondary mains ahead of everyone else. Off-spec puts guild-utility names first. Transmog puts people who can wear the item first.</li>
@@ -38,11 +39,13 @@ const ADDONS = [
         <li><b>End &amp; announce</b>, or the timer, posts the winner. A tie starts a new roll for the tied players only, and repeats if they tie again.</li>
         <li>If nobody rolls, the raid is told the item is free. That message does not open another popup.</li>
         <li><b>Undo</b> takes back the last award: the winner, the history line, and the super roll if that win used one. It asks first, and it does not write in raid chat, so tell the raid.</li>
+        <li><b>Super rolls used this week</b> on the left lists everyone whose super got used up.</li>
         <li><b>Rolled for this week</b> marks winners, a gold <b>S</b> for a super-roll win, and whether the item was traded. Alt-click a line to mark it traded by hand.</li>
         <li>Open a trade with a winner and the item they won goes into the trade window. You still press Trade. Locked items are skipped.</li>
-        <li><b>Import roster</b>: copy the import from Officer &rarr; Loot addon on this site and paste it. An empty or unreadable paste leaves the current roster alone. <b>Previous roster</b> in the settings swaps back to the import before this one.</li>
-        <li><b>Test</b> and <b>Test all</b> try the popup solo. Nothing goes to chat and nothing is saved.</li>
-      </ul>`],
+        <li><b>Import roster</b>: copy the import from Officer &rarr; Loot addon on this site and paste it. That tells the addon who is a primary main, secondary main, Initiate or everyone else, plus their sims and BiS lists. An empty or unreadable paste leaves the current roster alone. <b>Previous roster</b> in the settings swaps back to the import before this one.</li>
+        <li><b>Test</b> runs a pretend roll on the item in the box, or something you wear: your real popup, people from the imported roster rolling, and the result. <b>Test all</b> steps through every popup case and prints PASS / FAIL for each. Nothing goes to chat and nothing is saved.</li>
+      </ul>
+      <figure class="ad-inline ad-wide"><a href="addons/img/rolls-window.png?v=3" target="_blank" rel="noopener"><img src="addons/img/rolls-window.png?v=3" alt="Rolling window" loading="lazy"></a><figcaption class="hint">The loot master's Rolling window: rolls ranked by our rules, super rolls used this week on the left, items rolled this week on the right. The current version adds an Undo button next to Cancel.</figcaption></figure>`],
       ['Commands', `<table class="ad-cmds">
         <tr><td><code>/apoth roll</code></td><td>open the Rolling window</td></tr>
         <tr><td><code>/apoth roll [item]</code></td><td>start a roll on an item</td></tr>
@@ -249,7 +252,7 @@ const ADDONS = [
         <li>Faded by default: Action Bars 4 to 8, Pet Bar, Stance Bar, Bags, Micro Menu.</li>
         <li>Shown by default: Action Bars 1 to 3, Buffs, Debuffs, and the four Cooldown Manager sections.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/bars-options.png?v=1" target="_blank" rel="noopener"><img src="addons/img/bars-options.png?v=1" alt="Illustration of the Bars options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
+      <figure class="ad-inline ad-wide"><a href="addons/img/bars-options.png?v=2" target="_blank" rel="noopener"><img src="addons/img/bars-options.png?v=2" alt="Illustration of the Bars options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
       <details class="ad-opt"><summary>Always show</summary><ul>
         <li><b>In combat.</b> Off.</li>
         <li><b>With a target.</b> Off.</li>
