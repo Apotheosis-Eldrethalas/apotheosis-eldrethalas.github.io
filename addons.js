@@ -3,7 +3,7 @@
    its zip (and bump `version` / `updated` below, and `build` for a second zip on the same day). */
 const ADDONS = [
   {
-    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.97.1', updated: '2026-12-29', slash: '/apoth roll',
+    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.98.0', updated: '2026-12-29', build: 2, slash: '/apoth roll',
     tagline: 'Our loot rolls, the way we run them: a roll popup for raiders and a roll window for the loot master.',
     who: 'Everyone in the raid',
     images: [
@@ -48,7 +48,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.97.1', updated: '2026-12-29', slash: '/apoth',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.98.0', updated: '2026-12-29', build: 2, slash: '/apoth',
     tagline: 'A rotation helper: what to press next, with its own priority engine for every spec, plus procs, cooldowns, trinkets and a PvP mode.',
     who: 'Anyone who wants a next-button helper',
     images: [
@@ -66,8 +66,10 @@ const ADDONS = [
         <li>The finisher glows when you're at full combo points.</li>
       </ul>`],
       ['Setting it up', `<ul>
-        <li><code>/apoth unlock</code> to drag it where you want it (mouse wheel = size), again to lock. Or pick a spot in <code>/apoth options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
+        <li>The first time you log in with it, it starts unlocked: drag it where you want it (mouse wheel = size), then type <code>/apoth unlock</code> to lock it. The same command unlocks it again later. Or pick a spot in <code>/apoth options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
         <li><code>/apoth cdm</code> lists the Cooldown Manager rows your spec's engine reads, required or optional; make sure they're shown in Blizzard's Cooldown Manager. It also warns you if a whole section is hidden.</li>
+        <li><code>/apoth cdm setup</code> turns the Cooldown Manager on and adds the missing buffs for you, in a new layout. Your own layout isn't changed. Type <code>/reload</code> afterwards. <code>/apoth cdm check</code> only shows what it would add, and <code>/apoth cdm undo</code> goes back.</li>
+        <li><code>/apoth cdm hide on</code> makes the Cooldown Manager invisible while the helper keeps reading it; <code>off</code> brings it back.</li>
         <li><code>/apoth off</code> / <code>on</code> turns it off or on for the current spec only.</li>
         <li><code>/apoth &lt;spec&gt;</code> lists that spec's options. Your spec's word is on its tile above.</li>
         <li><code>/apoth &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
@@ -78,7 +80,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.97.1', updated: '2026-12-29', slash: '/apoth bars',
+    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.98.0', updated: '2026-12-29', build: 2, slash: '/apoth bars',
     tagline: "Fades Blizzard's action bars, bags, micro menu and more until you mouse over them.",
     who: 'Anyone who wants a cleaner screen',
     images: [],
@@ -166,7 +168,8 @@ function specDetail(key) {
     <div class="rs-macros">${d.macros.map((m, i) => `<div class="rs-macro"><div class="rs-mhead"><b>${esc(m.name)}</b><button type="button" class="rb-btn" data-mcopy="${i}">Copy</button></div><pre>${esc(macroText(m))}</pre></div>`).join('')}</div>
     ${d.after ? `<p>${d.after}</p>` : ''}
     <h4>Blizzard's Cooldown Manager</h4>
-    ${d.cdm.length ? `<p class="hint">Open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. ${d.optional ? 'None of these are required. Each one makes the helper more exact.' : 'A missing spell only makes the helper guess more.'}</p>
+    ${d.cdm.length ? `<p>${d.cdm.some(c => c.where !== RS_ESS) ? `<b>The quick way:</b> type <code>/apoth cdm setup</code> out of combat, then <code>/reload</code>. It adds the missing buffs in a new layout and leaves yours alone; <code>/apoth cdm undo</code> goes back.${d.cdm.some(c => c.where === RS_ESS) ? ' It only adds buffs, so put the Essential Cooldowns in by hand.' : ''}` : ''}</p>
+    <p class="hint">By hand: open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. ${d.optional ? 'None of these are required. Each one makes the helper more exact.' : 'A missing spell only makes the helper guess more.'}</p>
     <div class="rs-cdm">${groups.map(g => `<div class="rs-group"><h5>${esc(g)}</h5><ul>${d.cdm.filter(c => c.where === g).map(c => `<li><a href="https://www.wowhead.com/spell=${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.maybe ? ' <em>if it\'s offered</em>' : ''}${c.why ? `<span>${esc(c.why)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>
     ${d.cdm.some(c => c.maybe) ? `<p class="hint"><em>If it's offered</em>: we haven't confirmed the game lists this one. If you can't find it, skip it.</p>` : ''}
     <p>Then type <code>/apoth cdm</code> out of combat. It lists what it found and what's missing.</p>` : '<p>Nothing to set up: this spec\'s engine doesn\'t read anything from it.</p>'}</div>`;
