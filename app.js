@@ -40,7 +40,8 @@ const toonsOfP = p => [p.main].concat(p.alts || []);
 const picked = p => toonsOfP(p).find(t => t.name === rosterPick[p.player]) || p.main;
 const bossList = () => (STATE && STATE.bossOrder && STATE.bossOrder.length ? STATE.bossOrder : BOSS_ORDER);
 const bossOfSrc = src => bossList().find(b => String(src || '').startsWith(b)) || null;
-/* Missing in action: none of the player's toons (main or secondary mains) in any Warcraft Logs log for 4+ weeks.
+/* Missing in action is decided by the script (player.away): 28+ days without a log AND not in the guild's last 3 raid nights, and only
+   when their logs were checked lately. Older data without that field uses the rule below: none of the player's toons (main or secondary mains) in any Warcraft Logs log for 4+ weeks.
    Unknown until their logs have been checked once; they reappear as soon as a new log shows up. */
 const MIA_DAYS = 28;
 function lastSeenOf(p) {
@@ -49,16 +50,18 @@ function lastSeenOf(p) {
   const seen = logs.map(l => l.lastSeen).filter(Boolean);
   return seen.length ? Math.max(...seen) : null;
 }
-const isMIA = p => { const s = lastSeenOf(p); return s !== undefined && (s === null || Date.now() - s > MIA_DAYS * 86400000); };
+const isMIA = p => { if (typeof p.away === 'string') return p.away === 'away'; const s = lastSeenOf(p); return s !== undefined && (s === null || Date.now() - s > MIA_DAYS * 86400000); };
 const raidPlayers = () => { const r = (STATE.roster || []).filter(p => !isMIA(p)); const team = r.filter(p => p.raid); return team.length ? team : r; };
+const teamCount = () => { const n = raidPlayers().length, gone = (STATE.roster || []).filter(p => p.raid && isMIA(p)).length; return gone ? `${n + gone} (${gone} away)` : `${n} players`; };
 const benchPlayers = () => { const r = (STATE.roster || []).filter(p => !isMIA(p)); return r.some(p => p.raid) ? r.filter(p => !p.raid) : []; };
 function miaHtml() {
-  const list = (STATE.roster || []).filter(isMIA);
-  if (!list.length) return '';
-  return `<div class="card"><div class="card-head"><h2>Missing in action</h2><span class="hint">no Warcraft Logs log on any of their toons for ${MIA_DAYS / 7}+ weeks &middot; hidden from the raid roster</span></div>
+  const list = (STATE.roster || []).filter(isMIA), unsure = (STATE.roster || []).filter(p => p.away === 'unknown');
+  const note = unsure.length ? `<p class="hint" style="margin:8px 0 0">Logs not checked lately, so still shown on the roster: ${unsure.map(p => esc(p.player)).join(', ')}</p>` : '';
+  if (!list.length) return note;
+  return `<div class="card"><div class="card-head"><h2>Missing in action</h2><span class="hint">no log for ${MIA_DAYS / 7}+ weeks and not in the guild's last 3 raid nights &middot; hidden from the raid roster</span></div>
     ${list.map(p => { const s = lastSeenOf(p);
       return `<div class="sum-row">${nameHtml(p.main)}<span class="hint">${esc(p.role || '')}${(p.alts || []).length ? ' &middot; also ' + p.alts.map(a => esc(a.name)).join(', ') : ''}</span>
-        <span class="r">${s ? 'last log ' + new Date(s).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + ` <span class="hint">(${Math.floor((Date.now() - s) / 86400000)} days ago)</span>` : '<span class="hint">no logs found</span>'}</span></div>`; }).join('')}</div>`;
+        <span class="r">${s ? 'last log ' + new Date(s).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) + ` <span class="hint">(${Math.floor((Date.now() - s) / 86400000)} days ago)</span>` : '<span class="hint">no logs found</span>'}</span></div>`; }).join('')}${note}</div>`;
 }
 
 /* ------------------------------------------------------------------ roles, sections and offspecs */
@@ -761,8 +764,10 @@ const nList = (a, n) => a.length <= n ? a.map(esc).join(', ') : a.slice(0, n).ma
 function talentsHtml() {
   const T = STATE.talents || { specs: [], checks: {} }, info = T.info;
   const kill = info && info.fromKill, prof = info && info.fromProfile;
-  $('tal-info').innerHTML = info && info.fetched ? `updated ${new Date(info.fetched).toLocaleDateString([], { month: 'short', day: 'numeric' })} &middot; ` +
-    'top 15 US players per boss &middot; ' + (kill && !prof ? 'talents from each top kill' : kill ? `talents from ${kill} top kills, ${prof} current builds` : 'top players\' current builds') + ' &middot; refreshes Wednesdays' : '';
+  const talDay = ms => new Date(ms).toLocaleDateString([], { month: 'short', day: 'numeric' }), talAt = T.specs.map(s => s.fetched).filter(Boolean).sort((a, b) => a - b);
+  const talOld = sp => sp.fetched && Date.now() - sp.fetched > 9 * 86400000 ? ` <small class="age-old">compared ${talDay(sp.fetched)}</small>` : '';
+  $('tal-info').innerHTML = talAt.length ? `top builds from ${[...new Set([talDay(talAt[0]), talDay(talAt[talAt.length - 1])])].join(' to ')} &middot; ` +
+    'top 15 US players per boss &middot; ' + (kill && !prof ? 'talents from each top kill' : kill ? `talents from ${kill} top kills, ${prof} current builds` : 'top players\' current builds') + ' &middot; each spec refreshes weekly' : '';
   if (!T.specs.length) {
     $('tal-boss').innerHTML = '';
     $('tal-body').innerHTML = `<div class="card"><p class="empty">No top builds yet. In the sheet: <b>Apotheosis &gt; Refresh talent builds</b> (takes a few minutes; after that it runs every Wednesday).</p></div>`;
@@ -796,7 +801,7 @@ function talentsHtml() {
       `<th data-talboss="${esc(b)}" class="tal-bh" data-tip="Open ${esc(b)}: top build to copy">${esc(b.replace(/^The\s+/i, '').split(/[ ,]/)[0])}</th>`).join('')}</tr></thead><tbody>${rows.map(({ sp, c }) => {
         const heroes = [...new Set(bosses.map(b => sp.bosses[b] && sp.bosses[b].heroName).filter(Boolean))];
         const heroOk = !heroes.length || heroes.includes(c.tal.heroName);
-        return `<tr><td>${nameHtml(c)}</td><td class="hint">${esc(sp.spec)}</td><td class="${heroOk ? 'hint' : 'tal-herobad'}"${heroOk ? '' : ` data-tip="Top players use ${esc(heroes.join(' / '))}"`}>${esc(c.tal.heroName || '?')}</td>${bosses.map(b => cell(statusOf(c, b), sp, b)).join('')}</tr>`; }).join('')}</tbody></table></div>
+        return `<tr><td>${nameHtml(c)}</td><td class="hint">${esc(sp.spec)}${talOld(sp)}</td><td class="${heroOk ? 'hint' : 'tal-herobad'}"${heroOk ? '' : ` data-tip="Top players use ${esc(heroes.join(' / '))}"`}>${esc(c.tal.heroName || '?')}</td>${bosses.map(b => cell(statusOf(c, b), sp, b)).join('')}</tr>`; }).join('')}</tbody></table></div>
       <p class="hint" style="margin:8px 0 0">% = share of the core talents (taken by 70%+ of the top 15 US players) the raider has; situational talents some top players take never count.
         <span class="tal-cell ok">&#10003; 90%+</span> &middot; <span class="tal-cell near">75-89%</span> &middot; <span class="tal-cell off">under 75%</span> &middot; <span class="tal-cell hero">H</span> different hero tree &middot; hover a cell for details.<br><b>To copy a build:</b> click a boss column (or a boss button above), find your spec, and click <b>Copy build</b>.</p></div>`;
   } else {
@@ -813,7 +818,7 @@ function talentsHtml() {
            s.miss.length ? `<div><b class="tal-miss">Missing:</b> ${s.miss.map(esc).join(', ')}</div>` : '', s.extra.length ? `<div><b class="tal-extra">Rarely taken:</b> ${s.extra.map(esc).join(', ')}</div>` : ''].join('');
         return `<div class="tal-row"><span class="tn">${nameHtml(c)}</span>${mt}<span class="tw">${what}</span></div>`; }).join('');
       return `<div class="boss-tile tal-tile${open ? ' open' : ''}" style="--accent:${accentFor(sp.cls)}">
-        <div class="bt-top" data-taltile="${esc(key)}">${classIcon(sp.cls, 'sm')}<div class="bt-title"><span class="lb-name" style="color:${classHex(sp.cls)}">${esc(sp.spec)} ${esc(sp.cls)}</span><small>hero tree ${esc(x.heroName || '?')} (${x.heroPct}% of top ${x.n})</small></div><span class="dc-caret">${open ? '&#9652;' : '&#9662;'}</span></div>
+        <div class="bt-top" data-taltile="${esc(key)}">${classIcon(sp.cls, 'sm')}<div class="bt-title"><span class="lb-name" style="color:${classHex(sp.cls)}">${esc(sp.spec)} ${esc(sp.cls)}</span><small>hero tree ${esc(x.heroName || '?')} (${x.heroPct}% of top ${x.n})</small>${talOld(sp)}</div><span class="dc-caret">${open ? '&#9652;' : '&#9662;'}</span></div>
         <div class="pt-row tal-copyrow">${r ? copyBtn(r.code, 'Copy build') : '<span class="hint">Copy build: not available</span>'}</div>
         <div class="pt-row tal-from" data-taltile="${esc(key)}">${fromHtml}</div>
         <div class="pt-row tal-sums" data-taltile="${esc(key)}">${sumRow}</div>
@@ -1361,12 +1366,12 @@ function render() {
   navRender(pendN);
   const rio = STATE.guild && STATE.guild.rio;
   const cur = rio && rio.raids ? rio.raids.find(r => /^tier-/.test(r.slug)) || rio.raids[0] : null;
-  $('prog-line').innerHTML = cur ? `Progress ${progHtml(cur.progress.summary)} &middot; Raid team ${raidPlayers().length} players` : 'Raid &amp; guild tracker';
+  $('prog-line').innerHTML = cur ? `Progress ${progHtml(cur.progress.summary)} &middot; Raid team ${teamCount()}` : 'Raid &amp; guild tracker';
   const team = raidPlayers().map(picked);
   $('roster-summary').innerHTML = summaryHtml(team);
   $('boss-breakdown').innerHTML = bossBreakdown(team);
   $('raid-toolkit').innerHTML = toolkitHtml(team);
-  $('raid-count').textContent = raidPlayers().length + ' players';
+  $('raid-count').textContent = teamCount();
   const rp = raidPlayers();
   $('raid-tiles').innerHTML = rp.length ? SECTIONS.map(sec => {
     const ps = rp.filter(p => playerSection(p) === sec);
@@ -1644,12 +1649,29 @@ document.addEventListener('submit', e => {
   })().finally(() => { const b = document.getElementById('sim-go'); if (b) b.disabled = false; });
 });
 
+/* ------------------------------------------------------------------ how old each kind of data really is (last time new data was saved) */
+const ageDay = ms => { const d = new Date(ms), t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return d.toDateString() === new Date().toDateString() ? 'today, ' + t : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ' + t; };
+function agesHtml(s) {
+  const st = s.status; if (!st || !Object.keys(st).length) return '';
+  const H = 3600000, D = 24 * H, now = Date.now(), ok = k => (st[k] || {}).ok || 0;
+  const tal = ((s.talents || {}).specs || []).map(x => x.fetched).filter(Boolean).sort((a, b) => a - b);
+  const rows = [['Characters, gear and keys', ok('characters'), 8 * H, 'characters'], ['Guild raid logs', ok('guildLogs'), 12 * H, 'guildLogs'], ['Raid parses', ok('parses'), 30 * H, 'parses'],
+    ['Rotation', ok('rotation') || (s.rotation || {}).fetched, 8 * D, 'rotation'], ['Cooldowns', ok('cooldowns') || (s.cooldowns || {}).fetched, 8 * D, 'cooldowns'], ['Talent builds (oldest spec)', tal[0], 9 * D, 'talents']]
+    .filter(r => r[1] || st[r[3]]).map(r => ({ n: r[0], at: r[1], old: !r[1] || now - r[1] > r[2], note: (st[r[3]] || {}).state !== 'ok' ? (st[r[3]] || {}).note || '' : '' }));
+  const old = rows.filter(r => r.old).length;
+  return `<details class="ages"><summary>${old ? `Some data is older (${old})` : 'All data is up to date'}</summary><ul>${rows.map(r =>
+    `<li><b>${r.n}</b> <span class="${r.old ? 'age-old' : ''}">${r.at ? ageDay(r.at) : 'not yet'}</span>${r.note ? ` <span class="hint">${esc(r.note)}</span>` : ''}</li>`).join('')}</ul></details>`;
+}
+
 /* ------------------------------------------------------------------ load (last copy first, then live) */
 function show(state, when, live) {
   STATE = state; WHEN = when;
   $('src').className = 'src ' + (live ? 'live' : 'snap');
   $('src').textContent = live ? 'Live' : 'Saved copy';
-  $('when').textContent = (live ? 'Updated ' : 'From ') + when + (state.generated ? ' · data ' + state.generated : '');
+  const ch = ((state.status || {}).characters || {}).ok;
+  $('when').textContent = live ? (ch ? 'Characters updated ' + ageDay(ch) : 'Loaded ' + when) : 'From ' + when;
+  $('ages').innerHTML = agesHtml(state);
   render();
 }
 async function load() {
@@ -1663,7 +1685,9 @@ async function load() {
     save('apoSaved', { when, state });
     if (officerKey && !OFF) loadOfficer();
   } catch (e) {
-    if (!STATE) $('when').textContent = 'Could not load: ' + e.message;
+    if (!STATE) { $('when').textContent = 'Could not load: ' + e.message; return; }
+    $('src').className = 'src snap'; $('src').textContent = 'Saved copy';
+    $('when').textContent = `Could not reach the server. Showing the copy from ${WHEN.replace(' (updating…)', '')}. Trying again in ${REFRESH_MINUTES} minutes.`;
   }
 }
 const saved = store('apoSaved', null);
