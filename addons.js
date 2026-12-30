@@ -55,10 +55,10 @@ const ADDONS = [
     sections: [
       ['Quick start', `<p>The only command is <code>/rot</code>.</p>
         <ul>
-        <li>A few seconds after you log in, it sets up Blizzard's Cooldown Manager for your spec and asks you to <code>/reload</code>. It does that once per character and spec.</li>
+        <li>A few seconds after you log in, it sets up Blizzard's Cooldown Manager for your spec and asks you to <code>/reload</code>. Each row is offered once per character and spec. A talent change only adds rows it has not offered before, and rows you remove stay removed.</li>
         <li>The first time you log in with it, it starts unlocked: drag it where you want it (mouse wheel = size), then type <code>/rot lock</code>. <code>/rot unlock</code> unlocks it again later.</li>
         <li>Under the helper are two clickable icons: targeting mode, and cooldowns. Left-click to change them, right-click for options.</li>
-        <li>Keys, if you want them: Esc &rarr; Options &rarr; Keybindings &rarr; AddOns &rarr; Rotation. <b>Hold cooldowns</b> and <b>Cycle target mode</b>. Neither has a default key.</li>
+        <li>Keys, if you want them: Esc &rarr; Options &rarr; Keybindings &rarr; Rotation. <b>Hold cooldowns</b> and <b>Cycle target mode</b>. Neither has a default key.</li>
       </ul>`],
       ['What it does', `<p>Shows the next few buttons to press, built on Blizzard's own suggestion plus a SimC-style priority for your spec, with procs, burst windows, defensives and interrupts.
         Every spec has its own full priority engine. Most are brand new: check your spec above to see whether it has been played in game yet.
@@ -78,7 +78,7 @@ const ADDONS = [
         <tr><td><code>/rot mode</code></td><td>targeting: <code>auto</code>, <code>single</code> or <code>priority</code>. A login or <code>/reload</code> goes back to auto</td></tr>
         <tr><td><code>/rot hold</code></td><td>hold or release the major cooldowns. Same as the Hold cooldowns key</td></tr>
         <tr><td><code>/rot unlock</code> / <code>lock</code></td><td>move it, then lock it</td></tr>
-        <tr><td><code>/rot cdm</code></td><td>Cooldown Manager rows your spec reads. Also <code>setup</code>, <code>check</code>, <code>undo</code>, <code>hide</code></td></tr>
+        <tr><td><code>/rot cdm</code></td><td><code>/rot cdm [check | setup | undo | hide on|off]</code>. Nothing lists what it found and what's missing</td></tr>
         <tr><td><code>/rot off</code> / <code>on</code></td><td>this spec only</td></tr>
         <tr><td><code>/rot &lt;spec&gt;</code></td><td>that spec's options. Your spec's word is on its tile above</td></tr>
       </table>
@@ -113,9 +113,9 @@ const ADDONS = [
       </ul>`],
       ['Setting it up', `<ul>
         <li>Pick a spot in <code>/rot options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
-        <li>Cooldown Manager setup adds the missing Tracked Buffs, Tracked Bars <b>and</b> Essential Cooldowns in a new layout. Your own layout isn't changed. Type <code>/reload</code> when it asks. <code>/rot cdm setup</code> does it again now, <code>/rot cdm check</code> only shows what it would add, and <code>/rot cdm undo</code> goes back. Turn automatic setup off in <code>/rot options</code> under <b>Cooldown Manager</b>.</li>
-        <li><code>/rot cdm</code> lists the rows your spec's engine reads, and warns you if a whole section is hidden.</li>
-        <li><code>/rot cdm hide</code> or <code>/rot cdm hide on</code> makes the Cooldown Manager invisible while the helper keeps reading it. <code>off</code> brings it back.</li>
+        <li>Cooldown Manager setup adds the missing Tracked Buffs, Tracked Bars <b>and</b> Essential Cooldowns in a new layout. Your own layout isn't changed. Type <code>/reload</code> when it asks. Each row is offered once per character and spec: a talent change only adds rows it never offered before, and rows you remove stay removed. <code>/rot cdm setup</code> does it again now, <code>/rot cdm check</code> only shows what it would add, and <code>/rot cdm undo</code> goes back. Turn automatic setup off in <code>/rot options</code> under <b>Cooldown Manager</b>.</li>
+        <li><code>/rot cdm</code> or <code>/rot cdm check</code> lists the rows your spec's engine reads, and warns you if a whole section is hidden.</li>
+        <li><code>/rot cdm hide on</code> makes the Cooldown Manager invisible while the helper keeps reading it. <code>/rot cdm hide off</code> brings it back.</li>
         <li><code>/rot &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
         <li><code>/rot feral tf off</code> stops it suggesting Tiger's Fury, if you macro it into your other buttons.</li>
         <li><code>/rot options</code> for everything else. The guide below lists the groups on that page.</li>
@@ -145,7 +145,7 @@ const ADDONS = [
         <li><b>Dungeons: hold while the pack is being gathered.</b> On. 2.5 seconds without a new enemy, 12 seconds at most.</li>
         <li><b>Dungeons: keep the big cooldowns for bigger packs.</b> On. 4 or more enemies, 20 seconds at most. Frost Death Knight skips this unless you turn it on.</li>
         <li><b>Frost Death Knight: keep cooldowns together.</b> On. 5 seconds after Pillar.</li>
-        <li><b>Unholy: Putrefy applies the plagues on packs instead of Outbreak.</b> With Blightburst, on 3 or more enemies: while the plagues are off and a Putrefy charge is ready, Putrefy takes Outbreak's place, including the opener. Outbreak stays the fallback. On by default for San'layn, off for Rider of the Apocalypse, and not used in PvP. <code>/rot unholy putrefy on|off</code> does the same. <b>Restore recommended defaults</b> puts it back.</li>
+        <li><b>Putrefy applies the plagues on packs instead of Outbreak (default on for San'layn).</b> With Blightburst, on 3 or more enemies: while the plagues are off and a Putrefy charge is ready, Putrefy takes Outbreak's place, including before the pull. Spotting a pack before the pull needs enemy nameplates visible. Outbreak stays the fallback. On by default for San'layn, off for Rider of the Apocalypse, and not used in PvP. Saved separately for each hero tree. <code>/rot unholy putrefy on|off</code> does the same. <b>Restore recommended defaults</b> puts it back.</li>
       </ul></details>
       <details class="ad-opt"><summary>Priority targeting</summary><ul>
         <li><b>Preset.</b> Default Recommended: Balanced, and you choose Priority yourself.</li>
@@ -164,7 +164,7 @@ const ADDONS = [
       </ul>
       <figure class="ad-inline ad-wide"><a href="addons/img/rotation-options-holds.png?v=3" target="_blank" rel="noopener"><img src="addons/img/rotation-options-holds.png?v=3" alt="Illustration of cooldown and boss hold options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Frost Death Knight Ula'tek holds shown. Tap the picture to open it larger.</figcaption></figure></details>
       <details class="ad-opt"><summary>Cooldown Manager</summary><ul>
-        <li><b>Set it up automatically.</b> On. Once per character and spec, a few seconds after login.</li>
+        <li><b>Set it up automatically.</b> On. A few seconds after login, and after a spec or talent change. Each row is offered once per character and spec: a talent change only adds rows it never offered before, and rows you remove stay removed.</li>
         <li><b>Set up now</b> and <b>Undo.</b> Changes apply after <code>/reload</code>.</li>
         <li><b>Keep the Cooldown Manager panels invisible.</b> Off.</li>
       </ul></details>
@@ -236,7 +236,7 @@ function addonsRender() {
     <div id="ad-panel">${a ? `${a.id === 'rotation' ? `<div class="card">${specsHtml()}</div>` : ''}
     <div class="card"><div class="card-head"><h2>${esc(a.name)} read-me</h2></div>
       <div class="ad-sec"><h3>Installing</h3>${a.id === 'rotation' ? `<ol>
-        <li>If you already have this helper, delete the old <b>KonasRotation</b> folder from <code>World of Warcraft\\_retail_\\Interface\\AddOns\\</code> first. This version's folder is <b>Rotation</b>, and your settings start fresh this one time.</li>
+        <li>If you already have this helper under a different folder name, delete that old folder first. This version's folder is <b>Rotation</b>, and your settings start fresh this one time.</li>
         <li>Download <b>Rotation.zip</b> and unzip it.</li>
         <li>Put the <b>Rotation</b> folder into <code>World of Warcraft\\_retail_\\Interface\\AddOns\\</code> (the folder goes straight in there, not inside another folder).</li>
         <li>Restart the game. It's listed as <b>Rotation</b> under <b>Apotheosis</b> in the AddOns list on the character screen.</li>
@@ -281,11 +281,11 @@ function specDetail(key) {
     ${ROT_PRIO[key] ? `<p><b>Priority target.</b> ${ROT_PRIO[key]}</p>` : ''}
     ${ROT_ULATEK[key] ? `<p>${ROT_ULATEK[key]} Change any of that in <code>/rot options</code> under <b>Boss cooldown holds</b>.</p>` : ''}
     <h4>Blizzard's Cooldown Manager</h4>
-    ${d.cdm.length ? `<p><b>The quick way:</b> a few seconds after login it sets this up for you, then asks you to <code>/reload</code>. Or type <code>/rot cdm setup</code> out of combat. It adds the missing Tracked Buffs, Tracked Bars and Essential Cooldowns in a new layout and leaves yours alone; <code>/rot cdm undo</code> goes back.</p>
+    ${d.cdm.length ? `<p><b>The quick way:</b> a few seconds after login it sets this up for you, then asks you to <code>/reload</code>. Or type <code>/rot cdm setup</code> out of combat. It adds the missing Tracked Buffs, Tracked Bars and Essential Cooldowns in a new layout and leaves yours alone. Each row is offered once per character and spec; a talent change only adds new rows, and rows you remove stay removed. <code>/rot cdm undo</code> goes back.</p>
     <p class="hint">By hand: open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. ${d.optional ? 'None of these are required. Each one makes the helper more exact.' : 'A missing spell only makes the helper guess more.'}</p>
     <div class="rs-cdm">${groups.map(g => `<div class="rs-group"><h5>${esc(g)}</h5><ul>${d.cdm.filter(c => c.where === g).map(c => `<li><a href="https://www.wowhead.com/spell=${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.maybe ? ' <em>if it\'s offered</em>' : ''}${c.why ? `<span>${esc(c.why)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>
     ${d.cdm.some(c => c.maybe) ? `<p class="hint"><em>If it's offered</em>: we haven't confirmed the game lists this one. If you can't find it, skip it.</p>` : ''}
-    <p>Then type <code>/rot cdm</code> out of combat. It lists what it found and what's missing.</p>` : '<p>Nothing to set up: this spec\'s engine doesn\'t read anything from it.</p>'}</div>`;
+    <p>Then type <code>/rot cdm</code> or <code>/rot cdm check</code> out of combat. It lists what it found and what's missing.</p>` : '<p>Nothing to set up: this spec\'s engine doesn\'t read anything from it.</p>'}</div>`;
 }
 
 document.addEventListener('click', e => {
