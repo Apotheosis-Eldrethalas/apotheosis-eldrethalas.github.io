@@ -71,7 +71,7 @@ const ADDONS = [
         <li>The finisher glows when you're at full combo points.</li>
         <li>The left icon under the helper is targeting: Auto, Single target, or Priority target. Left-click cycles them. The right icon holds or releases cooldowns. If the helper is already holding them by itself, left-click lets them go for this pull. On Ula'tek that release lasts only until the current burn window ends. Right-click either icon to open options.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/rotation-helper.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-helper.png?v=2" alt="Illustration of the Rotation helper" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Frost Death Knight example, with the toggle row underneath.</figcaption></figure>`],
+      <figure class="ad-inline"><a href="addons/img/rotation-helper.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-helper.png?v=2" alt="Illustration of the Rotation helper" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Frost Death Knight example, with the toggle row underneath. Tap the picture to open it larger.</figcaption></figure>`],
       ['Commands and keys', `<table class="ad-cmds">
         <tr><td><code>/rot</code></td><td>what it suggests, and why</td></tr>
         <tr><td><code>/rot options</code></td><td>settings (also Esc &rarr; Options &rarr; AddOns &rarr; Rotation)</td></tr>
@@ -91,7 +91,7 @@ const ADDONS = [
         <li>You pick Priority yourself. Automatic switching is off. If you turn it on, Auto can switch for a marked target (the default trigger). The presets are Recommended, Light cleave, Aggressive and Manual only.</li>
         <li>When combat ends, manual Priority goes back to Auto. Manual Single target stays. Change any of this in <code>/rot options</code> under <b>Priority targeting</b>, or with <code>/rot prio</code>.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/rotation-toggles.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-toggles.png?v=2" alt="Illustration of the targeting and cooldown toggles" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Auto can show single, area or priority. Manual modes and holds use their own labels.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/rotation-toggles.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-toggles.png?v=2" alt="Illustration of the targeting and cooldown toggles" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Auto can show single, area or priority. Manual modes and holds use their own labels. Tap the picture to open it larger.</figcaption></figure>`],
       ['Holding cooldowns', `<ul>
         <li><b>By hand:</b> <code>/rot hold</code>, the Hold cooldowns key, or the cooldown icon under the helper. They stay held until you release them, or until you log out or <code>/reload</code>.</li>
         <li><b>While a dungeon pack is being gathered:</b> offensive cooldowns wait until no new enemy has joined for a moment. On by default.</li>
@@ -154,7 +154,7 @@ const ADDONS = [
         <li><b>Back to Auto after combat.</b> On.</li>
         <li><b>Switch to priority automatically.</b> Off. If you turn it on, the default trigger is a raid marker. Enemies from 2. Back to normal after 2 seconds.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/rotation-options-priority.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-options-priority.png?v=2" alt="Illustration of the Priority targeting options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot.</figcaption></figure></details>
+      <figure class="ad-inline ad-wide"><a href="addons/img/rotation-options-priority.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-options-priority.png?v=2" alt="Illustration of the Priority targeting options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
       <details class="ad-opt"><summary>Boss cooldown holds</summary><ul>
         <li>Each encounter option below is on by default: Adderis and Aspix, Kystia Manaheart focus, Entombed Sentinels, Ziekket dormant lashers.</li>
         <li><b>Ziekket: hold cooldowns before a lasher wave.</b> Default 8 seconds. 0 = off.</li>
@@ -162,7 +162,7 @@ const ADDONS = [
         <li><b>Ula'tek (Heroic): hold cooldowns for the burn windows.</b> On. Your spec's tile lists the preset.</li>
         <li><b>Guardian: Heart of the Wild cat weave.</b> Default reminder on the left.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/rotation-options-holds.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-options-holds.png?v=2" alt="Illustration of cooldown and boss hold options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Frost Death Knight Ula'tek holds shown.</figcaption></figure></details>
+      <figure class="ad-inline ad-wide"><a href="addons/img/rotation-options-holds.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-options-holds.png?v=2" alt="Illustration of cooldown and boss hold options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Frost Death Knight Ula'tek holds shown. Tap the picture to open it larger.</figcaption></figure></details>
       <details class="ad-opt"><summary>Cooldown Manager</summary><ul>
         <li><b>Set it up automatically.</b> On. Once per character and spec, a few seconds after login.</li>
         <li><b>Set up now</b> and <b>Undo.</b> Changes apply after <code>/reload</code>.</li>
