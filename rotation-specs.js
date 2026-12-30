@@ -2,7 +2,7 @@
    Taken from the addon itself: Personal/MacroData.lua and each engine's NEEDS list (repo World-of-Warcraft,
    branch konas-addon). tools/check_addons.py says when those change.
    st: ready (played in game) | test (engine done, not played yet). A spec that isn't here has no engine.
-   word: its /apoth word. burst: the spell the helper shows trinkets and potion with (Personal/Tuning.lua "anchor").
+   word: its /rot word. burst: the spell the helper shows trinkets and potion with (Personal/Tuning.lua "anchor").
    optional: nothing in cdm is required, the engine works without (its `buffs` ids and Kit.Row reads).
    maybe: not confirmed that the game offers this entry. {racial} = the damage racial picked on the page. */
 const ROT_CLASSES = [
@@ -16,9 +16,9 @@ const ROT_CLASSES = [
 ];
 const RS_BUFF = 'Tracked Buffs', RS_BAR = 'Tracked Bars (or Tracked Buffs)', RS_ESS = 'Essential Cooldowns', RS_ANY = 'Tracked Buffs or Tracked Bars';
 const rsBurst = spell => ({ name: spell + ' + burst', lines: ['#showtooltip ' + spell, "/use Light's Potential", '{racial}', '/use 13', '/use 14', '/cast ' + spell] });
-const rsAfter = (cmd, what) => `Once it's on your bar, type <code>/apoth ${cmd} macro on</code>. The helper then stops showing ${what || 'the potion and trinkets'} separately. Press the macro when the helper shows its spell.`;
+const rsAfter = (cmd, what) => `Once it's on your bar, type <code>/rot ${cmd} macro on</code>. The helper then stops showing ${what || 'the potion and trinkets'} separately. Press the macro when the helper shows its spell.`;
 const ROT_SPECS = {
-  'Death Knight|Blood': { word: 'blood', st: 'test', note: "Covers San'layn and Deathbringer.",
+  'Death Knight|Blood': { word: 'blood', st: 'test', note: "Covers San'layn and Deathbringer. Priority target has a style for this spec; the list itself is the same on one target and on a pack.",
     macros: [rsBurst('Dancing Rune Weapon')], after: rsAfter('blood'),
     cdm: [
       { name: 'Bone Shield', id: 195181, where: RS_BUFF, maybe: true },
@@ -26,7 +26,7 @@ const ROT_SPECS = {
       { name: 'Exterminate', id: 441416, where: RS_BUFF, maybe: true, why: 'Deathbringer only' },
       { name: 'Dancing Rune Weapon', id: 49028, where: RS_BAR },
     ] },
-  'Death Knight|Frost': { word: 'frost', st: 'ready', note: 'Covers Deathbringer and Rider of the Apocalypse. The macro is for Deathbringer, because it sits on Reaper\'s Mark.',
+  'Death Knight|Frost': { word: 'frost', st: 'ready', note: 'Covers Deathbringer and Rider of the Apocalypse. The macro is for Deathbringer, because it sits on Reaper\'s Mark. Priority target has its own lists.',
     macros: [{ name: "Reaper's Mark + burst", lines: ["#showtooltip Reaper's Mark", "/use Light's Potential", '/cast Pillar of Frost', '/cast Breath of Sindragosa', '{racial}', '/cast Raise Dead', '/use 13', '/use 14', "/cast Reaper's Mark"] }],
     after: rsAfter('frost', 'Pillar of Frost, Breath, Raise Dead, the potion and trinkets') + ' Keep Empower Rune Weapon on its own key.',
     cdm: [
@@ -37,7 +37,7 @@ const ROT_SPECS = {
       { name: 'Breath of Sindragosa', id: 1249658, where: RS_BAR },
       { name: "Reaper's Mark", id: 439843, where: RS_ESS, why: 'Deathbringer only' },
     ] },
-  'Death Knight|Unholy': { word: 'unholy', st: 'ready', note: "Covers San'layn and Rider of the Apocalypse.",
+  'Death Knight|Unholy': { word: 'unholy', st: 'ready', note: "Covers San'layn and Rider of the Apocalypse. Priority target has its own Epidemic rules.",
     macros: [rsBurst('Dark Transformation')], after: rsAfter('unholy'),
     cdm: [
       { name: 'Sudden Doom', id: 81340, where: RS_BUFF },
@@ -45,13 +45,13 @@ const ROT_SPECS = {
       { name: 'Essence of the Blood Queen', id: 433925, where: RS_BUFF, maybe: true, why: "San'layn only" },
       { name: 'Dark Transformation', id: 1233448, where: RS_BAR },
     ] },
-  'Demon Hunter|Havoc': { word: 'havoc', st: 'test', note: 'Covers Aldrachi Reaver and Fel-scarred. It suggests Vengeful Retreat as part of the rotation; <code>/apoth havoc vr off</code> removes the jump.',
+  'Demon Hunter|Havoc': { word: 'havoc', st: 'test', note: 'Covers Aldrachi Reaver and Fel-scarred. It suggests Vengeful Retreat as part of the rotation; <code>/rot havoc vr off</code> removes the jump.',
     macros: [rsBurst('Vengeful Retreat')], after: rsAfter('havoc'),
     cdm: [
       { name: 'Rending Strike', id: 442442, where: RS_BUFF, why: 'Aldrachi Reaver only' },
       { name: 'Glaive Flurry', id: 442435, where: RS_BUFF, why: 'Aldrachi Reaver only' },
     ] },
-  'Demon Hunter|Vengeance': { word: 'vengeance', st: 'test', note: "Covers Annihilator and Aldrachi Reaver. Demon Spikes and Infernal Strike aren't suggested, so keep pressing those yourself.",
+  'Demon Hunter|Vengeance': { word: 'vengeance', st: 'test', note: "Covers Annihilator and Aldrachi Reaver. Demon Spikes and Infernal Strike aren't suggested, so keep pressing those yourself. Priority target has its own styles.",
     macros: [rsBurst('Metamorphosis')], after: rsAfter('vengeance'),
     cdm: [
       { name: 'Voidfall', id: 1256302, where: RS_BUFF, maybe: true, why: 'Annihilator only. Worth about 2% damage' },
@@ -60,14 +60,14 @@ const ROT_SPECS = {
       { name: 'Soul Fragments', id: 203981, where: RS_BUFF, maybe: true, why: "Only needed if the helper can't read the count on Soul Cleave" },
       { name: 'Metamorphosis', id: 187827, where: RS_BAR },
     ] },
-  'Druid|Feral': { word: 'feral', st: 'ready', note: "Made for Wildstalker. It's the one engine that hasn't been checked in sims.",
+  'Druid|Feral': { word: 'feral', st: 'ready', note: "Made for Wildstalker. It's the one engine that hasn't been checked in sims. Priority target has its own styles.",
     macros: [
       { name: "Rake + Tiger's Fury", lines: ['#showtooltip Rake', "/cast Tiger's Fury", '/cast Rake'] },
       { name: "Primal Wrath + Tiger's Fury", lines: ['#showtooltip Primal Wrath', "/cast Tiger's Fury", '/cast Primal Wrath'] },
       { name: "Frantic Frenzy + Tiger's Fury", lines: ['#showtooltip Frantic Frenzy', "/cast Tiger's Fury", '/cast Frantic Frenzy'] },
       { name: 'Incarnation + trinkets + potion', lines: ['#showtooltip Incarnation: Avatar of Ashamane', '/cast Incarnation: Avatar of Ashamane', '/use 13', '/use 14', "/use Light's Potential"] },
     ],
-    after: "With the Tiger's Fury macros on your bar, type <code>/apoth feral tf off</code> so the helper stops suggesting it separately.",
+    after: "With the Tiger's Fury macros on your bar, type <code>/rot feral tf off</code> so the helper stops suggesting it separately.",
     cdm: [
       { name: 'Rake', id: 1822, where: RS_ESS, why: 'Shows it on your target, with the refresh glow' },
       { name: 'Rip', id: 1079, where: RS_ESS, why: 'Same as Rake' },
@@ -75,7 +75,7 @@ const ROT_SPECS = {
       { name: "Tiger's Fury", id: 5217, where: RS_BAR },
       { name: 'Incarnation: Avatar of Ashamane', id: 102543, where: RS_BAR },
     ] },
-  'Druid|Guardian': { word: 'guardian', st: 'test', note: "Covers Elune's Chosen and Druid of the Claw. Ironfur, Barkskin and Frenzied Regeneration aren't suggested, so keep pressing those yourself.",
+  'Druid|Guardian': { word: 'guardian', st: 'test', note: "Covers Elune's Chosen and Druid of the Claw. Ironfur, Barkskin and Frenzied Regeneration aren't suggested, so keep pressing those yourself. Priority target has its own styles.",
     macros: [rsBurst('Incarnation: Guardian of Ursoc')], after: rsAfter('guardian'),
     cdm: [
       { name: 'Answered Calling', id: 1308647, where: RS_BUFF, maybe: true, why: 'The Wild Guardian spirit' },
@@ -152,7 +152,7 @@ const ROT_SPECS = {
   "Warrior|Arms": { word: "arms", st: 'test', burst: "Avatar",
     note: "In sims it lands 1 to 3% behind SimulationCraft's own list.", macros: [], optional: true, cdm: [ { name: "Sudden Death", id: 52437, where: RS_ANY, maybe: true }, { name: "Collateral Damage", id: 334783, where: RS_ANY, maybe: true }, { name: "Colossal Might", id: 440989, where: RS_ANY, maybe: true, why: "Colossus only" } ] },
   "Warrior|Fury": { word: "fury", st: 'test', burst: "Recklessness",
-    note: "Rebuilt in 0.97.1, with separate lists for Slayer and Mountain Thane, on one target and on packs. This version hasn't been checked in sims yet.", macros: [], optional: true, cdm: [
+    note: "Rebuilt in 0.97.1, with separate lists for Slayer and Mountain Thane, on one target and on packs. Priority target has its own lists. This version hasn't been checked in sims yet.", macros: [], optional: true, cdm: [
       { name: "Enrage", id: 184362, where: RS_BUFF, maybe: true }, { name: "Sudden Death", id: 280776, where: RS_BUFF, maybe: true }, { name: "Hack and Slash", id: 383873, where: RS_BUFF, maybe: true },
       { name: "Whirlwind", id: 85739, where: RS_BUFF, maybe: true, why: "With Improved Whirlwind" }, { name: "Recklessness", id: 1719, where: RS_BUFF, maybe: true, why: "Only without Reckless Abandon" },
       { name: "Thunder Blast", id: 435615, where: RS_BUFF, maybe: true, why: "Mountain Thane only" }, { name: "Avatar", id: 107574, where: RS_BUFF, maybe: true, why: "Mountain Thane only" } ] },

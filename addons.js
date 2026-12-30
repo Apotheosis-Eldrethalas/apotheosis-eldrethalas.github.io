@@ -48,33 +48,76 @@ const ADDONS = [
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.98.0', updated: '2026-12-29', build: 2, slash: '/apoth',
-    tagline: 'A rotation helper: what to press next, with its own priority engine for every spec, plus procs, cooldowns, trinkets and a PvP mode.',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.100.11', updated: '2026-12-30', slash: '/rot',
+    tagline: 'A rotation helper: what to press next, with targeting modes, cooldown holds, and its own priority engine for every spec.',
     who: 'Anyone who wants a next-button helper',
     images: [
       { src: 'addons/img/rotation-helper.png?v=1', width: 390, cap: 'The helper in game: the big icon is what to press now, the next two presses are to its right, and the small icons above are cooldowns to use along with it.' },
     ],
     sections: [
+      ['Quick start', `<p>The only command is <code>/rot</code>. If you already had this helper, delete the old <b>KonasRotation</b> folder first: this version lives in a folder called <b>Rotation</b>, and your settings start fresh this one time.</p>
+        <ul>
+        <li>A few seconds after you log in, it sets up Blizzard's Cooldown Manager for your spec and asks you to <code>/reload</code>. It does that once per character and spec.</li>
+        <li>The first time you log in with it, it starts unlocked: drag it where you want it (mouse wheel = size), then type <code>/rot lock</code>. <code>/rot unlock</code> unlocks it again later.</li>
+        <li>Under the helper are two clickable icons: targeting mode, and cooldowns. Left-click to change them, right-click for options.</li>
+        <li>Keys, if you want them: Esc &rarr; Options &rarr; Keybindings &rarr; AddOns &rarr; Rotation. <b>Hold cooldowns</b> and <b>Cycle target mode</b>. Neither has a default key.</li>
+      </ul>`],
       ['What it does', `<p>Shows the next few buttons to press, built on Blizzard's own suggestion plus a SimC-style priority for your spec, with procs, burst windows, defensives and interrupts.
         Every spec has its own full priority engine. Most are brand new: check your spec above to see whether it has been played in game yet.
         Healer specs suggest damage by default, and healing too in delves or when you're the healer in a 5-player group.
-        <code>/apoth &lt;spec&gt; heal on</code>, <code>off</code> or <code>auto</code> changes that.</p>`],
+        <code>/rot &lt;spec&gt; heal on</code>, <code>off</code> or <code>auto</code> changes that.</p>`],
       ['How it looks', `<ul>
         <li>A big icon for the next press, with the next two after it.</li>
-        <li>Off-GCD cooldowns (like Incarnation or Pillar of Frost) sit as up to three small icons <b>above</b> the press they go with; trinkets and your potion ride along with your burst.</li>
+        <li>Off-GCD cooldowns (like Incarnation or Pillar of Frost) sit as small icons <b>above</b> the press they go with; trinkets and your potion ride along with your burst.</li>
         <li>Free procs (free Ferocious Bites, Rime Howling Blasts) show to the <b>left</b> of the big icon with a gold glow, one per stack, without changing the rotation.</li>
         <li>The finisher glows when you're at full combo points.</li>
+        <li>The left icon under the helper is targeting: Auto, Single target, or Priority target. Left-click cycles them. The right icon holds or releases cooldowns. If the helper is already holding them by itself, left-click lets them go for this pull (on a boss burn, only until that window ends). Right-click either icon to open options.</li>
+      </ul>`],
+      ['Commands and keys', `<table class="ad-cmds">
+        <tr><td><code>/rot</code></td><td>what it suggests, and why</td></tr>
+        <tr><td><code>/rot options</code></td><td>settings (also Esc &rarr; Options &rarr; AddOns &rarr; Rotation)</td></tr>
+        <tr><td><code>/rot mode</code></td><td>targeting: <code>auto</code>, <code>single</code> or <code>priority</code>. A login or <code>/reload</code> goes back to auto</td></tr>
+        <tr><td><code>/rot hold</code></td><td>hold or release the major cooldowns. Same as the Hold cooldowns key</td></tr>
+        <tr><td><code>/rot unlock</code> / <code>lock</code></td><td>move it, then lock it</td></tr>
+        <tr><td><code>/rot cdm</code></td><td>Cooldown Manager rows your spec reads. Also <code>setup</code>, <code>check</code>, <code>undo</code>, <code>hide</code></td></tr>
+        <tr><td><code>/rot off</code> / <code>on</code></td><td>this spec only</td></tr>
+        <tr><td><code>/rot &lt;spec&gt;</code></td><td>that spec's options. Your spec's word is on its tile above</td></tr>
+      </table>
+      <p class="hint">Everything else, including the timings, is in <code>/rot options</code>.</p>`],
+      ['Targeting', `<ul>
+        <li><b>Auto</b> follows the enemies around you: single target, cleave or area.</li>
+        <li><b>Single target</b> plays as if there were only one enemy.</li>
+        <li><b>Priority target</b> puts the damage on your current target inside a pack, and still uses cooldowns and free area spells. Blood, Frost Death Knight, Unholy, Vengeance, Feral, Guardian and Fury have their own priority styles. Other specs play priority as single target.</li>
+        <li>The default style is <b>Balanced</b>: most of the area rotation, with the main spenders on your target. <b>Light</b> is nearly the area rotation. <b>Strict</b> plays your target as if it were alone.</li>
+        <li>You pick Priority yourself. Automatic switching is off. If you turn it on, Auto can switch for a marked target (the default trigger). The presets are Recommended, Light cleave, Aggressive and Manual only.</li>
+        <li>When combat ends, manual Priority goes back to Auto. Manual Single target stays. Change any of this in <code>/rot options</code> under <b>Priority targeting</b>, or with <code>/rot prio</code>.</li>
+      </ul>`],
+      ['Holding cooldowns', `<ul>
+        <li><b>By hand:</b> <code>/rot hold</code>, the Hold cooldowns key, or the cooldown icon under the helper. They stay held until you release them, or until you log out or <code>/reload</code>.</li>
+        <li><b>While a dungeon pack is being gathered:</b> offensive cooldowns wait until no new enemy has joined for a moment. On by default.</li>
+        <li><b>Small packs:</b> the 90 second and longer cooldowns wait for a bigger pack (4 or more by default), for the first 20 seconds of the fight. Frost Death Knight skips this unless you turn it on.</li>
+        <li><b>End of a pull:</b> offensive cooldowns wait for the next pull when this one is about to end. In raids that's trash only, because nothing comes right after a boss.</li>
+        <li><b>Delay:</b> <code>/rot delay &lt;seconds&gt;</code> holds the major cooldowns for the first seconds of each fight. 0 is off, which is the default.</li>
+        <li>If the helper is holding them by itself, press Hold cooldowns (or click the icon) to release them for that pull. Press it again to hold them yourself.</li>
+        <li><b>DoTs:</b> no new DoT on a target under 7% health, or one about to die. On a boss, only when it's about to die. <code>/rot dotcutoff</code> changes the number; 0 turns it off.</li>
+      </ul>`],
+      ['Boss fights', `<p>These are on by default. Switch any of them off in <code>/rot options</code>.</p>
+        <ul>
+        <li><b>Ula'tek</b> (Heroic): a cooldown that becomes ready waits for the next burn window when that burn is close enough. Specs with a preset: Feral, Frost Death Knight, Unholy, Fury, Guardian, Blood and Vengeance.</li>
+        <li><b>Adderis and Aspix:</b> one of the two is always immune, so the helper counts one enemy fewer while both live.</li>
+        <li><b>Kystia Manaheart:</b> while her shield holds, Auto focuses Nibbles. Specs with a priority style play Priority target; the others play single target. A short hold (up to 15 seconds) also waits for Destabilized as Nibbles nears 20%.</li>
+        <li><b>Entombed Sentinels:</b> the two bosses are tanked far apart, so at most one of them counts. Adds still count.</li>
+        <li><b>Ziekket:</b> dormant Lightspawn Lashers aren't counted. Big cooldowns also wait up to 8 seconds for the next lasher wave.</li>
+        <li><b>Short burn holds</b> for damage specs, then they release if the burn hasn't started: Kystia Manaheart and The Coiled Altar up to 15 seconds (45 second and longer cooldowns), Kith'ix up to 10 seconds (45 second and longer), Xathuux the Annihilator and Sszorak up to 8 seconds (90 second and longer).</li>
       </ul>`],
       ['Setting it up', `<ul>
-        <li>The first time you log in with it, it starts unlocked: drag it where you want it (mouse wheel = size), then type <code>/apoth unlock</code> to lock it. The same command unlocks it again later. Or pick a spot in <code>/apoth options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
-        <li><code>/apoth cdm</code> lists the Cooldown Manager rows your spec's engine reads, required or optional; make sure they're shown in Blizzard's Cooldown Manager. It also warns you if a whole section is hidden.</li>
-        <li><code>/apoth cdm setup</code> turns the Cooldown Manager on and adds the missing buffs for you, in a new layout. Your own layout isn't changed. Type <code>/reload</code> afterwards. <code>/apoth cdm check</code> only shows what it would add, and <code>/apoth cdm undo</code> goes back.</li>
-        <li><code>/apoth cdm hide on</code> makes the Cooldown Manager invisible while the helper keeps reading it; <code>off</code> brings it back.</li>
-        <li><code>/apoth off</code> / <code>on</code> turns it off or on for the current spec only.</li>
-        <li><code>/apoth &lt;spec&gt;</code> lists that spec's options. Your spec's word is on its tile above.</li>
-        <li><code>/apoth &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
-        <li><code>/apoth feral tf off</code> stops it suggesting Tiger's Fury, if you macro it into your other buttons.</li>
-        <li><code>/apoth options</code> for everything else.</li>
+        <li>Pick a spot in <code>/rot options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
+        <li>Cooldown Manager setup adds the missing Tracked Buffs, Tracked Bars <b>and</b> Essential Cooldowns in a new layout. Your own layout isn't changed. Type <code>/reload</code> when it asks. <code>/rot cdm setup</code> does it again now, <code>/rot cdm check</code> only shows what it would add, and <code>/rot cdm undo</code> goes back. Turn automatic setup off in <code>/rot options</code> under <b>Cooldown Manager</b>.</li>
+        <li><code>/rot cdm</code> lists the rows your spec's engine reads, and warns you if a whole section is hidden.</li>
+        <li><code>/rot cdm hide</code> or <code>/rot cdm hide on</code> makes the Cooldown Manager invisible while the helper keeps reading it. <code>off</code> brings it back.</li>
+        <li><code>/rot &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
+        <li><code>/rot feral tf off</code> stops it suggesting Tiger's Fury, if you macro it into your other buttons.</li>
+        <li><code>/rot options</code> for everything else.</li>
       </ul>`],
       ['Credits', `<p>Parts are ported from <a href="https://github.com/wealdly/JustAC" target="_blank" rel="noopener">JustAC</a> by wealdly. Licensed under GPL-3.0-or-later.</p>`],
     ],
@@ -131,11 +174,16 @@ function addonsRender() {
     <div class="ad-tiles">${ADDONS.map(tile).join('')}</div></div>
     <div id="ad-panel">${a ? `${a.id === 'rotation' ? `<div class="card">${specsHtml()}</div>` : ''}
     <div class="card"><div class="card-head"><h2>${esc(a.name)} read-me</h2></div>
-      <div class="ad-sec"><h3>Installing</h3><ol>
+      <div class="ad-sec"><h3>Installing</h3>${a.id === 'rotation' ? `<ol>
+        <li>If you already have this helper, delete the old <b>KonasRotation</b> folder from <code>World of Warcraft\\_retail_\\Interface\\AddOns\\</code> first. This version's folder is <b>Rotation</b>, and your settings start fresh this one time.</li>
+        <li>Download <b>Rotation.zip</b> and unzip it.</li>
+        <li>Put the <b>Rotation</b> folder into <code>World of Warcraft\\_retail_\\Interface\\AddOns\\</code> (the folder goes straight in there, not inside another folder).</li>
+        <li>Restart the game. It's listed as <b>Rotation</b> under <b>Apotheosis</b> in the AddOns list on the character screen.</li>
+        <li>Updating after that: download again and replace the <b>Rotation</b> folder. Your settings stay.</li></ol>` : `<ol>
         <li>Download <b>${esc(a.name)}.zip</b> and unzip it.</li>
         <li>Put the folder inside into <code>World of Warcraft\\_retail_\\Interface\\AddOns\\</code> (the folder goes straight in there, not inside another folder).</li>
         <li>Restart the game. It's listed as <b>${esc(a.name)}</b> under <b>Apotheosis</b> in the AddOns list on the character screen.</li>
-        <li>Updating: download again and replace the folder. Your settings stay.</li></ol></div>
+        <li>Updating: download again and replace the folder. Your settings stay.</li></ol>`}</div>
       ${a.images.length ? `<div class="ad-shots">${a.images.map(i => `<figure><a href="${i.src}" target="_blank" rel="noopener"><img src="${i.src}" alt="${esc(a.name)} screenshot" loading="lazy"${i.width ? ` style="width:min(${i.width}px,100%)"` : ''}></a><figcaption class="hint">${esc(i.cap)}</figcaption></figure>`).join('')}</div>` : ''}
       ${a.sections.map(([h, body]) => `<div class="ad-sec"><h3>${esc(h)}</h3>${body}</div>`).join('')}
     </div>` : ''}</div>`;
@@ -161,18 +209,18 @@ function specDetail(key) {
   const racial = d.macros.some(m => m.lines.includes('{racial}'));
   const groups = [...new Set(d.cdm.map(c => c.where))];
   return `<div class="rs-box">${head}
-    <p><b>${RS_LABEL[d.st]}.</b> ${d.note} Its options: <code>/apoth ${d.word}</code>.</p>
+    <p><b>${RS_LABEL[d.st]}.</b> ${d.note} Its options: <code>/rot ${d.word}</code>.</p>
     <h4>Macros</h4>
     ${d.macros.length ? `<p class="hint">Make each one in game with <code>/macro</code>. Swap <b>Light's Potential</b> for the potion you use. 13 and 14 are your trinket slots.</p>` : `<p>No macro has been worked out for this spec yet.${d.burst ? ` The helper shows your trinkets and potion with <b>${esc(d.burst)}</b>.` : ''}</p>`}
     ${racial ? `<label class="rs-racial">Your damage racial <select id="rs-racial"><option value="">None</option>${['Ancestral Call', 'Berserking', 'Blood Fury', 'Fireblood'].map(r => `<option${adRacial.r === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}
     <div class="rs-macros">${d.macros.map((m, i) => `<div class="rs-macro"><div class="rs-mhead"><b>${esc(m.name)}</b><button type="button" class="rb-btn" data-mcopy="${i}">Copy</button></div><pre>${esc(macroText(m))}</pre></div>`).join('')}</div>
     ${d.after ? `<p>${d.after}</p>` : ''}
     <h4>Blizzard's Cooldown Manager</h4>
-    ${d.cdm.length ? `<p>${d.cdm.some(c => c.where !== RS_ESS) ? `<b>The quick way:</b> type <code>/apoth cdm setup</code> out of combat, then <code>/reload</code>. It adds the missing buffs in a new layout and leaves yours alone; <code>/apoth cdm undo</code> goes back.${d.cdm.some(c => c.where === RS_ESS) ? ' It only adds buffs, so put the Essential Cooldowns in by hand.' : ''}` : ''}</p>
+    ${d.cdm.length ? `<p><b>The quick way:</b> a few seconds after login it sets this up for you, then asks you to <code>/reload</code>. Or type <code>/rot cdm setup</code> out of combat. It adds the missing buffs and Essential Cooldowns in a new layout and leaves yours alone; <code>/rot cdm undo</code> goes back.</p>
     <p class="hint">By hand: open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. ${d.optional ? 'None of these are required. Each one makes the helper more exact.' : 'A missing spell only makes the helper guess more.'}</p>
     <div class="rs-cdm">${groups.map(g => `<div class="rs-group"><h5>${esc(g)}</h5><ul>${d.cdm.filter(c => c.where === g).map(c => `<li><a href="https://www.wowhead.com/spell=${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.maybe ? ' <em>if it\'s offered</em>' : ''}${c.why ? `<span>${esc(c.why)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>
     ${d.cdm.some(c => c.maybe) ? `<p class="hint"><em>If it's offered</em>: we haven't confirmed the game lists this one. If you can't find it, skip it.</p>` : ''}
-    <p>Then type <code>/apoth cdm</code> out of combat. It lists what it found and what's missing.</p>` : '<p>Nothing to set up: this spec\'s engine doesn\'t read anything from it.</p>'}</div>`;
+    <p>Then type <code>/rot cdm</code> out of combat. It lists what it found and what's missing.</p>` : '<p>Nothing to set up: this spec\'s engine doesn\'t read anything from it.</p>'}</div>`;
 }
 
 document.addEventListener('click', e => {
