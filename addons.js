@@ -48,14 +48,12 @@ const ADDONS = [
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.100.11', updated: '2026-12-30', slash: '/rot',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.100.12', updated: '2026-12-30', slash: '/rot',
     tagline: 'A rotation helper: what to press next, with targeting modes, cooldown holds, and its own priority engine for every spec.',
     who: 'Anyone who wants a next-button helper',
-    images: [
-      { src: 'addons/img/rotation-helper.png?v=1', width: 390, cap: 'The helper in game: the big icon is what to press now, the next two presses are to its right, and the small icons above are cooldowns to use along with it.' },
-    ],
+    images: [],
     sections: [
-      ['Quick start', `<p>The only command is <code>/rot</code>. If you already had this helper, delete the old <b>KonasRotation</b> folder first: this version lives in a folder called <b>Rotation</b>, and your settings start fresh this one time.</p>
+      ['Quick start', `<p>The only command is <code>/rot</code>.</p>
         <ul>
         <li>A few seconds after you log in, it sets up Blizzard's Cooldown Manager for your spec and asks you to <code>/reload</code>. It does that once per character and spec.</li>
         <li>The first time you log in with it, it starts unlocked: drag it where you want it (mouse wheel = size), then type <code>/rot lock</code>. <code>/rot unlock</code> unlocks it again later.</li>
@@ -71,8 +69,9 @@ const ADDONS = [
         <li>Off-GCD cooldowns (like Incarnation or Pillar of Frost) sit as small icons <b>above</b> the press they go with; trinkets and your potion ride along with your burst.</li>
         <li>Free procs (free Ferocious Bites, Rime Howling Blasts) show to the <b>left</b> of the big icon with a gold glow, one per stack, without changing the rotation.</li>
         <li>The finisher glows when you're at full combo points.</li>
-        <li>The left icon under the helper is targeting: Auto, Single target, or Priority target. Left-click cycles them. The right icon holds or releases cooldowns. If the helper is already holding them by itself, left-click lets them go for this pull (on a boss burn, only until that window ends). Right-click either icon to open options.</li>
-      </ul>`],
+        <li>The left icon under the helper is targeting: Auto, Single target, or Priority target. Left-click cycles them. The right icon holds or releases cooldowns. If the helper is already holding them by itself, left-click lets them go for this pull. On Ula'tek that release lasts only until the current burn window ends. Right-click either icon to open options.</li>
+      </ul>
+      <figure class="ad-inline"><a href="addons/img/rotation-helper.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-helper.png?v=2" alt="Illustration of the Rotation helper" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Frost Death Knight example, with the toggle row underneath.</figcaption></figure>`],
       ['Commands and keys', `<table class="ad-cmds">
         <tr><td><code>/rot</code></td><td>what it suggests, and why</td></tr>
         <tr><td><code>/rot options</code></td><td>settings (also Esc &rarr; Options &rarr; AddOns &rarr; Rotation)</td></tr>
@@ -91,24 +90,26 @@ const ADDONS = [
         <li>The default style is <b>Balanced</b>: most of the area rotation, with the main spenders on your target. <b>Light</b> is nearly the area rotation. <b>Strict</b> plays your target as if it were alone.</li>
         <li>You pick Priority yourself. Automatic switching is off. If you turn it on, Auto can switch for a marked target (the default trigger). The presets are Recommended, Light cleave, Aggressive and Manual only.</li>
         <li>When combat ends, manual Priority goes back to Auto. Manual Single target stays. Change any of this in <code>/rot options</code> under <b>Priority targeting</b>, or with <code>/rot prio</code>.</li>
-      </ul>`],
+      </ul>
+      <figure class="ad-inline"><a href="addons/img/rotation-toggles.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-toggles.png?v=2" alt="Illustration of the targeting and cooldown toggles" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Auto can show single, area or priority. Manual modes and holds use their own labels.</figcaption></figure>`],
       ['Holding cooldowns', `<ul>
         <li><b>By hand:</b> <code>/rot hold</code>, the Hold cooldowns key, or the cooldown icon under the helper. They stay held until you release them, or until you log out or <code>/reload</code>.</li>
         <li><b>While a dungeon pack is being gathered:</b> offensive cooldowns wait until no new enemy has joined for a moment. On by default.</li>
         <li><b>Small packs:</b> the 90 second and longer cooldowns wait for a bigger pack (4 or more by default), for the first 20 seconds of the fight. Frost Death Knight skips this unless you turn it on.</li>
         <li><b>End of a pull:</b> offensive cooldowns wait for the next pull when this one is about to end. In raids that's trash only, because nothing comes right after a boss.</li>
         <li><b>Delay:</b> <code>/rot delay &lt;seconds&gt;</code> holds the major cooldowns for the first seconds of each fight. 0 is off, which is the default.</li>
-        <li>If the helper is holding them by itself, press Hold cooldowns (or click the icon) to release them for that pull. Press it again to hold them yourself.</li>
+        <li>If the helper is holding them by itself, press Hold cooldowns (or click the icon) to release them for that pull. On Ula'tek that release lasts only until the current burn window ends. The other burn holds stay released for the rest of the pull. Press it again to hold them yourself.</li>
         <li><b>DoTs:</b> no new DoT on a target under 7% health, or one about to die. On a boss, only when it's about to die. <code>/rot dotcutoff</code> changes the number; 0 turns it off.</li>
-      </ul>`],
+      </ul>
+      <p class="hint">Automatic holds show on the cooldown chip as <b>hold: gather</b>, <b>hold: small</b>, <b>hold: ending</b>, <b>hold: adds</b> or <b>hold: burn</b>.</p>`],
       ['Boss fights', `<p>These are on by default. Switch any of them off in <code>/rot options</code>.</p>
         <ul>
         <li><b>Ula'tek</b> (Heroic): a cooldown that becomes ready waits for the next burn window when that burn is close enough. Specs with a preset: Feral, Frost Death Knight, Unholy, Fury, Guardian, Blood and Vengeance.</li>
         <li><b>Adderis and Aspix:</b> one of the two is always immune, so the helper counts one enemy fewer while both live.</li>
-        <li><b>Kystia Manaheart:</b> while her shield holds, Auto focuses Nibbles. Specs with a priority style play Priority target; the others play single target. A short hold (up to 15 seconds) also waits for Destabilized as Nibbles nears 20%.</li>
+        <li><b>Kystia Manaheart:</b> for the whole fight, Auto focuses Nibbles. Specs with a priority style play Priority target; the others play single target. A short hold (up to 15 seconds) also waits for Destabilized as Nibbles nears 20%.</li>
         <li><b>Entombed Sentinels:</b> the two bosses are tanked far apart, so at most one of them counts. Adds still count.</li>
         <li><b>Ziekket:</b> dormant Lightspawn Lashers aren't counted. Big cooldowns also wait up to 8 seconds for the next lasher wave.</li>
-        <li><b>Short burn holds</b> for damage specs, then they release if the burn hasn't started: Kystia Manaheart and The Coiled Altar up to 15 seconds (45 second and longer cooldowns), Kith'ix up to 10 seconds (45 second and longer), Xathuux the Annihilator and Sszorak up to 8 seconds (90 second and longer).</li>
+        <li><b>Short burn holds</b> for damage specs, then they release if the burn hasn't started: Kystia Manaheart and The Coiled Altar up to 15 seconds (45 second and longer cooldowns), Kith'ix up to 10 seconds (45 second and longer), Xathuux the Annihilator and Sszorak up to 8 seconds (90 second and longer). If you release one of these yourself, they stay released for the rest of the pull. On Ula'tek a release lasts only until the current burn window ends.</li>
       </ul>`],
       ['Setting it up', `<ul>
         <li>Pick a spot in <code>/rot options</code> under <b>Where it sits</b>, such as <b>Middle of the screen, under your character</b>.</li>
@@ -117,8 +118,68 @@ const ADDONS = [
         <li><code>/rot cdm hide</code> or <code>/rot cdm hide on</code> makes the Cooldown Manager invisible while the helper keeps reading it. <code>off</code> brings it back.</li>
         <li><code>/rot &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
         <li><code>/rot feral tf off</code> stops it suggesting Tiger's Fury, if you macro it into your other buttons.</li>
-        <li><code>/rot options</code> for everything else.</li>
+        <li><code>/rot options</code> for everything else. The guide below lists the groups on that page.</li>
       </ul>`],
+      ['Options', `<p>Open them with <code>/rot options</code>, or Esc &rarr; Options &rarr; AddOns &rarr; Rotation. Open a group for what it does and the default.</p>
+      <details class="ad-opt"><summary>Look</summary><ul>
+        <li><b>Where it sits.</b> Default: Center stack when that exists, otherwise wherever you drag it. Other choices include Middle of the screen, under your character.</li>
+        <li><b>Overall scale, Icons, First icon size, Other icons size, Icon spacing.</b> Defaults: 100%, 3 icons, 44, 34, 4.</li>
+        <li><b>Show.</b> Default: in combat or with an enemy targeted.</li>
+        <li><b>Show keybinds</b> and <b>Red when out of range.</b> Both on.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Suggestions</summary><ul>
+        <li><b>Priority to follow.</b> Default: spec engine / SimulationCraft + personal tuning.</li>
+        <li><b>First icon from our priority</b> and <b>Use the spec engine.</b> Both on.</li>
+        <li><b>Procs first</b> and <b>Big cooldowns ready: orange border.</b> Both on.</li>
+        <li><b>Area list from.</b> Default 3 enemies. <b>Also Blizzard's highlight on the action bar button.</b> Off.</li>
+        <li><b>Trinkets and combat potion</b> as small icons above the press. On. <b>Full combo points: pink flashing border.</b> On.</li>
+        <li><b>No new DoTs under this health %.</b> Default 7. 0 = off.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Cooldowns</summary><ul>
+        <li><b>Show cooldowns in main rotation.</b> Off: they stay small icons above the press.</li>
+        <li><b>Targeting mode.</b> Auto, Single target or Priority target. Back to Auto after a login or <code>/reload</code>.</li>
+        <li><b>Clickable icons under the helper.</b> On.</li>
+        <li><b>Hold major cooldowns now.</b> Off. The hold by itself ends at logout or <code>/reload</code>. <b>Release them when the fight ends</b> is off.</li>
+        <li><b>Delay cooldowns after combat starts.</b> Default 0 seconds.</li>
+        <li><b>Hold offensive cooldowns when the pull is about to end.</b> On. About 20 seconds left for the 90 second cooldowns. In raids: trash only.</li>
+        <li><b>Dungeons: hold while the pack is being gathered.</b> On. 2.5 seconds without a new enemy, 12 seconds at most.</li>
+        <li><b>Dungeons: keep the big cooldowns for bigger packs.</b> On. 4 or more enemies, 20 seconds at most. Frost Death Knight skips this unless you turn it on.</li>
+        <li><b>Frost Death Knight: keep cooldowns together.</b> On. 5 seconds after Pillar.</li>
+        <li><b>Unholy: Putrefy applies the plagues on packs instead of Outbreak.</b> With Blightburst, on 3 or more enemies: while the plagues are off and a Putrefy charge is ready, Putrefy takes Outbreak's place, including the opener. Outbreak stays the fallback. On by default for San'layn, off for Rider of the Apocalypse, and not used in PvP. <code>/rot unholy putrefy on|off</code> does the same. <b>Restore recommended defaults</b> puts it back.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Priority targeting</summary><ul>
+        <li><b>Preset.</b> Default Recommended: Balanced, and you choose Priority yourself.</li>
+        <li><b>Style</b> for Blood, Frost Death Knight, Unholy, Vengeance, Feral, Guardian and Fury. Default Balanced.</li>
+        <li><b>Unholy: Epidemic from.</b> Default 6 enemies.</li>
+        <li><b>Back to Auto after combat.</b> On.</li>
+        <li><b>Switch to priority automatically.</b> Off. If you turn it on, the default trigger is a raid marker. Enemies from 2. Back to normal after 2 seconds.</li>
+      </ul>
+      <figure class="ad-inline"><a href="addons/img/rotation-options-priority.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-options-priority.png?v=2" alt="Illustration of the Priority targeting options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot.</figcaption></figure></details>
+      <details class="ad-opt"><summary>Boss cooldown holds</summary><ul>
+        <li>Each encounter option below is on by default: Adderis and Aspix, Kystia Manaheart focus, Entombed Sentinels, Ziekket dormant lashers.</li>
+        <li><b>Ziekket: hold cooldowns before a lasher wave.</b> Default 8 seconds. 0 = off.</li>
+        <li>Short burn holds, all on: Kystia and The Coiled Altar, Xathuux, Sszorak, Kith'ix. <b>Burn-phase hold cap</b> default 0, which uses each boss's own cap.</li>
+        <li><b>Ula'tek (Heroic): hold cooldowns for the burn windows.</b> On. Your spec's tile lists the preset.</li>
+        <li><b>Guardian: Heart of the Wild cat weave.</b> Default reminder on the left.</li>
+      </ul>
+      <figure class="ad-inline"><a href="addons/img/rotation-options-holds.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rotation-options-holds.png?v=2" alt="Illustration of cooldown and boss hold options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Frost Death Knight Ula'tek holds shown.</figcaption></figure></details>
+      <details class="ad-opt"><summary>Cooldown Manager</summary><ul>
+        <li><b>Set it up automatically.</b> On. Once per character and spec, a few seconds after login.</li>
+        <li><b>Set up now</b> and <b>Undo.</b> Changes apply after <code>/reload</code>.</li>
+        <li><b>Keep the Cooldown Manager panels invisible.</b> Off.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>PvP mode</summary><ul>
+        <li><b>PvP mode.</b> Default auto: arenas, battlegrounds, and enemy players with War Mode on.</li>
+        <li><b>PvP: burst when they're below.</b> Default 50% health. 0 = whenever the cooldowns are ready.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Defensives, interrupts, crowd control</summary><ul>
+        <li><b>Green icon: a defensive when my health gets low.</b> On.</li>
+        <li><b>Also suggest active mitigation</b> such as Ironfur or Demon Spikes. Off.</li>
+        <li><b>Red icon: interrupt / purple: a stun.</b> On.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Never suggest</summary><ul>
+        <li>Tick spells you press another way, such as Tiger's Fury in a macro. Nothing is ticked to start with. The list is per spec.</li>
+      </ul></details>`],
       ['Credits', `<p>Parts are ported from <a href="https://github.com/wealdly/JustAC" target="_blank" rel="noopener">JustAC</a> by wealdly. Licensed under GPL-3.0-or-later.</p>`],
     ],
   },
@@ -195,7 +256,7 @@ function specsHtml() {
     <div class="rs-specs">${specs.map(sp => { const key = cls + '|' + sp, st = (ROT_SPECS[key] || { st: 'none' }).st;
       return `<button type="button" class="rs-spec ${st}${adSpec === key ? ' on' : ''}" data-rs="${esc(key)}" aria-pressed="${adSpec === key}"><span>${esc(sp)}</span><i>${RS_LABEL[st]}</i></button>`; }).join('')}</div></div>`;
   return `<div class="card-head"><h2>Is my spec ready?</h2></div>
-    <p class="lead">Pick your spec for its macros and Cooldown Manager setup.</p>
+    <p class="lead">Pick your spec for its macros, options and Cooldown Manager setup.</p>
     <p class="rs-key"><span class="ready">Ready</span> played in game. <span class="test">Needs testing</span> its engine is built, but not played in game yet.</p>
     <div class="rs-grid">${ROT_CLASSES.map(row).join('')}</div>
     <div id="rs-detail" aria-live="polite">${adSpec ? specDetail(adSpec) : ''}</div>`;
@@ -215,8 +276,12 @@ function specDetail(key) {
     ${racial ? `<label class="rs-racial">Your damage racial <select id="rs-racial"><option value="">None</option>${['Ancestral Call', 'Berserking', 'Blood Fury', 'Fireblood'].map(r => `<option${adRacial.r === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label>` : ''}
     <div class="rs-macros">${d.macros.map((m, i) => `<div class="rs-macro"><div class="rs-mhead"><b>${esc(m.name)}</b><button type="button" class="rb-btn" data-mcopy="${i}">Copy</button></div><pre>${esc(macroText(m))}</pre></div>`).join('')}</div>
     ${d.after ? `<p>${d.after}</p>` : ''}
+    <h4>This spec's options</h4>
+    ${ROT_OPTS[key] || `<p>Type <code>/rot ${d.word}</code> for this spec's settings.</p>`}
+    ${ROT_PRIO[key] ? `<p><b>Priority target.</b> ${ROT_PRIO[key]}</p>` : ''}
+    ${ROT_ULATEK[key] ? `<p>${ROT_ULATEK[key]} Change any of that in <code>/rot options</code> under <b>Boss cooldown holds</b>.</p>` : ''}
     <h4>Blizzard's Cooldown Manager</h4>
-    ${d.cdm.length ? `<p><b>The quick way:</b> a few seconds after login it sets this up for you, then asks you to <code>/reload</code>. Or type <code>/rot cdm setup</code> out of combat. It adds the missing buffs and Essential Cooldowns in a new layout and leaves yours alone; <code>/rot cdm undo</code> goes back.</p>
+    ${d.cdm.length ? `<p><b>The quick way:</b> a few seconds after login it sets this up for you, then asks you to <code>/reload</code>. Or type <code>/rot cdm setup</code> out of combat. It adds the missing Tracked Buffs, Tracked Bars and Essential Cooldowns in a new layout and leaves yours alone; <code>/rot cdm undo</code> goes back.</p>
     <p class="hint">By hand: open Esc &rarr; Edit Mode &rarr; Cooldown Manager settings, and drag each spell into the section shown. The sections can be tiny or see-through, but not hidden. ${d.optional ? 'None of these are required. Each one makes the helper more exact.' : 'A missing spell only makes the helper guess more.'}</p>
     <div class="rs-cdm">${groups.map(g => `<div class="rs-group"><h5>${esc(g)}</h5><ul>${d.cdm.filter(c => c.where === g).map(c => `<li><a href="https://www.wowhead.com/spell=${c.id}" target="_blank" rel="noopener">${esc(c.name)}</a>${c.maybe ? ' <em>if it\'s offered</em>' : ''}${c.why ? `<span>${esc(c.why)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>
     ${d.cdm.some(c => c.maybe) ? `<p class="hint"><em>If it's offered</em>: we haven't confirmed the game lists this one. If you can't find it, skip it.</p>` : ''}
