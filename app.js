@@ -704,8 +704,8 @@ function guildHtml() {
   $('guild-reports').innerHTML = reps.length ? `<table class="logs-table"><thead><tr><th>Date</th><th>Log</th><th>Zone</th><th>Length</th><th>Uploaded by</th><th>WoWAnalyzer</th><th>Wipefest</th></tr></thead><tbody>${reps.map(r =>
     `<tr><td>${new Date(r.start).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' })}</td><td><a href="https://www.warcraftlogs.com/reports/${esc(r.code)}" target="_blank" rel="noopener">${esc(r.title || r.code)}</a></td><td>${esc(r.zone)}</td><td>${dur(r)}</td><td>${esc(r.owner)}</td>
       <td><a class="log-link wa" href="https://wowanalyzer.com/report/${esc(r.code)}" target="_blank" rel="noopener" data-tip="Open this log in WoWAnalyzer">Analyze</a></td>
-      <td><a class="log-link wf" href="https://www.wipefest.gg/report/${esc(r.code)}?gameVersion=warcraft-live" target="_blank" rel="noopener" data-tip="Open this log in Wipefest">Wipefest</a></td></tr>`).join('')}</tbody></table>`
-    : `<p class="empty">${wcl && wcl.reportsError ? esc(wcl.reportsError) : 'No recent logs found.'}</p>`;
+      <td><a class="log-link wf" href="https://www.wipefest.gg/report/${esc(r.code)}?gameVersion=warcraft-live" target="_blank" rel="noopener" data-tip="Open this log in Wipefest">Wipefest</a></td></tr>`).join('')}</tbody></table>${wcl.reportsError ? '<p class="hint" style="margin:8px 0 0">Warcraft Logs is busy right now, so this is the last list we have. Newer logs will show up after a later refresh.</p>' : ''}`
+    : `<p class="empty">${wcl && wcl.reportsError ? 'Warcraft Logs is busy right now. Recent logs will show up after a later refresh.' : 'No recent logs found.'}</p>`;
 }
 
 /* ------------------------------------------------------------------ Mythic+ tab */

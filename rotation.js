@@ -202,11 +202,15 @@ function rotationRender() {
   const el = document.getElementById('rot-body');
   if (!el || !STATE) return;
   const R = STATE.rotation;
+  const day = ms => new Date(ms).toLocaleDateString([], { month: 'short', day: 'numeric' });
+  const killAt = Object.values((R && R.kills) || {}).map(k => k.at).filter(Boolean).sort((a, b) => a - b);
+  const killDays = killAt.length ? [...new Set([day(killAt[0]), day(killAt[killAt.length - 1])])].join(' to ') : '';
   const intro = `<div class="card"><div class="card-head"><h2>Rotation</h2><span class="hint">${R && R.fetched ? 'updated ' + new Date(R.fetched).toLocaleDateString([], { month: 'short', day: 'numeric' }) : ''}</span></div>
     <p class="lead">Your casts per minute on the guild's latest Heroic kill of each boss, next to the <b>top-ranked players of your spec</b> on the same boss (Warcraft Logs). DPS and tanks also get the top players' <b>opener</b>. Healers get an <b>overall</b> score = <b>healing</b> (vs the top healers) + <b>damage</b> (vs the top damage logs of their spec), up to 100%: you can only heal what there is to heal, so damage in the downtime counts too. Click a raider for what to work on.</p>
     <p class="rot-disc"><b>This is a comparison guide, not a rulebook.</b> It shows how your casts line up with the top players', which can differ for good reasons (fight role, talents, mechanics). For any spell with a cooldown, the general rule is to use it as soon as it's ready unless you're saving it for a specific moment.
       <span class="info" data-tip="Match = how close your casts per minute are to the top players' across all your abilities.<br>Tips list the biggest differences: buttons you skip, under-use or over-use.<br>Fight length and mechanics change things, so treat it as a nudge, not a grade. For a deep dive open the log in WoWAnalyzer.">i</span></p>
-    ${R && R.left ? `<p class="hint" style="margin:0">Still collecting top-player numbers for ${R.left} spec/boss pairs: more fills in over the next few minutes.</p>` : ''}
+    ${killDays ? `<p class="hint" style="margin:0 0 4px">Guild kills shown are from ${killDays}.</p>` : ''}
+    ${R && R.left ? `<p class="hint" style="margin:0">Some comparisons (${R.left}) are still waiting for new data. ${R.paused ? 'They will be tried again on Wednesday.' : 'They are being filled in automatically.'}</p>` : ''}
     <div class="filters" style="margin-top:10px">${[['all', 'Everyone'], ['tanks', 'Tanks'], ['healers', 'Healers'], ['dps', 'DPS']].map(([k, l]) => `<button type="button" class="chip${rotRole === k ? ' on' : ''}" data-rotrole="${k}">${l}</button>`).join('')}</div></div>`;
   if (!R || !R.kills || !Object.keys(R.kills).length) { el.innerHTML = intro + '<div class="card"><p class="empty">Loads after the next weekly read of the raid logs.</p></div>'; return; }
   const ord = { tanks: 0, healers: 1, dps: 2 };

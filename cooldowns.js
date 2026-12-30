@@ -63,7 +63,7 @@ function cooldownsRender() {
   const intro = `<div class="card"><div class="card-head"><h2>Cooldowns</h2><span class="hint">${C && C.fetched ? 'updated ' + new Date(C.fetched).toLocaleDateString([], { month: 'short', day: 'numeric' }) : ''}</span></div>
     <p class="lead">For planning your big damage cooldowns on each fight: when the <b>top Heroic players of your spec</b> use them (from <a href="https://lorrgs.io" target="_blank" rel="noopener">Lorrgs.io</a>, Heroic logs only). Each time is the middle of the top logs for that use, with the boss phase it lands in. Phases are shaded on the bar; hover an icon for details.</p>
     <p class="rot-disc"><b>A planning guide, not a script.</b> Your raid's kill time and pull timing won't match the top logs exactly, so line cooldowns up with the phase (and lust) rather than the exact second.</p>
-    ${C && C.left ? `<p class="hint" style="margin:0">Still collecting ${C.left} spec/boss pairs: more fills in over the next few minutes.</p>` : ''}</div>`;
+    ${C && C.left ? `<p class="hint" style="margin:0">${C.left} spec/boss pairs are still waiting for new data. ${C.paused ? 'They will be tried again on Wednesday.' : 'They are being filled in automatically.'} Anything shown below is the last good version.</p>` : ''}</div>`;
   if (!C || !C.bosses || !C.bosses.length) { el.innerHTML = intro + '<div class="card"><p class="empty">Loads after the next weekly read.</p></div>'; return; }
   const raids = []; C.bosses.forEach(b => { let r = raids.find(x => x.name === b.raid); if (!r) raids.push(r = { name: b.raid, bosses: [] }); r.bosses.push(b); });
   const boss = C.bosses.find(b => b.slug === cdBoss) || C.bosses[0];
