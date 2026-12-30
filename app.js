@@ -536,7 +536,7 @@ function expectedSection(p, c) {
 }
 function simStatus(p) {
   const c = picked(p);
-  if (c.error && !c.cls) return { c, ok: false, why: 'Not found on Raider.io' };
+  if (c.error && !c.cls) return { c, ok: false, why: c.error };
   if (inPvp(c)) return { c, ok: false, why: pvpText(c) };
   const want = expectedSection(p, c), now = sectionOf(c.role, c.cls, c.spec);
   if (want !== now) return { c, ok: false, why: `${c.spec || '?'} spec, marked as ${want.replace(/s$/, '')}` };
@@ -674,9 +674,16 @@ function manualHtml() {
 async function officerPost(payload) {
   const res = await fetch(WEBAPP_URL, { method: 'POST', body: JSON.stringify(Object.assign({ key: officerKey }, payload)) });
   const out = await res.json();
-  if (!out.ok) { if (/officer key/i.test(out.error)) { officerKey = ''; try { localStorage.removeItem('apoOfficerKey'); } catch (e) { /* */ } } throw new Error(out.error); }
+  if (!out.ok) { if (/officer key/i.test(out.error)) { officerKey = ''; try { localStorage.removeItem('apoOfficerKey'); } catch (e) { /* */ } } throw Object.assign(new Error(out.error), { confirm: out.confirm }); }
   return out.data !== undefined ? out.data : out.message;
 }
+// Raider.io doesn't know the name: say so next to the form, with a button to go on anyway
+function askAnyway(form, text, label) {
+  const m = form.querySelector('.req-msg'); if (!m) return;
+  m.innerHTML = `<span class="ask-any">${esc(text)}</span> <button type="submit" class="toggle-btn" data-force="1">${label}</button>`;
+  form.querySelectorAll('button').forEach(b => { b.disabled = false; });
+}
+document.addEventListener('input', e => { const f = e.target.closest && e.target.closest('#add-form, [data-reqform]'), b = f && f.querySelector('[data-force]'); if (b) b.closest('.req-msg').textContent = ''; });
 function paintLock() { if (!$('lock')) return; $('lock').innerHTML = officerKey ? '&#128275; Officer mode' : '&#128274; Officer'; $('lock').classList.toggle('on', !!officerKey); }
 
 /* ------------------------------------------------------------------ Guild tab */
@@ -690,12 +697,16 @@ const progHtml = sum => { const m = String(sum || '').match(/(\d+)\/(\d+)\s*([NH
 const RANK_STEPS = { realm: [1, 3, 10, 25], region: [10, 100, 1000, 5000], world: [25, 250, 2500, 10000] };
 const rankColor = (n, scope) => { const t = RANK_STEPS[scope]; return !n ? '#666' : n <= t[0] ? '#e5cc80' : n <= t[1] ? '#ff8000' : n <= t[2] ? '#a335ee' : n <= t[3] ? '#0070ff' : '#1eff00'; };
 const rkc = (n, scope) => n ? `<span style="color:${rankColor(n, scope)};font-weight:600">${rk(n)}</span>` : '<span class="hint">-</span>';
+const raidTable = raids => `<div class="table-wrap"><table class="logs-table"><thead><tr><th>Raid</th><th>Progress</th><th>Normal (realm / region / world)</th><th>Heroic</th><th>Mythic</th></tr></thead><tbody>${raids.map(r => {
+  const d = k => { const x = r.ranks && r.ranks[k]; return x && x.world ? `${rkc(x.realm, 'realm')} / ${rkc(x.region, 'region')} / ${rkc(x.world, 'world')}` : '<span class="hint">-</span>'; };
+  return `<tr><td><b>${esc(r.name)}</b></td><td>${progHtml(r.progress.summary)}</td><td>${d('normal')}</td><td>${d('heroic')}</td><td>${d('mythic')}</td></tr>`; }).join('')}</tbody></table></div>`;
+let pastOpen = false;
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('past-raids')) pastOpen = e.target.open; }, true);
 function guildHtml() {
   const g = STATE.guild || {}, rio = g.rio, wcl = g.wcl;
   $('guild-rio').innerHTML = !rio ? '<p class="empty">Loads after the first refresh.</p>' : rio.error ? `<p class="empty">${esc(rio.error)}</p>` :
-    `<table class="logs-table"><thead><tr><th>Raid</th><th>Progress</th><th>Normal (realm / region / world)</th><th>Heroic</th><th>Mythic</th></tr></thead><tbody>${rio.raids.map(r => {
-      const d = k => { const x = r.ranks && r.ranks[k]; return x && x.world ? `${rkc(x.realm, 'realm')} / ${rkc(x.region, 'region')} / ${rkc(x.world, 'world')}` : '<span class="hint">-</span>'; };
-      return `<tr><td><b>${esc(r.name)}</b></td><td>${progHtml(r.progress.summary)}</td><td>${d('normal')}</td><td>${d('heroic')}</td><td>${d('mythic')}</td></tr>`; }).join('')}</tbody></table>
+    `${raidTable(rio.raids.filter(r => r.state !== 'past' && r.state !== 'future').sort((a, b) => (b.progress.total_bosses || 0) - (a.progress.total_bosses || 0)))}
+     ${rio.raids.some(r => r.state === 'past') ? `<details class="past-raids"${pastOpen ? ' open' : ''}><summary>Previous raids</summary>${raidTable(rio.raids.filter(r => r.state === 'past').sort((a, b) => (b.start || 0) - (a.start || 0)))}</details>` : ''}
      <p class="hint" style="margin:8px 0 0">Ranks are realm / region (NA) / world. Colours: <span style="color:#e5cc80">top</span> &rsaquo; <span style="color:#ff8000">orange</span> &rsaquo; <span style="color:#a335ee">purple</span> &rsaquo; <span style="color:#0070ff">blue</span> &rsaquo; <span style="color:#1eff00">green</span> (realm #1 / top 3 / 10 / 25; region top 10 / 100 / 1,000 / 5,000; world top 25 / 250 / 2,500 / 10,000). <a href="${esc(rio.url || 'https://raider.io/guilds/us/eldrethalas/Apotheosis')}" target="_blank" rel="noopener">Raider.io guild page</a></p>`;
   const ranks = r => r ? `${rkc(r.server, 'realm')} / ${rkc(r.region, 'region')} / ${rkc(r.world, 'world')}` : '<span class="hint">-</span>';
   $('guild-wcl').innerHTML = !wcl ? '<p class="empty">Loads after the first refresh.</p>' : (wcl.zones && wcl.zones.length ?
@@ -835,6 +846,8 @@ function talentsHtml() {
 
 
 /* ------------------------------------------------------------------ Alts (Roster tab): shown to everyone or officers only (Approvals > Show / Hide alts) */
+/* Why a character has no details, or old ones */
+const toonNote = c => c.error ? `<span class="toon-note">${esc(c.error)}</span>` : c.kept ? `<span class="toon-note">Raider.io did not answer${c.at ? ', showing data from ' + new Date(c.at).toLocaleDateString([], { month: 'long', day: 'numeric' }) : ', showing older data'}</span>` : '';
 function altsHtml() {
   const show = !!(STATE.guild && STATE.guild.showAlts);
   if (!show && !officerKey) return '';
@@ -843,7 +856,7 @@ function altsHtml() {
   return `<div class="section-title"><h2>Alts</h2><span class="hint">${alts.length} alt${alts.length === 1 ? '' : 's'}${show ? '' : ' &middot; hidden from raiders (officers only)'}</span></div>
     <div class="alt-grid">${alts.map(({ c, p }) => `<div class="alt-card" style="--accent:${accentFor(c.cls)}">
       <div class="alt-top">${classIcon(c.cls)}<span class="alt-name" style="color:${classHex(c.cls)}">${esc(c.name)}</span>${profileLinks(c.name, c.realm)}</div>
-      <div class="alt-info">${[c.spec && esc(c.spec + ' ' + (c.cls || '')), c.ilvl ? 'ilvl <b>' + f1(c.ilvl) + '</b>' : '', c.score ? 'M+ <b>' + Math.round(c.score) + '</b>' : ''].filter(Boolean).join(' &middot; ') || '<span class="hint">not refreshed yet</span>'}</div>
+      <div class="alt-info">${[c.spec && esc(c.spec + ' ' + (c.cls || '')), c.ilvl ? 'ilvl <b>' + f1(c.ilvl) + '</b>' : '', c.score ? 'M+ <b>' + Math.round(c.score) + '</b>' : ''].filter(Boolean).join(' &middot; ')}${toonNote(c)}</div>
       <div class="alt-of">Alt of ${nameHtml(p.main)}</div></div>`).join('')}</div>`;
 }
 
@@ -1115,6 +1128,7 @@ function approvalsHtml() {
     ${initiatesHtml()}
     ${ranksHtml()}
     <div class="sub-title">Roster admin</div>
+    ${healthHtml()}
     ${manageHtml()}
     ${seasonTools()}
     ${done.length ? fold('appr-done', 'Decided requests', 'last ' + done.length, `<table class="logs-table"><tbody>${done.map(r =>
@@ -1157,6 +1171,22 @@ function ranksHtml() {
       ${shown.length ? `<table class="logs-table rank-table"><thead><tr><th>Character</th><th>On the sheet</th><th>In game</th><th>Should be</th><th>Do this</th></tr></thead><tbody>${shown.map(row).join('')}</tbody></table>` : ''}
       <div class="rank-sec"><h3>Demote</h3><span class="hint">${dem.length ? `<b style="color:#ff7b72">${dem.length}</b> at ${esc(nameOf(m.raider))} or higher in game but not on the raid list (officer ranks skipped)` : '<b style="color:#7ee787">nobody above their place</b>'}</span></div>
       ${dem.length ? `<table class="logs-table rank-table"><thead><tr><th>Character</th><th>On the sheet</th><th>In game</th><th>Should be</th><th>Do this</th></tr></thead><tbody>${dem.map(row).join('')}</tbody></table>` : ''}`}</div>`;
+}
+
+/* Roster check: what looks wrong in the sheet, in one place */
+function healthHtml() {
+  const h = OFF.health; if (!h) return '';
+  const who = l => l.map(x => `<b>${esc(x.name)}</b> <span class="hint">(${esc(x.player)}${x.realm ? ', ' + esc(x.realm) : ''})</span>`).join(', ');
+  const rows = [
+    h.missing.length && ['Not found on Raider.io', who(h.missing), 'Check the spelling and the server.'],
+    h.dup.length && ['Listed twice', h.dup.map(x => `<b>${esc(x.name)}</b> <span class="hint">(${esc(x.players.join(', '))})</span>`).join(', '), 'Keep one of them.'],
+    h.roles.length && ['Raid role not recognized', h.roles.map(x => `<b>${esc(x.player)}</b> <span class="hint">(${esc(x.role)})</span>`).join(', '), 'Use Tank, Healer, Melee or Ranged.'],
+    h.blank.length && ['Empty rows on the Roster tab', esc(h.blank.join(', ')), 'Harmless: new players fill them.'],
+    h.ranks.length && ['Officer ranks setting', 'ignored: ' + esc(h.ranks.join(', ')), 'Rank numbers go from 0 to 9.'],
+    h.noAnswer.length && ['Raider.io did not answer', who(h.noAnswer), 'Older data is shown until the next refresh.'],
+    h.unchecked.length && ['Not checked yet', who(h.unchecked), 'Loads with the next refresh.']].filter(Boolean);
+  return `<div class="card" id="appr-health"><div class="card-head"><h2>Roster check</h2><span class="hint">${rows.length ? rows.length + ' thing' + (rows.length === 1 ? '' : 's') + ' to look at' : 'all good'}</span></div>
+    ${rows.length ? `<ul class="health">${rows.map(r => `<li><span class="hl">${r[0]}</span><span>${r[1]}</span><span class="hint">${r[2]}</span></li>`).join('')}</ul>` : '<p class="empty">Every character was found, nobody is listed twice and the settings are fine.</p>'}</div>`;
 }
 
 /* Manage roster: take players off the raid team, remove players, secondary mains or alts (archived first) */
@@ -1305,22 +1335,49 @@ function guildLinks() {
     ['discord.com', 'Discord', g.discord || '']
   ].filter(l => l[2]);
   const rd = document.getElementById('rules-discord'); if (rd) { if (g.discord) rd.href = g.discord; else rd.removeAttribute('href'); }
-  $('guild-links').innerHTML = links.map(([d, l, u]) => `<a class="glink" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${fav(d, l[0])}<span>${l}</span></a>`).join('');
+  $('guild-links').innerHTML = links.map(([d, l, u]) => `<a class="glink" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="${l}" title="${l}">${fav(d, l[0])}<span>${l}</span></a>`).join('');
 }
 
 /* ---------- Tidy-up helpers ---------- */
-// Hover tips (data-tip) for the whole page
-document.addEventListener('mousemove', e => {
+// Tips (data-tip) for the whole page: hover with a mouse, tap on a phone, focus or Enter with a keyboard; Escape or a tap elsewhere closes them
+let tipFor = null, tipTouch = false;
+function tipHide() { const tip = document.getElementById('tip'); if (tip) tip.style.display = 'none'; if (tipFor) tipFor.removeAttribute('aria-describedby'); tipFor = null; }
+function tipShow(t, x, y) {
   const tip = document.getElementById('tip'); if (!tip) return;
-  const t = e.target.closest && e.target.closest('[data-tip]');
-  if (!t) { tip.style.display = 'none'; return; }
   tip.innerHTML = t.getAttribute('data-tip');
   tip.style.display = 'block';
-  tip.style.left = Math.max(8, Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8)) + 'px';
-  tip.style.top = (e.clientY + 18 + tip.offsetHeight > window.innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 18) + 'px';
+  const r = t.getBoundingClientRect(), near = x == null;
+  if (near) { x = r.left - 14; y = r.bottom - 10; }
+  tip.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - tip.offsetWidth - 8)) + 'px';
+  tip.style.top = Math.max(8, y + 18 + tip.offsetHeight > window.innerHeight ? (near ? r.top - 8 : y - 10) - tip.offsetHeight : y + 18) + 'px';
+}
+function tipPin(t) { tipHide(); tipShow(t); tipFor = t; t.setAttribute('aria-describedby', 'tip'); }
+const tipOf = e => e.target.closest && e.target.closest('[data-tip]');
+document.addEventListener('pointerdown', e => { tipTouch = e.pointerType !== 'mouse'; }, true);
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const t = tipOf(e);
+  if (t) { if (tipFor && tipFor !== t) tipHide(); if (!tipFor) tipShow(t, e.clientX, e.clientY); } else if (!tipFor) tipHide();
 });
-document.addEventListener('click', () => { const tip = document.getElementById('tip'); if (tip) tip.style.display = 'none'; }, true);
-const info = t => `<span class="info" data-tip="${esc(t)}">i</span>`;
+document.addEventListener('click', e => {
+  const t = tipOf(e), was = tipFor; tipHide();
+  if (!t) return;
+  if (t.classList.contains('info')) { e.preventDefault(); e.stopPropagation(); if (was !== t) tipPin(t); return; }   // the (i) only explains, it never opens the card around it
+  // Everything that already does something when tapped keeps doing only that
+  if (tipTouch && was !== t && !t.closest('a,button,input,select,textarea,label,summary') && getComputedStyle(t).cursor !== 'pointer') tipPin(t);
+}, true);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { tipHide(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('info')) { e.preventDefault(); e.target.click(); }
+});
+document.addEventListener('focusin', e => { const t = e.target; if (t.matches && t.matches('[data-tip]:focus-visible')) tipPin(t); });
+document.addEventListener('focusout', e => { if (tipFor && e.target === tipFor) tipHide(); });
+window.addEventListener('scroll', () => { if (tipFor) tipHide(); }, { passive: true, capture: true });
+// Every (i) works like a button, also the ones added later
+const infoUp = () => document.querySelectorAll('.info:not([role])').forEach(i => { i.setAttribute('role', 'button'); i.tabIndex = 0; i.setAttribute('aria-label', 'More info'); });
+new MutationObserver(infoUp).observe(document.body, { childList: true, subtree: true }); infoUp();
+const INFO_BTN = 'class="info" role="button" tabindex="0" aria-label="More info"';
+const info = t => `<span ${INFO_BTN} data-tip="${esc(t)}">i</span>`;
 // Row of number tiles at the top of a tab: [{k: label, v: value, c: color, sub: small text, tip, jump: card id}]
 const strip = items => `<div class="stat-strip">${items.filter(Boolean).map(x => `<div class="stat${x.jump ? ' jump' : ''}"${x.jump ? ` data-jump="${x.jump}"` : ''}${x.tip ? ` data-tip="${esc(x.tip)}"` : ''}>
   <div class="k">${x.k}</div><div class="v"${x.c ? ` style="color:${x.c}"` : ''}>${x.v}</div>${x.sub ? `<div class="s">${x.sub}</div>` : ''}</div>`).join('')}</div>`;
@@ -1336,7 +1393,7 @@ function tidyHeads() {
     const parts = html.split(/\s*(?:&middot;|·)\s*/), keep = [], move = [];
     parts.forEach((x, i) => { const live = /<(a|button|select|input)\b/i.test(x); const plain = x.replace(/<[^>]+>/g, '');
       if (live || (i === 0 && plain.length <= 46)) keep.push(x); else move.push(x); });
-    const out = keep.join(' &middot; ') + (move.length ? ' ' + `<span class="info" data-tip="${move.map(x => x.charAt(0).toUpperCase() + x.slice(1)).join('<br>').replace(/"/g, '&quot;')}">i</span>` : '');
+    const out = keep.join(' &middot; ') + (move.length ? ' ' + `<span ${INFO_BTN} data-tip="${move.map(x => x.charAt(0).toUpperCase() + x.slice(1)).join('<br>').replace(/"/g, '&quot;')}">i</span>` : '');
     h.innerHTML = out; h.dataset.tidy = out;
   });
 }
@@ -1355,6 +1412,9 @@ function navRender(pendN) {
   $('subtabs2').innerHTML = l2 ? row(l2) : '';
   $('subtabs2').style.display = l2 ? '' : 'none';
   document.querySelectorAll('.tab').forEach(s => { s.style.display = s.id === 'tab-' + tab ? '' : 'none'; });
+  // Phones: the tab rows scroll sideways, keep the open tab in view
+  ['tabs', 'subtabs', 'subtabs2'].forEach(id => { const el = $(id), on = el.querySelector('.on'); if (!on || el.scrollWidth <= el.clientWidth) return;
+    const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (a.left < b.left + 8 || a.right > b.right - 8) el.scrollLeft += a.left - b.left - (b.width - a.width) / 2; });
 }
 
 function render() {
@@ -1365,8 +1425,9 @@ function render() {
   const pendN = OFF ? (OFF.requests || []).filter(r => r.status === 'Pending').length : (STATE.pendingRequests || 0);
   navRender(pendN);
   const rio = STATE.guild && STATE.guild.rio;
-  const cur = rio && rio.raids ? rio.raids.find(r => /^tier-/.test(r.slug)) || rio.raids[0] : null;
-  $('prog-line').innerHTML = cur ? `Progress ${progHtml(cur.progress.summary)} &middot; Raid team ${teamCount()}` : 'Raid &amp; guild tracker';
+  const old = rio && rio.raids ? rio.raids.find(r => /^tier-/.test(r.slug)) || rio.raids[0] : null;   // until the script knows the raid dates
+  const cur = rio && rio.now ? rio.now.summary : old && old.progress.summary;
+  $('prog-line').innerHTML = cur ? `Progress ${progHtml(cur)} &middot; Raid team ${teamCount()}` : 'Raid &amp; guild tracker';
   const team = raidPlayers().map(picked);
   $('roster-summary').innerHTML = summaryHtml(team);
   $('boss-breakdown').innerHTML = bossBreakdown(team);
@@ -1455,7 +1516,7 @@ document.addEventListener('click', e => {
     const tr = ua.closest('[data-unm]'), [name, realm] = tr.dataset.unm.split('|'), player = tr.querySelector('.unm-who').value;
     if (!player) { unmMsg = 'Pick whose character ' + name + ' is first.'; render(); return; }
     tr.querySelectorAll('button').forEach(b => { b.disabled = true; }); unmMsg = 'Adding ' + name + '…'; 
-    officerPost({ action: 'rosterAdd', what: ua.dataset.unmadd, player, name, realm }).then(msg => { unmMsg = '✓ ' + msg; return Promise.all([load(), loadOfficer()]); })
+    officerPost({ action: 'rosterAdd', what: ua.dataset.unmadd, player, name, realm, force: true }).then(msg => { unmMsg = '✓ ' + msg; return Promise.all([load(), loadOfficer()]); })
       .catch(err => { unmMsg = 'Not added: ' + err.message; render(); });
     return;
   }
@@ -1586,20 +1647,21 @@ document.addEventListener('submit', e => {
   if (rf) {
     e.preventDefault();
     const type = rf.dataset.reqform, f = new FormData(rf), btn = rf.querySelector('button');
-    const body = { action: 'request', type, player: type === 'initiate' ? '' : f.get('player'), name: String(f.get('name') || '').trim(), realm: f.get('realm'), spec: String(f.get('spec') || '').trim(), cls: String(f.get('cls') || ''), note: String(f.get('note') || '').trim() };
+    const body = { action: 'request', type, player: type === 'initiate' ? '' : f.get('player'), name: String(f.get('name') || '').trim(), realm: f.get('realm'), spec: String(f.get('spec') || '').trim(), cls: String(f.get('cls') || ''), note: String(f.get('note') || '').trim(), force: !!(e.submitter && e.submitter.dataset.force) };
     btn.disabled = true; rf.querySelector('.req-msg').textContent = 'Sending…';
     fetch(WEBAPP_URL, { method: 'POST', body: JSON.stringify(body) }).then(r => r.json())
-      .then(out => { reqMsg[type] = out.ok ? '✓ ' + out.message : 'Not sent: ' + out.error; if (out.ok) { rf.reset(); return load(); } render(); })
+      .then(out => { if (out.confirm) { askAnyway(rf, out.error, 'Send anyway'); return; } reqMsg[type] = out.ok ? '✓ ' + out.message : 'Not sent: ' + out.error; if (out.ok) { rf.reset(); return load(); } render(); })
       .catch(err => { reqMsg[type] = 'Not sent: ' + err.message; render(); });
     return;
   }
   if (e.target.id === 'add-form') {
     e.preventDefault();
     const f = new FormData(e.target), btn = e.target.querySelector('button[type=submit]');
-    const body = { action: 'rosterAdd', what: addType, player: String(f.get('player') || ''), status: String(f.get('status') || 'Raider'), name: String(f.get('name') || '').trim(), realm: f.get('realm'), cls: String(f.get('cls') || ''), spec: String(f.get('spec') || '') };
+    const body = { action: 'rosterAdd', what: addType, player: String(f.get('player') || ''), status: String(f.get('status') || 'Raider'), name: String(f.get('name') || '').trim(), realm: f.get('realm'), cls: String(f.get('cls') || ''), spec: String(f.get('spec') || ''), force: !!(e.submitter && e.submitter.dataset.force) };
     btn.disabled = true; e.target.querySelector('.req-msg').textContent = 'Adding… (looks the character up on Raider.io)';
     officerPost(body).then(msg => { addMsg = '✓ ' + msg; addOpen = false; return Promise.all([load(), loadOfficer()]); })
-      .catch(err => { const m = document.querySelector('#add-form .req-msg'); if (m) m.textContent = 'Not added: ' + err.message; btn.disabled = false; });
+      .catch(err => { const af = document.getElementById('add-form'); if (err.confirm && af) { askAnyway(af, err.message, 'Add anyway'); return; }
+        const m = document.querySelector('#add-form .req-msg'); if (m) m.textContent = 'Not added: ' + err.message; btn.disabled = false; });
     return;
   }
   if (e.target.id === 'wish-form') {
@@ -1656,7 +1718,7 @@ function agesHtml(s) {
   const st = s.status; if (!st || !Object.keys(st).length) return '';
   const H = 3600000, D = 24 * H, now = Date.now(), ok = k => (st[k] || {}).ok || 0;
   const tal = ((s.talents || {}).specs || []).map(x => x.fetched).filter(Boolean).sort((a, b) => a - b);
-  const rows = [['Characters, gear and keys', ok('characters'), 8 * H, 'characters'], ['Guild raid logs', ok('guildLogs'), 12 * H, 'guildLogs'], ['Raid parses', ok('parses'), 30 * H, 'parses'],
+  const rows = [['Characters, gear and keys', ok('characters'), 8 * H, 'characters'], ['Guild raid logs', ok('guildLogs'), 12 * H, 'guildLogs'], ['Raid parses', ok('parses') || Math.max(0, ...(s.roster || []).flatMap(p => [p.main].concat(p.alts || [])).map(c => (c.logs || {}).fetched || 0)), 30 * H, 'parses'],
     ['Rotation', ok('rotation') || (s.rotation || {}).fetched, 8 * D, 'rotation'], ['Cooldowns', ok('cooldowns') || (s.cooldowns || {}).fetched, 8 * D, 'cooldowns'], ['Talent builds (oldest spec)', tal[0], 9 * D, 'talents']]
     .filter(r => r[1] || st[r[3]]).map(r => ({ n: r[0], at: r[1], old: !r[1] || now - r[1] > r[2], note: (st[r[3]] || {}).state !== 'ok' ? (st[r[3]] || {}).note || '' : '' }));
   const old = rows.filter(r => r.old).length;
