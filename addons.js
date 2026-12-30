@@ -3,48 +3,83 @@
    its zip (and bump `version` / `updated` below, and `build` for a second zip on the same day). */
 const ADDONS = [
   {
-    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.98.0', updated: '2026-12-29', build: 2, slash: '/apoth roll',
+    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.100.12', updated: '2026-12-30', slash: '/apoth roll',
     tagline: 'Our loot rolls, the way we run them: a roll popup for raiders and a roll window for the loot master.',
     who: 'Everyone in the raid',
-    images: [
-      { src: 'addons/img/rolls-popup.png?v=2', cap: 'The roll popup a raider gets when an item is put up (shown in test mode).' },
-      { src: 'addons/img/rolls-window.png?v=2', cap: 'The loot master\'s Rolling window: the rolls ranked by our rules, super rolls used this week on the left, items rolled this week on the right.' },
-    ],
+    images: [],
     sections: [
+      ['Quick start', `<p>Raiders only need the popup. Loot masters use <code>/apoth roll</code>.</p>
+        <ul>
+        <li>When an item goes up, click a button on the popup. It rolls for you.</li>
+        <li>Loot master: <code>/apoth roll</code>, shift-click or drag the item into the box, then <b>Start</b>. You need raid lead or assist.</li>
+        <li>Put items up between pulls. During a boss fight the game can lock raid chat, and rolls then can't be read.</li>
+        <li>To move the popup or the window: <code>/apoth roll unlock</code>, drag it, mouse wheel to change size, then <code>/apoth roll lock</code>.</li>
+      </ul>`],
       ['What it does', `<p>Rolls follows our <a href="#rules" data-tab="rules">loot rules</a>:
         <b>101</b> super roll &middot; <b>100</b> upgrade &middot; <b>99</b> minor upgrade &middot; <b>50</b> off-spec &middot; <b>25</b> transmog.
         It works with Gargul too: when the loot master posts an item for rolls in raid chat, your popup opens either way.</p>`],
-      ['For raiders: the roll popup', `<ul>
-        <li>When an item goes up, a popup shows the item, a timer bar and six buttons: <b>Super</b>, <b>Upgrade</b>, <b>Minor</b>, <b>Off-spec</b>, <b>Tmog</b> and <b>Pass</b>. Click one and it does the <code>/roll</code> for you.</li>
-        <li>Under the item name: how it compares to what you wear (<i>+12 ilvl upgrade</i>) and whether your super roll is ready.</li>
-        <li><b>Buttons that don't apply are greyed out:</b> Super / Upgrade / Minor need your armor type and your spec's main stat; Off-spec needs one of your other specs to use it; Tmog greys out if you already have the look.</li>
-        <li>If you're on the guild-utility list, Off-spec reads <b>Guild OS</b>.</li>
-        <li>Nothing on the item for you (not your armor, look already collected)? No popup at all. (You can turn that off.)</li>
-        <li>Hover a button for its exact roll and the super-roll rules. Drag the popup to move it.</li>
-      </ul>`],
+      ['For raiders', `<ul>
+        <li>The popup shows the item, a timer, and six buttons: <b>Super</b>, <b>Upgrade</b>, <b>Minor</b>, <b>Off-spec</b>, <b>Tmog</b> and <b>Pass</b>.</li>
+        <li>Under the item: how it compares with what you wear, and whether your super roll is ready. If your group isn't known on your character, Super stays clickable and says the loot master will check.</li>
+        <li><b>Greyed out:</b> Super, Upgrade and Minor need your armor type and your spec's main stat. Off-spec needs a spec that can use it. Tmog greys out if you already have the look. A cloak counts as wearable by every class.</li>
+        <li>On the guild-utility list, Off-spec reads <b>Guild OS</b>.</li>
+        <li>Nothing on the item for you? No popup. You can turn that off in the settings.</li>
+        <li>A tie asks only the tied players to roll again, on the same kind of roll.</li>
+      </ul>
+      <figure class="ad-inline"><a href="addons/img/rolls-popup.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rolls-popup.png?v=2" alt="Roll popup" loading="lazy"></a><figcaption class="hint">The roll popup a raider gets when an item is put up, shown in test mode.</figcaption></figure>`],
       ['Super rolls', `<ul>
-        <li>Primary mains only, main spec, one per week.</li>
-        <li>It's only <b>used up if it's contested</b>: you win it on a 101 while someone else also rolled Super, Upgrade or Minor. Nobody else rolling main spec = you keep it.</li>
-        <li>After it's used, your 101 counts as an upgrade roll (value &minus; 1) until the weekly reset.</li>
+        <li>Primary mains only, main spec. One contested win per week.</li>
+        <li>It is used up only if you win and someone else rolled Super, Upgrade or Minor. Losing to another super roll, or nobody else rolling main spec, keeps it.</li>
+        <li>A 101 from someone who can't use a super roll counts as an upgrade roll of one less.</li>
       </ul>`],
-      ['For the loot master: the Rolling window', `<ul>
-        <li>Open it with <code>/apoth roll</code>. Shift-click an item into the box and press <b>Start</b> (or <code>/apoth roll [item]</code>). It announces the roll in raid warning.</li>
-        <li>Rolls are ranked live by our rules: tier first, then group priority (Core mains ahead of everyone else on main-spec rolls), then the number. Each line shows the roller's group, sim % and whether it's on their BiS list.</li>
-        <li><b>End &amp; announce</b> (or when the timer runs out) posts the winner and why; ties get a reroll call.</li>
-        <li><b>Super rolls used this week</b> (left) lists everyone whose super got used up.</li>
-        <li><b>Rolled for this week</b> (right) lists every item put up, with its winner, a gold <b>S</b> for super-roll wins, and <b>(traded)</b> / <b>(not traded)</b>. Alt-click a line to mark it traded by hand.</li>
-        <li><b>Trading:</b> open a trade with a winner and the item they won goes into the trade window for you. You still press Trade.</li>
-        <li><b>Import roster</b>: copy the import from Officer &rarr; Loot addon on this site and paste it in. That tells the addon who is a primary main, secondary main, Initiate or everyone else, plus their sims and BiS lists.</li>
+      ['For the loot master', `<ul>
+        <li>Rolls rank live: the roll type first, then group, then the number. Main-spec rolls put Core primary and secondary mains ahead of everyone else. Off-spec puts guild-utility names first. Transmog puts people who can wear the item first.</li>
+        <li>Each line can show the roller's group, sim % and whether the item is on their BiS list, once the roster is imported.</li>
+        <li><b>End &amp; announce</b>, or the timer, posts the winner. A tie starts a new roll for the tied players only, and repeats if they tie again.</li>
+        <li>If nobody rolls, the raid is told the item is free. That message does not open another popup.</li>
+        <li><b>Undo</b> takes back the last award: the winner, the history line, and the super roll if that win used one. It asks first, and it does not write in raid chat, so tell the raid.</li>
+        <li><b>Rolled for this week</b> marks winners, a gold <b>S</b> for a super-roll win, and whether the item was traded. Alt-click a line to mark it traded by hand.</li>
+        <li>Open a trade with a winner and the item they won goes into the trade window. You still press Trade. Locked items are skipped.</li>
+        <li><b>Import roster</b>: copy the import from Officer &rarr; Loot addon on this site and paste it. An empty or unreadable paste leaves the current roster alone. <b>Previous roster</b> in the settings swaps back to the import before this one.</li>
+        <li><b>Test</b> and <b>Test all</b> try the popup solo. Nothing goes to chat and nothing is saved.</li>
       </ul>`],
-      ['Testing it solo', `<p>In the Rolling window, <b>Test</b> runs a pretend roll on the item in the box (or something you wear): your real popup, people from the imported roster rolling, and the result. <b>Test all</b> steps through every popup case and prints PASS / FAIL for each.
-        Nothing goes to chat and nothing is saved; test rolls show with a blue <b>(test)</b> tag until you <code>/reload</code>.</p>`],
       ['Commands', `<table class="ad-cmds">
         <tr><td><code>/apoth roll</code></td><td>open the Rolling window</td></tr>
-        <tr><td><code>/apoth roll [item]</code></td><td>start a roll on an item (shift-click it in)</td></tr>
+        <tr><td><code>/apoth roll [item]</code></td><td>start a roll on an item</td></tr>
+        <tr><td><code>/apoth roll undo</code></td><td>take back the last award</td></tr>
         <tr><td><code>/apoth roll import</code></td><td>paste the roster from the site</td></tr>
         <tr><td><code>/apoth roll test</code> &middot; <code>testall</code></td><td>try it solo</td></tr>
+        <tr><td><code>/apoth roll unlock</code> / <code>lock</code></td><td>move the popup and the window, then lock them</td></tr>
         <tr><td><code>/apoth roll options</code></td><td>settings (also Esc &rarr; Options &rarr; AddOns &rarr; Rolls)</td></tr>
+        <tr><td><code>/apoth roll on</code> / <code>off</code></td><td>turn Rolls on or off</td></tr>
+        <tr><td><code>/apoth roll help</code></td><td>list the commands</td></tr>
       </table>`],
+      ['Options', `<p>Open them with <code>/apoth roll options</code>, or Esc &rarr; Options &rarr; AddOns &rarr; Rolls. Open a group for what it does and the default.</p>
+      <details class="ad-opt"><summary>Rolls</summary><ul>
+        <li><b>Enabled.</b> On.</li>
+        <li><b>Only in raid groups.</b> On. Off also listens in party chat.</li>
+        <li><b>Roll popup when an item is posted for rolling.</b> On.</li>
+        <li><b>No popup for items with nothing to roll on.</b> On.</li>
+        <li><b>Play a sound when the roll popup opens.</b> Off.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Loot master</summary><ul>
+        <li><b>Roll time.</b> Default 30 seconds.</li>
+        <li><b>Extra time for late rolls.</b> Default 2 seconds. Rolls in that time still count.</li>
+        <li><b>Announce the winner when the time is up.</b> On.</li>
+        <li><b>Ask before a new roll replaces a running one.</b> On. Off cancels the running roll.</li>
+        <li><b>Put a winner's item in the trade window.</b> On. You still press Trade.</li>
+      </ul>
+      <figure class="ad-inline ad-wide"><a href="addons/img/rolls-options.png?v=1" target="_blank" rel="noopener"><img src="addons/img/rolls-options.png?v=1" alt="Illustration of the Rolls options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
+      <details class="ad-opt"><summary>Groups</summary><ul>
+        <li>Order: overrides, then the imported roster, then guild rank.</li>
+        <li><b>Import roster</b> and <b>Previous roster.</b> Nothing is imported to start with. Groups then come from guild rank and overrides.</li>
+        <li><b>Overrides.</b> Empty. One name and group per line.</li>
+        <li><b>Guild-utility off-specs.</b> Empty. Those names go first on off-spec rolls.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Super rolls and history</summary><ul>
+        <li><b>Undo the last award</b>, <b>Clear this week's list</b>, and <b>My super roll: mark available</b>.</li>
+        <li><b>Copy the history</b> opens the last awards so you can copy them.</li>
+      </ul></details>`],
     ],
   },
   {
@@ -184,32 +219,54 @@ const ADDONS = [
     ],
   },
   {
-    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.98.0', updated: '2026-12-29', build: 2, slash: '/apoth bars',
+    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.100.12', updated: '2026-12-30', slash: '/apoth bars',
     tagline: "Fades Blizzard's action bars, bags, micro menu and more until you mouse over them.",
     who: 'Anyone who wants a cleaner screen',
     images: [],
     sections: [
-      ['What it does', `<p>Pick which parts of Blizzard's interface fade out. They come back when you move the mouse over them. You can fade:</p><ul>
-        <li>Action Bars 1 to 8, the pet bar and the stance bar</li>
-        <li>Bags and the micro menu</li>
-        <li>Buffs and debuffs</li>
-        <li>The Cooldown Manager's four sections. They turn invisible but aren't hidden, so <b>Rotation</b> can still read them.</li>
+      ['Quick start', `<ul>
+        <li><code>/apoth bars</code> opens the settings.</li>
+        <li>Out of the box it fades Action Bars 4 to 8, the pet and stance bars, bags and the micro menu. Move the mouse over a faded bar to see it.</li>
+        <li><code>/apoth bars show</code> shows every faded bar. Type it again to fade them.</li>
       </ul>`],
-      ['Setting it up', `<ul>
-        <li><code>/apoth bars</code> opens the settings, or go to Esc &rarr; Options &rarr; AddOns &rarr; Bars.</li>
-        <li><b>Out of the box</b> it fades Action Bars 4 to 8, the pet and stance bars, bags and the micro menu. Action Bars 1 to 3, buffs, debuffs and the Cooldown Manager stay visible until you tick them.</li>
-        <li><b>In combat:</b> tick this under Always show if you want every faded bar back during fights. It's off to start with.</li>
-        <li>You can also change how fast bars fade, how long they wait first, and how see-through they get.</li>
-      </ul>`],
+      ['What it does', `<p>Pick which parts of the interface fade out. A faded bar turns invisible, but it still takes the mouse, so hovering it brings it back. You can fade Action Bars 1 to 8, the pet bar, the stance bar, bags, the micro menu, buffs, debuffs, and the Cooldown Manager's four sections. A faded Cooldown Manager stays readable for <b>Rotation</b>. If Rotation is already changing that opacity, Bars leaves that section alone.</p>
+      <figure class="ad-inline"><a href="addons/img/bars-fade.png?v=1" target="_blank" rel="noopener"><img src="addons/img/bars-fade.png?v=1" alt="Illustration of a faded bar and the same bar on mouseover" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. The faded bar is drawn faintly so you can see where it sits; at the default opacity it is invisible. Tap the picture to open it larger.</figcaption></figure>`],
       ['When bars show by themselves', `<ul>
-        <li>While you drag a spell, or use Edit Mode or Quick Keybind mode, everything shows.</li>
-        <li>If Action Bar 1 is set to fade, it still shows while skyriding and in vehicles. You can turn either off.</li>
+        <li>While you drag a spell or a pet ability, or use Edit Mode or Quick Keybind mode, the faded bars show.</li>
+        <li>A spell flyout keeps that bar shown while it is open.</li>
+        <li>If Action Bar 1 is set to fade, it still shows while skyriding and in vehicles. Both are on by default.</li>
+        <li><b>In combat</b> and <b>With a target</b> can show every faded bar. Both are off to start with.</li>
       </ul>`],
       ['Commands', `<table class="ad-cmds">
-        <tr><td><code>/apoth bars</code></td><td>open the settings</td></tr>
+        <tr><td><code>/apoth bars</code></td><td>open the settings (also Esc &rarr; Options &rarr; AddOns &rarr; Bars)</td></tr>
+        <tr><td><code>/apoth bars options</code></td><td>the same settings</td></tr>
         <tr><td><code>/apoth bars show</code></td><td>show everything that's faded; type it again to go back</td></tr>
+        <tr><td><code>/apoth bars help</code></td><td>list the commands</td></tr>
       </table>`],
-      ['Good to know', `<p>Don't run it together with BlizzardBars_Mouseover, because both would control the same bars.</p>`],
+      ['Options', `<p>Open a group for what it does and the default.</p>
+      <details class="ad-opt"><summary>Hide until mouseover</summary><ul>
+        <li><b>Enabled.</b> On.</li>
+        <li>Faded by default: Action Bars 4 to 8, Pet Bar, Stance Bar, Bags, Micro Menu.</li>
+        <li>Shown by default: Action Bars 1 to 3, Buffs, Debuffs, and the four Cooldown Manager sections.</li>
+      </ul>
+      <figure class="ad-inline ad-wide"><a href="addons/img/bars-options.png?v=1" target="_blank" rel="noopener"><img src="addons/img/bars-options.png?v=1" alt="Illustration of the Bars options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
+      <details class="ad-opt"><summary>Always show</summary><ul>
+        <li><b>In combat.</b> Off.</li>
+        <li><b>With a target.</b> Off.</li>
+        <li><b>Main bar while skyriding</b> and <b>Main bar in vehicles.</b> Both on. They only matter if Action Bar 1 is set to fade.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Fading</summary><ul>
+        <li><b>Fade together.</b> Off. On: hovering one faded bar shows all of them.</li>
+        <li><b>Fade in</b> and <b>Fade out.</b> Both 0.1 seconds.</li>
+        <li><b>Wait before fading out.</b> 1 second.</li>
+        <li><b>Faded opacity.</b> 0%, fully invisible.</li>
+        <li><b>Shown opacity.</b> 100%.</li>
+        <li><b>Show all bars now.</b> Same as <code>/apoth bars show</code>.</li>
+      </ul></details>`],
+      ['Good to know', `<ul>
+        <li>Don't run it together with BlizzardBars_Mouseover, because both would control the same bars.</li>
+        <li>The gamepad action bars from patch 12.1.7 are left as they are.</li>
+      </ul>`],
       ['Credits', `<p>Parts are adapted from <a href="https://github.com/AvyAddons/BlizzardBars_Mouseover" target="_blank" rel="noopener">BlizzardBars_Mouseover</a> by Avyiel, used under its MIT-style license.</p>`],
     ],
   },
