@@ -313,7 +313,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.98.1', updated: '2026-12-31', slash: '/timeline',
+    id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.98.2', updated: '2026-12-31', build: 2, slash: '/timeline',
     tagline: "Blizzard's boss timeline, easier to read: what's coming, when, and a big warning for the next ability.",
     who: 'Raids and dungeons, tanks most of all',
     images: [],
@@ -332,7 +332,7 @@ const ADDONS = [
         <li><b>Spoken calls.</b> In a tank spec, a voice calls tank hits about 5 seconds early. You can also turn on a "Danger" call for deadly abilities.</li>
         <li><b>Break timer.</b> A countdown bar for the whole group.</li>
       </ul>`],
-      ['Break timer', `<p><code>/break 5</code> starts a 5-minute break and says it in group chat. <code>/break 0</code> cancels it. In a raid, only the leader and assistants can do this. Anyone with Boss Timeline or BigWigs sees the bar.</p>
+      ['Break timer', `<p><code>/break 5</code> starts a 5-minute break and says it in group chat. <code>/break 0</code> cancels it. In a raid, only the leader and assistants can do this. Anyone with Boss Timeline, BigWigs or DBM sees the bar, and a break they start shows here too. It can't be started during a boss fight.</p>
         <p>If you use DBM or BigWigs, <code>/break</code> stays theirs. Use <code>/timeline break 5</code> instead.</p>`],
       ['Commands', `<table class="ad-cmds">
         <tr><td><code>/timeline</code></td><td>open the settings (also Esc &rarr; Options &rarr; AddOns &rarr; Boss Timeline)</td></tr>
@@ -367,7 +367,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'meters', name: 'Damage Meters', zip: 'addons/DamageMeters.zip', version: '0.98.1', updated: '2026-12-31', slash: '/meters',
+    id: 'meters', name: 'Damage Meters', zip: 'addons/DamageMeters.zip', version: '0.98.2', updated: '2026-12-31', build: 2, slash: '/meters',
     tagline: 'One meter window: a row per player, with columns for damage, healing, deaths, threat, interrupts and more.',
     who: 'Everything in one meter',
     images: [],
@@ -410,7 +410,7 @@ const ADDONS = [
         <li><b>Hide Blizzard's meter windows.</b> On.</li>
       </ul></details>`],
       ['Good to know', `<ul>
-        <li>During a fight the game hides some names from addons. A <b>?</b> means it can't tell two players of the same spec apart until combat ends.</li>
+        <li>During a fight the game hides some names from addons. A <b>?</b> means it can't tell two players of the same class apart until combat ends.</li>
       </ul>`],
     ],
   },
@@ -446,6 +446,51 @@ const ADDONS = [
       </ul>`],
       ['Good to know', `<ul>
         <li>The damage numbers come from Blizzard's damage meter. Keep it switched on under Esc &rarr; Options &rarr; Gameplay &rarr; Damage Meter.</li>
+      </ul>`],
+    ],
+  },
+  {
+    id: 'party', name: 'Party Cooldowns', zip: 'addons/PartyCooldowns.zip', version: '0.98.2', updated: '2026-12-31', slash: '/partycds',
+    tagline: "Your party's interrupts, big defensives and damage cooldowns, as icons on Blizzard's party frames.",
+    who: 'Mythic+ groups',
+    images: [],
+    sections: [
+      ['Quick start', `<ul>
+        <li>There's nothing to set up. In a Mythic+ key, the icons show on Blizzard's party frames by themselves.</li>
+        <li>To see them outside a key, join a party and type <code>/partycds test</code>. Type it again to turn it off.</li>
+        <li><code>/partycds</code> opens the settings.</li>
+        <li>This download is new. It passed our tests outside the game, but this version hasn't been in a key yet. Tell Kona if something looks wrong.</li>
+      </ul>`],
+      ['What it does', `<ul>
+        <li><b>Interrupts.</b> Each party member's interrupt, with its cooldown and how many times they used it this key.</li>
+        <li><b>Big cooldowns.</b> Their big defensives and damage cooldowns, picked for their spec. The frame around an icon is gold while the buff is up on them.</li>
+        <li>If your party frames are stacked, the icons sit beside each frame. If they're side by side, the interrupt and the cooldowns go under each frame.</li>
+      </ul>`],
+      ['How exact is it?', `<ul>
+        <li>Your own cooldowns are exact.</li>
+        <li>In keys, the game hides which spells other players cast. Their cooldowns start when the buff shows up on them.</li>
+        <li>Their interrupts are matched with Blizzard's own damage meter, and by timing if that doesn't say. A few can be missed. <code>/partycds how</code> shows how they were worked out.</li>
+        <li>The times are each spec's normal cooldown. Talents can make them shorter.</li>
+      </ul>`],
+      ['Commands', `<table class="ad-cmds">
+        <tr><td><code>/partycds</code></td><td>open the settings (also Esc &rarr; Options &rarr; AddOns &rarr; Party Cooldowns)</td></tr>
+        <tr><td><code>/partycds test</code></td><td>show the icons outside a key, while you're in a party</td></tr>
+        <tr><td><code>/partycds why</code></td><td>why it isn't showing</td></tr>
+        <tr><td><code>/partycds how</code></td><td>how this key's interrupts were worked out</td></tr>
+        <tr><td><code>/partycds help</code></td><td>list the commands</td></tr>
+      </table>`],
+      ['Options', `<ul>
+        <li><b>Enabled.</b> On.</li>
+        <li><b>Only in Mythic+ keys.</b> On. Off: every dungeon.</li>
+        <li><b>Also their big defensives and damage cooldowns.</b> On.</li>
+        <li><b>Icon size.</b> 24.</li>
+        <li><b>Side.</b> Right of the party frames, or left.</li>
+        <li><b>Interrupt (frames side by side).</b> Under each frame, or above it.</li>
+      </ul>`],
+      ['Good to know', `<ul>
+        <li>It needs Blizzard's own party frames. It doesn't work with party frames from other addons.</li>
+        <li>Keep Blizzard's damage meter switched on (Esc &rarr; Options &rarr; Gameplay &rarr; Damage Meter). It helps find out who interrupted.</li>
+        <li>It doesn't show in raids.</li>
       </ul>`],
     ],
   },

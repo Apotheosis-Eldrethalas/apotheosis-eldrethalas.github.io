@@ -250,7 +250,8 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .ro-key { margin: 6px 0 0; display: flex; align-items: center; gap: 6px; }
 .ro-key .om { margin-left: 8px; }
 @media (max-width: 640px) {
-  .ro-grid { grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr); } .ro-grid > div { padding: 4px 6px; min-width: 0; }
+  .ro-grid { grid-template-columns: minmax(0, 1.4fr) 46px minmax(0, 1fr); } .ro-grid > div { padding: 4px 6px; min-width: 0; }
+  .ro-top { gap: 3px; line-height: 1.2; } .ro-top .ro-nm { white-space: normal; overflow-wrap: anywhere; font-size: 11.5px; } .ro-n { width: 12px; } .ro-grid > .ro-ith { padding: 4px 1px; font-size: 8.5px; letter-spacing: 0; text-align: center; }
   .ro-you { flex-wrap: wrap; row-gap: 3px; } .ro-cast { margin-left: 0 !important; min-width: 0; max-width: 100%; } .ro-cast span { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .ro-it-you { margin-left: 4px; }
   .rot-ab { white-space: normal; } .rot-bars { width: 24%; min-width: 56px; } .rot-table td.r, .rot-table th.r { width: 40px; }
 }
