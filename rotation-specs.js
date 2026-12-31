@@ -151,7 +151,7 @@ const ROT_SPECS = {
     note: "In sims it lands 3 to 11% behind SimulationCraft's own list.", macros: [], cdm: [ { name: "Backdraft", id: 117828, where: RS_BUFF, maybe: true } ] },
   "Warrior|Arms": { word: "arms", st: 'test', burst: "Avatar",
     note: "In sims it lands 1 to 3% behind SimulationCraft's own list.", macros: [], optional: true, cdm: [ { name: "Sudden Death", id: 52437, where: RS_ANY, maybe: true }, { name: "Collateral Damage", id: 334783, where: RS_ANY, maybe: true }, { name: "Colossal Might", id: 440989, where: RS_ANY, maybe: true, why: "Colossus only" } ] },
-  "Warrior|Fury": { word: "fury", st: 'test', burst: "Recklessness",
+  "Warrior|Fury": { word: "fury", st: 'ready', burst: "Recklessness",
     note: "Separate lists for Slayer and Mountain Thane, on one target and on packs. Priority target has its own lists.", macros: [], optional: true, cdm: [
       { name: "Enrage", id: 184362, where: RS_BUFF, maybe: true }, { name: "Sudden Death", id: 280776, where: RS_BUFF, maybe: true }, { name: "Hack and Slash", id: 383873, where: RS_BUFF, maybe: true },
       { name: "Whirlwind", id: 85739, where: RS_BUFF, maybe: true, why: "With Improved Whirlwind" }, { name: "Recklessness", id: 1719, where: RS_BUFF, maybe: true, why: "Only without Reckless Abandon" },
