@@ -3,7 +3,7 @@
    its zip (and bump `version` / `updated` below, and `build` for a second zip on the same day). */
 const ADDONS = [
   {
-    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.100.12', updated: '2026-12-30', slash: '/apoth roll',
+    id: 'rolls', name: 'Rolls', zip: 'addons/Rolls.zip', version: '0.100.18', updated: '2026-12-31', slash: '/apoth roll',
     tagline: 'Our loot rolls, the way we run them: a roll popup for raiders and a roll window for the loot master.',
     who: 'Everyone in the raid',
     images: [],
@@ -14,6 +14,12 @@ const ADDONS = [
         <li>Loot master: <code>/apoth roll</code>, shift-click or drag the item into the box, then <b>Start</b>. You need raid lead or assist.</li>
         <li>Put items up between pulls. During a boss fight the game can lock raid chat, and rolls then can't be read.</li>
         <li>To move the popup or the window: <code>/apoth roll unlock</code>, drag it, mouse wheel to change size, then <code>/apoth roll lock</code>.</li>
+      </ul>`],
+      ["What's new in 0.100.18", `<ul>
+        <li><b>Boss drops.</b> The Rolling window lists the tradeable gear each boss dropped. Click one to put it in the roll box. Warbound items are left out.</li>
+        <li><b>Upgrade %.</b> Your sim upgrade from this site shows on the roll popup and in item tooltips. The loot master sees each roller's.</li>
+        <li><b>Estimates.</b> No sim for an item? It estimates from stat weights and marks it <b>est.</b> Trinkets don't get an estimate from the built-in weights.</li>
+        <li>None of this changes who wins. The loot rules still decide that.</li>
       </ul>`],
       ['What it does', `<p>Rolls follows our <a href="#rules" data-tab="rules">loot rules</a>:
         <b>101</b> super roll &middot; <b>100</b> upgrade &middot; <b>99</b> minor upgrade &middot; <b>50</b> off-spec &middot; <b>25</b> transmog.
@@ -35,6 +41,7 @@ const ADDONS = [
       </ul>`],
       ['For the loot master', `<ul>
         <li>Rolls rank live: the roll type first, then group, then the number. Main-spec rolls put Core primary and secondary mains ahead of everyone else. Off-spec puts guild-utility names first. Transmog puts people who can wear the item first.</li>
+        <li><b>Boss drops</b> under the window lists what each boss dropped that can be traded. Click an item to put it up.</li>
         <li>Each line can show the roller's group, sim % and whether the item is on their BiS list, once the roster is imported.</li>
         <li><b>End &amp; announce</b>, or the timer, posts the winner. A tie starts a new roll for the tied players only, and repeats if they tie again.</li>
         <li>If nobody rolls, the raid is told the item is free. That message does not open another popup.</li>
@@ -73,6 +80,12 @@ const ADDONS = [
         <li><b>Put a winner's item in the trade window.</b> On. You still press Trade.</li>
       </ul>
       <figure class="ad-inline ad-wide"><a href="addons/img/rolls-options.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rolls-options.png?v=2" alt="Illustration of the Rolls options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
+      <details class="ad-opt"><summary>Boss drops and upgrades</summary><ul>
+        <li><b>Show the Boss drops list</b> and <b>Also catch drops from roll starts, loot messages and the loot window.</b> Both on.</li>
+        <li><b>Show each roller's sim upgrade %</b>, <b>your upgrade % on the roll popup</b> and <b>in item tooltips.</b> All on.</li>
+        <li><b>Order the rolls by upgrade %.</b> Off. Only changes the order shown, within the same roll type and priority.</li>
+        <li><b>Estimate from stat weights</b> when there's no sim, and <b>use the built-in SimulationCraft weights.</b> Both on.</li>
+      </ul></details>
       <details class="ad-opt"><summary>Groups</summary><ul>
         <li>Order: overrides, then the imported roster, then guild rank.</li>
         <li><b>Import roster</b> and <b>Previous roster.</b> Nothing is imported to start with. Groups then come from guild rank and overrides.</li>
@@ -86,7 +99,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.100.14', updated: '2026-12-30', slash: '/rot',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.100.17', updated: '2026-12-31', slash: '/rot',
     tagline: 'Shows what to press next, with targeting modes and cooldown holds. Spec macros and setup are in the read-me.',
     who: 'All specs',
     images: [],
@@ -97,6 +110,10 @@ const ADDONS = [
         <li>The first time you log in with it, it starts unlocked: drag it where you want it (mouse wheel = size), then type <code>/rot lock</code>. <code>/rot unlock</code> unlocks it again later.</li>
         <li>Under the helper are two clickable icons: targeting mode, and cooldowns. Left-click to change them, right-click for options.</li>
         <li>Keys, if you want them: Esc &rarr; Options &rarr; Keybindings &rarr; Rotation. <b>Hold cooldowns</b> and <b>Cycle target mode</b>. Neither has a default key.</li>
+      </ul>`],
+      ["What's new in 0.100.17", `<ul>
+        <li><b>Macros tab.</b> <code>/rot options</code> has a new tab with suggested PvE macros for Feral, Frost, Unholy, Fury, Guardian, Blood and Vengeance. It can create them for you, out of combat.</li>
+        <li><b>Hidden while mounted.</b> The helper hides while you're mounted, in a vehicle or on a flight path, and comes back in combat. Turn it off on the Display tab.</li>
       </ul>`],
       ["What's new in 0.100.14", `      <p><b>A new settings window.</b> Type <code>/rot options</code> to open it, even in combat. You can also open it from Esc &rarr; Options &rarr; AddOns &rarr; Rotation. Settings are split into six tabs: General, Display, Specs, Cooldowns, Targeting and Advanced. Hover over an option to see what it does. Your existing settings carry over.</p>
 
@@ -187,7 +204,7 @@ const ADDONS = [
         <li><code>/rot cdm hide</code> or <code>/rot cdm hide on</code> makes the Cooldown Manager invisible while the helper keeps reading it. <code>off</code> brings it back.</li>
         <li><code>/rot &lt;spec&gt; macro on</code> (every engine but Feral): if your potion, racial and trinkets are in a macro with the spec's burst spell, this stops it suggesting them separately.</li>
         <li><code>/rot feral tf off</code> stops it suggesting Tiger's Fury, if you macro it into your other buttons.</li>
-        <li><code>/rot options</code> for everything else. The guide below lists the six tabs on that window.</li>
+        <li><code>/rot options</code> for everything else. The guide below lists the tabs on that window.</li>
       </ul>`],
       ['Options', `      <p>Type <code>/rot options</code>, or go to Esc &rarr; Options &rarr; AddOns &rarr; Rotation and press <b>Open Rotation Options</b>. Hover over an option for details. Scroll within a tab to see the rest.</p>
 
@@ -313,7 +330,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.98.2', updated: '2026-12-31', build: 2, slash: '/timeline',
+    id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.99.0', updated: '2026-12-31', build: 3, slash: '/timeline',
     tagline: "Blizzard's boss timeline, easier to read: what's coming, when, and a big warning for the next ability.",
     who: 'Raids and dungeons, tanks most of all',
     images: [],
@@ -369,8 +386,8 @@ const ADDONS = [
     ],
   },
   {
-    id: 'meters', name: 'Damage Meters', zip: 'addons/DamageMeters.zip', version: '0.98.2', updated: '2026-12-31', build: 2, slash: '/meters',
-    tagline: 'One meter window: a row per player, with columns for damage, healing, deaths, threat, interrupts and more.',
+    id: 'meters', name: 'Damage Meters', zip: 'addons/DamageMeters.zip', version: '0.99.0', updated: '2026-12-31', build: 3, slash: '/meters',
+    tagline: 'One meter window: a row per player, with a bar in each category: damage, healing, threat, damage taken and more.',
     who: 'Everything in one meter',
     images: [],
     sections: [
@@ -381,13 +398,13 @@ const ADDONS = [
         <li>This download is new. It passed our tests outside the game, but this version hasn't been in a raid yet. Tell Kona if something looks wrong.</li>
       </ul>`],
       ['The columns', `<ul>
+        <li><b>Each category has its own bars.</b> Every damage, healing, threat, taken and avoidable number gets a bar, measured against the top player in that column. Deaths, interrupts and dispels are numbers only.</li>
         <li><b>Damage</b> and <b>Healing</b> for this pull, and <b>All</b> for overall, each with the amount per second in brackets.</li>
         <li><b>Dmg 3P</b> and <b>Heal 3P:</b> the total over your last 3 finished pulls.</li>
         <li><b>Deaths:</b> what killed them. <b>Threat:</b> on your target.</li>
         <li><b>Taken, Avoid, Int, Disp:</b> damage taken, avoidable damage, interrupts and dispels.</li>
         <li>The <b>Columns</b> button on top turns each one on or off and moves it left or right.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/meters-window.png?v=3" target="_blank" rel="noopener"><img src="addons/img/meters-window.png?v=3" alt="Illustration of the Damage Meters window" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
       <figure class="ad-inline ad-wide"><a href="addons/img/meters-columns.png?v=3" target="_blank" rel="noopener"><img src="addons/img/meters-columns.png?v=3" alt="Illustration of the Columns list" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Using it', `<ul>
         <li>Click a column header to sort by it. Click again to flip the order.</li>
@@ -409,9 +426,14 @@ const ADDONS = [
       </ul></details>
       <details class="ad-opt"><summary>Look</summary><ul>
         <li><b>Rows.</b> 5. <b>Row height.</b> 15. <b>Name width.</b> 105.</li>
-        <li><b>Background.</b> 30%. <b>Bar strength.</b> 55%. <b>Lines between columns.</b> 25%.</li>
+        <li><b>Background.</b> 30%. <b>Bar opacity.</b> 55%. <b>Lines between columns.</b> 25%.</li>
         <li><b>Always show me.</b> On.</li>
         <li><b>Hide Blizzard's meter windows.</b> On.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Column bars</summary><ul>
+        <li><b>Bar color.</b> Class color, or each column's own color.</li>
+        <li><b>Bar texture.</b> Flat, smooth or Blizzard.</li>
+        <li><b>Bar: (column).</b> All on. Turn one off to see only its numbers.</li>
       </ul></details>`],
       ['Good to know', `<ul>
         <li>During a fight the game hides some names from addons. A <b>?</b> means it can't tell two players of the same class apart until combat ends.</li>
@@ -419,35 +441,40 @@ const ADDONS = [
     ],
   },
   {
-    id: 'raidtools', name: 'Raid Tools', zip: 'addons/RaidTools.zip', version: '0.98.1', updated: '2026-12-31', slash: '/raidtools',
-    tagline: 'For raid leaders: officers get assistant by themselves, and one command splits the raid into two even halves.',
+    id: 'raidtools', name: 'Raid Tools', zip: 'addons/RaidTools.zip', version: '0.99.0', updated: '2026-12-31', build: 2, slash: '/raidtools',
+    tagline: 'For raid leaders: officers get assistant by themselves, and a planner splits the raid into two even halves.',
     who: 'Raid leaders and assistants',
     images: [],
     sections: [
       ['Quick start', `<ul>
         <li><code>/raidtools</code> opens the settings. Check which guild ranks should get assistant.</li>
-        <li><code>/raidtools split</code> shows a split in chat. Nobody is moved yet.</li>
+        <li><code>/raidtools planner</code> opens the split planner. Lock anyone to a side or a group first, if you like.</li>
+        <li><code>/raidtools split</code> shows the split in chat. Nobody is moved yet.</li>
         <li><code>/raidtools split go</code> moves everyone into it.</li>
         <li>This download is new. It passed our tests outside the game, but this version hasn't been in a raid yet. Tell Kona if something looks wrong.</li>
       </ul>`],
-      ['Automatic assistant', `<p>While you lead a raid, guild members with the ranks you picked get raid assistant when they join. It starts with the Guild Master rank and <b>Officer</b>. Tick <b>Officer Alts</b> too if you want it for them. It does nothing when someone else leads.</p>`],
+      ['Automatic assistant', `<p>While you lead a raid, guild members with the ranks you picked get raid assistant when they join. It starts with <b>Guild Mascot</b> and <b>Officer</b>. Tick <b>Officer Alts</b> too, or press <b>Use recommended ranks</b>, if you want it for them. Ranks are matched by name, so moving them around in game keeps your choices. Friend &amp; Family and Alts never get it. It does nothing when someone else leads.</p>`],
       ['Odds and evens split', `<ul>
         <li>The raid is split into odd groups (1, 3, 5) and even groups (2, 4, 6).</li>
         <li>The first tank goes to group 1 and the second to group 2. Healers take turns.</li>
-        <li>Damage dealers are shared out by their damage on the last boss, so both halves do about the same. Without a last boss, it uses the raid order.</li>
+        <li>Each side gets about the same number of melee and ranged. Then damage dealers are shared out by their damage on the last boss, so both halves do about the same.</li>
+        <li><b>The planner</b> lets you lock a tank, healer or damage dealer to odds, evens or a group. You can keep a set of locks for each boss.</li>
         <li>You need to be raid leader or assistant, and out of combat.</li>
       </ul>
       <figure class="ad-inline ad-wide"><a href="addons/img/raidtools-split.png?v=2" target="_blank" rel="noopener"><img src="addons/img/raidtools-split.png?v=2" alt="Illustration of the raid split in chat" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Commands', `<table class="ad-cmds">
         <tr><td><code>/raidtools</code></td><td>open the settings (also Esc &rarr; Options &rarr; AddOns &rarr; Raid Tools)</td></tr>
+        <tr><td><code>/raidtools planner</code></td><td>open or close the split planner</td></tr>
         <tr><td><code>/raidtools split</code></td><td>show the split in chat</td></tr>
         <tr><td><code>/raidtools split go</code></td><td>move everyone</td></tr>
         <tr><td><code>/raidtools help</code></td><td>list the commands</td></tr>
       </table>`],
       ['Options', `<ul>
         <li><b>Enabled.</b> On.</li>
-        <li><b>Auto-promote these guild ranks to assistant when I lead a raid.</b> On, for the top two ranks.</li>
+        <li><b>Auto-promote these guild ranks to assistant when I lead a raid.</b> On, for Guild Mascot and Officer.</li>
         <li><b>Say in chat when someone is promoted.</b> On. Only you see it.</li>
+        <li><b>Balance melee and ranged on each side.</b> On. <b>Count healers in that balance.</b> Off.</li>
+        <li><b>Learn specs by inspecting raid members.</b> On. It uses this to tell melee from ranged.</li>
       </ul>
       <figure class="ad-inline ad-wide"><a href="addons/img/raidtools-options.png?v=3" target="_blank" rel="noopener"><img src="addons/img/raidtools-options.png?v=3" alt="Illustration of the Raid Tools settings" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Good to know', `<ul>
@@ -456,7 +483,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'party', name: 'Party Cooldowns', zip: 'addons/PartyCooldowns.zip', version: '0.98.3', updated: '2026-12-31', build: 2, slash: '/partycds',
+    id: 'party', name: 'Party Cooldowns', zip: 'addons/PartyCooldowns.zip', version: '0.99.0', updated: '2026-12-31', build: 3, slash: '/partycds',
     tagline: "Your party's interrupts, big defensives and damage cooldowns, as icons on Blizzard's party frames.",
     who: 'Mythic+ groups',
     images: [],
@@ -469,15 +496,17 @@ const ADDONS = [
       </ul>`],
       ['What it does', `<ul>
         <li><b>Interrupts.</b> Each party member's interrupt, with its cooldown and how many times they used it this key.</li>
-        <li><b>Big cooldowns.</b> Their big defensives and damage cooldowns, picked for their spec. An icon lights up gold, with the time left, while the buff is up on them.</li>
-        <li>If your party frames are stacked, the icons sit beside each frame. If they're side by side, the interrupt and the cooldowns go under each frame.</li>
+        <li><b>Big cooldowns.</b> Damage cooldowns and defensives, picked for their spec. An icon lights up while the buff is up on them: <b>gold</b> for damage, <b>blue</b> for defensive.</li>
+        <li><b>Cast on them by someone else.</b> Power Infusion, Pain Suppression, Ironbark, Life Cocoon and similar show at the end of the row while they have it.</li>
+        <li>If your party frames are side by side, the interrupt sits above each frame and the cooldowns are centered under it. If they're stacked, everything goes beside each frame.</li>
       </ul>
       <figure class="ad-inline"><a href="addons/img/party-frames.png?v=3" target="_blank" rel="noopener"><img src="addons/img/party-frames.png?v=3" alt="Illustration of stacked party frames with cooldown icons" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
       <figure class="ad-inline ad-wide"><a href="addons/img/party-frames-side.png?v=3" target="_blank" rel="noopener"><img src="addons/img/party-frames-side.png?v=3" alt="Illustration of party frames side by side with interrupts underneath" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['How exact is it?', `<ul>
         <li>Your own cooldowns are exact.</li>
-        <li><b>In keys,</b> the game hides other players' buffs and spells from addons. Their big cooldowns still light up while the buff is on them, but the time until they're ready again can't be shown there.</li>
-        <li>In other dungeons, that time starts when the buff shows up on them.</li>
+        <li><b>In keys,</b> the game hides other players' buffs and spells from addons. Their big cooldowns still light up while the buff is on them. The time until they're ready again isn't shown there, so the icons stay grey in between.</li>
+        <li>In other dungeons, that time starts when they cast it.</li>
+        <li>A few give no buff to look for, such as Frozen Orb, Revival and Healing Tide Totem. Those don't show in keys.</li>
         <li>Their interrupts are matched with Blizzard's own damage meter, and by timing if that doesn't say. A few can be missed. <code>/partycds how</code> shows how they were worked out.</li>
         <li>The times are each spec's normal cooldown. Talents can make them shorter.</li>
       </ul>`],
@@ -491,10 +520,12 @@ const ADDONS = [
       ['Options', `<ul>
         <li><b>Enabled.</b> On.</li>
         <li><b>Only in Mythic+ keys.</b> On. Off: every dungeon.</li>
-        <li><b>Also their big defensives and damage cooldowns.</b> On.</li>
-        <li><b>Icon size.</b> 24.</li>
-        <li><b>Side.</b> Right of the party frames, or left.</li>
-        <li><b>Interrupt (frames side by side).</b> Under each frame, or above it.</li>
+        <li><b>Also their major cooldowns.</b> On, with separate switches for damage and defensive ones.</li>
+        <li><b>Icon size.</b> 24. The interrupt can have its own size.</li>
+        <li><b>Layout style.</b> Grouped and centered, or Classic (the old layout). <b>Recommended layout</b> puts everything back.</li>
+        <li><b>Interrupt position.</b> Above, below, left, right or inside the frame, with offsets to nudge it.</li>
+        <li><b>Group order</b>, <b>spacing</b>, <b>gap</b> and <b>lines</b> for the cooldowns under each frame.</li>
+        <li><b>Side.</b> Right of stacked party frames, or left.</li>
       </ul>`],
       ['Good to know', `<ul>
         <li>It needs Blizzard's own party frames. It doesn't work with party frames from other addons.</li>
