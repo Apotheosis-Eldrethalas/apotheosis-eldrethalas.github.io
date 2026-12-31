@@ -1158,6 +1158,7 @@ function ranksHtml() {
   const offSet = rankOffLocal || offList(m.officer);
   const set = m.raider != null;
   const fix = (R.rows || []).filter(r => r.ok === false && !r.demote), dem = (R.rows || []).filter(r => r.demote), shown = ranksAll ? (R.rows || []).filter(r => !r.demote) : fix;
+  const raidRanks = [...new Set([m.raider, m.secondary, m.initiate])].filter(n => n != null).map(nameOf).join(', ');
   const orHigher = r => r.kind === 'Raider' || (r.kind === 'Secondary main' && m.secondary == null);
   const action = r => r.demote ? `Demote below ${nameOf(r.want)}` : r.current == null ? 'Invite to the guild' : orHigher(r) ? `Promote to ${nameOf(r.want)} or higher` : `Set to ${nameOf(r.want)}`;
   const row = r => `<tr><td>${r.demote ? `<b>${esc(r.name)}</b>` : nameHtml(r)}</td><td>${esc(r.kind)}</td>
@@ -1165,12 +1166,12 @@ function ranksHtml() {
     <td class="hint">${r.demote ? 'below ' + esc(nameOf(r.want)) : r.want == null ? 'in the guild' : orHigher(r) ? esc(nameOf(r.want)) + ' or higher' : esc(nameOf(r.want))}</td>
     <td>${r.ok ? '<span class="pill ok">OK</span>' : `<b style="color:${r.demote ? '#ff7b72' : '#e3b341'}">${action(r)}</b>`}</td></tr>`;
   return `<div class="card" id="appr-ranks"><div class="card-head"><h2>Guild ranks</h2><span class="hint">raid characters only &middot; in-game ranks from Blizzard${R.fetched ? ', ' + new Date(R.fetched).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''}</span></div>
-    <div class="rank-set">${sel('raider', 'Raider rank <span class="hint">(this or higher)</span>')}${sel('secondary', 'Secondary main rank <span class="hint">(optional)</span>')}${sel('initiate', 'Initiate rank <span class="hint">(optional)</span>')}</div>
+    <div class="rank-set">${sel('raider', 'Primary main rank <span class="hint">(this or higher)</span>')}${sel('secondary', 'Secondary main rank <span class="hint">(optional)</span>')}${sel('initiate', 'Initiate rank <span class="hint">(optional)</span>')}</div>
     <div class="rank-off"><span class="rank-lbl">Officer ranks <span class="hint">(never flagged)</span></span>${leg.map(l => `<button type="button" class="rank-chip${offSet.indexOf(l.rank) >= 0 ? ' on' : ''}" data-rankchip="${l.rank}" data-tip="${esc(l.n + ' members, e.g. ' + l.sample.join(', '))}">${offSet.indexOf(l.rank) >= 0 ? '&#10003; ' : ''}${esc(rankName(l))}</button>`).join('')}${rankMsg ? `<span class="hint rank-msg">${rankMsg}</span>` : ''}</div>
-    ${!leg.length ? '<p class="empty">No guild ranks yet: they load with the next refresh.</p>' : !set ? '<p class="empty">Pick the Raider rank above.</p>' :
+    ${!leg.length ? '<p class="empty">No guild ranks yet: they load with the next refresh.</p>' : !set ? '<p class="empty">Pick the Primary main rank above.</p>' :
       `<div class="rank-sec"><h3>Promote or invite</h3><span class="hint">${fix.length ? `<b style="color:#e3b341">${fix.length}</b> raid character${fix.length === 1 ? '' : 's'} below their rank` : '<b style="color:#7ee787">every raid character has the right rank</b>'} &middot; <a href="#approvals" data-ranksall="1">${ranksAll ? 'show only the ones to fix' : 'show everyone'}</a></span></div>
       ${shown.length ? `<table class="logs-table rank-table"><thead><tr><th>Character</th><th>On the sheet</th><th>In game</th><th>Should be</th><th>Do this</th></tr></thead><tbody>${shown.map(row).join('')}</tbody></table>` : ''}
-      <div class="rank-sec"><h3>Demote</h3><span class="hint">${dem.length ? `<b style="color:#ff7b72">${dem.length}</b> at ${esc(nameOf(m.raider))} or higher in game but not on the raid list (officer ranks skipped)` : '<b style="color:#7ee787">nobody above their place</b>'}</span></div>
+      <div class="rank-sec"><h3>Demote</h3><span class="hint">${dem.length ? `<b style="color:#ff7b72">${dem.length}</b> at a raid rank in game (${esc(raidRanks)}) but not on the raid list (officer ranks skipped)` : '<b style="color:#7ee787">nobody above their place</b>'}</span></div>
       ${dem.length ? `<table class="logs-table rank-table"><thead><tr><th>Character</th><th>On the sheet</th><th>In game</th><th>Should be</th><th>Do this</th></tr></thead><tbody>${dem.map(row).join('')}</tbody></table>` : ''}`}</div>`;
 }
 
