@@ -222,15 +222,15 @@ const ADDONS = [
     ],
   },
   {
-    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.100.12', updated: '2026-12-30', slash: '/apoth bars',
+    id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.100.13', updated: '2026-12-30', slash: '/bars',
     tagline: "Fades Blizzard's action bars, bags, micro menu and more until you mouse over them.",
     who: 'Anyone who wants a cleaner screen',
     images: [],
     sections: [
       ['Quick start', `<ul>
-        <li><code>/apoth bars</code> opens the settings.</li>
+        <li><code>/bars</code> opens the settings.</li>
         <li>Out of the box it fades Action Bars 4 to 8, the pet and stance bars, bags and the micro menu. Move the mouse over a faded bar to see it.</li>
-        <li><code>/apoth bars show</code> shows every faded bar. Type it again to fade them.</li>
+        <li><code>/bars show</code> shows every faded bar. Type it again to fade them.</li>
       </ul>`],
       ['What it does', `<p>Pick which parts of the interface fade out. A faded bar turns invisible, but it still takes the mouse, so hovering it brings it back. You can fade Action Bars 1 to 8, the pet bar, the stance bar, bags, the micro menu, buffs, debuffs, and the Cooldown Manager's four sections. A faded Cooldown Manager stays readable for <b>Rotation</b>. If Rotation is already changing that opacity, Bars leaves that section alone.</p>
       <figure class="ad-inline"><a href="addons/img/bars-fade.png?v=1" target="_blank" rel="noopener"><img src="addons/img/bars-fade.png?v=1" alt="Illustration of a faded bar and the same bar on mouseover" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. The faded bar is drawn faintly so you can see where it sits; at the default opacity it is invisible. Tap the picture to open it larger.</figcaption></figure>`],
@@ -241,10 +241,10 @@ const ADDONS = [
         <li><b>In combat</b> and <b>With a target</b> can show every faded bar. Both are off to start with.</li>
       </ul>`],
       ['Commands', `<table class="ad-cmds">
-        <tr><td><code>/apoth bars</code></td><td>open the settings (also Esc &rarr; Options &rarr; AddOns &rarr; Bars)</td></tr>
-        <tr><td><code>/apoth bars options</code></td><td>the same settings</td></tr>
-        <tr><td><code>/apoth bars show</code></td><td>show everything that's faded; type it again to go back</td></tr>
-        <tr><td><code>/apoth bars help</code></td><td>list the commands</td></tr>
+        <tr><td><code>/bars</code></td><td>open the settings (also Esc &rarr; Options &rarr; AddOns &rarr; Bars)</td></tr>
+        <tr><td><code>/bars options</code></td><td>the same settings</td></tr>
+        <tr><td><code>/bars show</code></td><td>show everything that's faded; type it again to go back</td></tr>
+        <tr><td><code>/bars help</code></td><td>list the commands</td></tr>
       </table>`],
       ['Options', `<p>Open a group for what it does and the default.</p>
       <details class="ad-opt"><summary>Hide until mouseover</summary><ul>
@@ -252,7 +252,7 @@ const ADDONS = [
         <li>Faded by default: Action Bars 4 to 8, Pet Bar, Stance Bar, Bags, Micro Menu.</li>
         <li>Shown by default: Action Bars 1 to 3, Buffs, Debuffs, and the four Cooldown Manager sections.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/bars-options.png?v=2" target="_blank" rel="noopener"><img src="addons/img/bars-options.png?v=2" alt="Illustration of the Bars options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
+      <figure class="ad-inline ad-wide"><a href="addons/img/bars-options.png?v=3" target="_blank" rel="noopener"><img src="addons/img/bars-options.png?v=3" alt="Illustration of the Bars options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
       <details class="ad-opt"><summary>Always show</summary><ul>
         <li><b>In combat.</b> Off.</li>
         <li><b>With a target.</b> Off.</li>
@@ -264,7 +264,7 @@ const ADDONS = [
         <li><b>Wait before fading out.</b> 1 second.</li>
         <li><b>Faded opacity.</b> 0%, fully invisible.</li>
         <li><b>Shown opacity.</b> 100%.</li>
-        <li><b>Show all bars now.</b> Same as <code>/apoth bars show</code>.</li>
+        <li><b>Show all bars now.</b> Same as <code>/bars show</code>.</li>
       </ul></details>`],
       ['Good to know', `<ul>
         <li>Don't run it together with BlizzardBars_Mouseover, because both would control the same bars.</li>
