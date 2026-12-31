@@ -312,6 +312,143 @@ const ADDONS = [
       ['Credits', `<p>Parts are adapted from <a href="https://github.com/AvyAddons/BlizzardBars_Mouseover" target="_blank" rel="noopener">BlizzardBars_Mouseover</a> by Avyiel, used under its MIT-style license.</p>`],
     ],
   },
+  {
+    id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.98.1', updated: '2026-12-31', slash: '/timeline',
+    tagline: "Blizzard's boss timeline, easier to read: what's coming, when, and a big warning for the next ability.",
+    who: 'Anyone who raids or runs dungeons, tanks most of all',
+    images: [],
+    sections: [
+      ['Quick start', `<ul>
+        <li><code>/timeline test</code> shows a preview with Blizzard's own test abilities.</li>
+        <li><code>/timeline unlock</code>, drag each window where you want it (mouse wheel = size), then <code>/timeline lock</code>.</li>
+        <li><code>/timeline</code> opens the settings.</li>
+        <li>This download is new. It passed our tests outside the game, but this version hasn't been in a raid yet. Tell Kona if something looks wrong.</li>
+      </ul>`],
+      ['What it does', `<ul>
+        <li><b>Timeline.</b> Boss abilities slide down a track as they get closer, with their name and the seconds left. The last seconds get more room. Tank, healer and deadly markers come from Blizzard.</li>
+        <li><b>Coming up.</b> An ability 5 seconds away also shows big with a countdown and a sound, and shows who the boss is targeting.</li>
+        <li><b>Late casts.</b> If the time is up but the boss hasn't cast yet, the icon waits at the bottom and pulses until it goes off.</li>
+        <li><b>Big warnings.</b> Blizzard's more serious boss warnings, large in the middle of the screen with a sound.</li>
+        <li><b>Spoken calls.</b> In a tank spec, a voice calls tank hits about 5 seconds early. You can also turn on a "Danger" call for deadly abilities.</li>
+        <li><b>Break timer.</b> A countdown bar for the whole group.</li>
+      </ul>`],
+      ['Break timer', `<p><code>/break 5</code> starts a 5-minute break and says it in group chat. <code>/break 0</code> cancels it. In a raid, only the leader and assistants can do this. Anyone with Boss Timeline or BigWigs sees the bar.</p>
+        <p>If you use DBM or BigWigs, <code>/break</code> stays theirs. Use <code>/timeline break 5</code> instead.</p>`],
+      ['Commands', `<table class="ad-cmds">
+        <tr><td><code>/timeline</code></td><td>open the settings (also Esc &rarr; Options &rarr; AddOns &rarr; Boss Timeline)</td></tr>
+        <tr><td><code>/timeline test</code></td><td>preview it</td></tr>
+        <tr><td><code>/timeline unlock</code> / <code>lock</code></td><td>move its windows, then lock them</td></tr>
+        <tr><td><code>/timeline break 5</code></td><td>a 5-minute break; <code>0</code> cancels</td></tr>
+        <tr><td><code>/timeline help</code></td><td>list the commands</td></tr>
+      </table>`],
+      ['Options', `<p>Open a group for what it does and the default.</p>
+      <details class="ad-opt"><summary>Timeline</summary><ul>
+        <li><b>Enabled</b> and <b>Show the timeline.</b> Both on.</li>
+        <li><b>Lock it to my player frame.</b> Off. On: it sits just above your player frame. Unlocking the windows turns this off.</li>
+        <li><b>Hide Blizzard's own timeline.</b> On. Blizzard's keeps running underneath, because this one reads it.</li>
+        <li><b>Timeline height.</b> 300.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Coming up and warnings</summary><ul>
+        <li><b>Show what's about to happen big</b> and its <b>sound.</b> Both on, 5 seconds before.</li>
+        <li><b>Big boss warnings.</b> On.</li>
+        <li><b>Show who the boss is targeting.</b> On.</li>
+        <li><b>Say "Tank hit" before tank hits.</b> On, only in a tank spec.</li>
+        <li><b>Say "Danger" before deadly abilities.</b> Off.</li>
+        <li><b>Hear them</b> plays both calls.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Break</summary><ul>
+        <li><b>Say a break in group chat too.</b> On.</li>
+      </ul></details>`],
+      ['Good to know', `<ul>
+        <li>It shows what Blizzard's own boss timeline shows. A fight without a Blizzard timeline stays empty.</li>
+        <li>It can run next to DBM or BigWigs, but you will then see two sets of timers.</li>
+      </ul>`],
+      ['Credits', `<p>The voice is made with <a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener">Piper</a>, trained on <a href="https://www.openslr.org/60/" target="_blank" rel="noopener">LibriTTS</a> (CC BY 4.0).</p>`],
+    ],
+  },
+  {
+    id: 'meters', name: 'Damage Meters', zip: 'addons/DamageMeters.zip', version: '0.98.1', updated: '2026-12-31', slash: '/meters',
+    tagline: 'One meter window: a row per player, with columns for damage, healing, deaths, threat, interrupts and more.',
+    who: 'Anyone who wants everything in one meter',
+    images: [],
+    sections: [
+      ['Quick start', `<ul>
+        <li><b>Keep Blizzard's damage meter switched on:</b> Esc &rarr; Options &rarr; Gameplay &rarr; Damage Meter. The numbers come from it. This addon hides Blizzard's windows for you.</li>
+        <li><code>/meters unlock</code>, drag it where you want it (mouse wheel = size), then <code>/meters lock</code>.</li>
+        <li><code>/meters</code> shows or hides the window. <code>/meters options</code> opens the settings.</li>
+        <li>This download is new. It passed our tests outside the game, but this version hasn't been in a raid yet. Tell Kona if something looks wrong.</li>
+      </ul>`],
+      ['The columns', `<ul>
+        <li><b>Damage</b> and <b>Healing</b> for this pull, and <b>All</b> for overall, each with the amount per second in brackets.</li>
+        <li><b>Dmg 3P</b> and <b>Heal 3P:</b> the total over your last 3 finished pulls.</li>
+        <li><b>Deaths:</b> what killed them. <b>Threat:</b> on your target.</li>
+        <li><b>Taken, Avoid, Int, Disp:</b> damage taken, avoidable damage, interrupts and dispels.</li>
+        <li>The <b>Columns</b> button on top turns each one on or off and moves it left or right.</li>
+      </ul>`],
+      ['Using it', `<ul>
+        <li>Click a column header to sort by it. Click again to flip the order.</li>
+        <li>Click a number to see that player's spells.</li>
+        <li><b>Pull / Overall</b> switches Taken, Avoid, Int, Disp and Deaths between this pull and overall. <b>Reset</b> clears the meter. <b>-</b> shrinks the window to its headers.</li>
+        <li>Scroll for more players, or hold the small tab on top and drag up to see more rows.</li>
+        <li>You are always on the list. If you're further down, your row takes the last spot.</li>
+      </ul>`],
+      ['Commands', `<table class="ad-cmds">
+        <tr><td><code>/meters</code></td><td>show or hide the meter</td></tr>
+        <tr><td><code>/meters options</code></td><td>settings (also Esc &rarr; Options &rarr; AddOns &rarr; Damage Meters)</td></tr>
+        <tr><td><code>/meters unlock</code> / <code>lock</code></td><td>move the window, then lock it</td></tr>
+        <tr><td><code>/meters help</code></td><td>list the commands</td></tr>
+      </table>`],
+      ['Options', `<p>Open a group for what it does and the default.</p>
+      <details class="ad-opt"><summary>Columns</summary><ul>
+        <li>All 12 columns are on to start with. Turn them off or move them here, or with the <b>Columns</b> button.</li>
+        <li><b>Pulls to total (3P).</b> 3.</li>
+      </ul></details>
+      <details class="ad-opt"><summary>Look</summary><ul>
+        <li><b>Rows.</b> 5. <b>Row height.</b> 15. <b>Name width.</b> 105.</li>
+        <li><b>Background.</b> 30%. <b>Bar strength.</b> 55%. <b>Lines between columns.</b> 25%.</li>
+        <li><b>Always show me.</b> On.</li>
+        <li><b>Hide Blizzard's meter windows.</b> On.</li>
+      </ul></details>`],
+      ['Good to know', `<ul>
+        <li>During a fight the game hides some names from addons. A <b>?</b> means it can't tell two players of the same spec apart until combat ends.</li>
+      </ul>`],
+    ],
+  },
+  {
+    id: 'raidtools', name: 'Raid Tools', zip: 'addons/RaidTools.zip', version: '0.98.1', updated: '2026-12-31', slash: '/raidtools',
+    tagline: 'For raid leaders: officers get assistant by themselves, and one command splits the raid into two even halves.',
+    who: 'Raid leaders and assistants',
+    images: [],
+    sections: [
+      ['Quick start', `<ul>
+        <li><code>/raidtools</code> opens the settings. Check which guild ranks should get assistant.</li>
+        <li><code>/raidtools split</code> shows a split in chat. Nobody is moved yet.</li>
+        <li><code>/raidtools split go</code> moves everyone into it.</li>
+        <li>This download is new. It passed our tests outside the game, but this version hasn't been in a raid yet. Tell Kona if something looks wrong.</li>
+      </ul>`],
+      ['Automatic assistant', `<p>While you lead a raid, guild members with the ranks you picked get raid assistant when they join. It starts with the Guild Master rank and <b>Officer</b>. Tick <b>Officer Alts</b> too if you want it for them. It does nothing when someone else leads.</p>`],
+      ['Odds and evens split', `<ul>
+        <li>The raid is split into odd groups (1, 3, 5) and even groups (2, 4, 6).</li>
+        <li>The first tank goes to group 1 and the second to group 2. Healers take turns.</li>
+        <li>Damage dealers are shared out by their damage on the last boss, so both halves do about the same. Without a last boss, it uses the raid order.</li>
+        <li>You need to be raid leader or assistant, and out of combat.</li>
+      </ul>`],
+      ['Commands', `<table class="ad-cmds">
+        <tr><td><code>/raidtools</code></td><td>open the settings (also Esc &rarr; Options &rarr; AddOns &rarr; Raid Tools)</td></tr>
+        <tr><td><code>/raidtools split</code></td><td>show the split in chat</td></tr>
+        <tr><td><code>/raidtools split go</code></td><td>move everyone</td></tr>
+        <tr><td><code>/raidtools help</code></td><td>list the commands</td></tr>
+      </table>`],
+      ['Options', `<ul>
+        <li><b>Enabled.</b> On.</li>
+        <li><b>Auto-promote these guild ranks to assistant when I lead a raid.</b> On, for the top two ranks.</li>
+        <li><b>Say in chat when someone is promoted.</b> On. Only you see it.</li>
+      </ul>`],
+      ['Good to know', `<ul>
+        <li>The damage numbers come from Blizzard's damage meter. Keep it switched on under Esc &rarr; Options &rarr; Gameplay &rarr; Damage Meter.</li>
+      </ul>`],
+    ],
+  },
 ];
 let adOpen = 'rolls';
 let adSpec = '';                       // the class / spec picked under Rotation

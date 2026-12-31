@@ -35,13 +35,15 @@ with tempfile.TemporaryDirectory() as tmp:
     for d in ('KonasAddon', 'tools'):
         shutil.copytree(os.path.join(ADDON, d), os.path.join(tmp, d))
     subprocess.run([sys.executable, os.path.join(tmp, 'tools', 'build_standalone.py')], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, os.path.join(tmp, 'tools', 'build_packages.py')], check=True, stdout=subprocess.DEVNULL)
     for z in sorted(glob.glob(os.path.join(SITE, 'addons', '*.zip'))):
         name = os.path.basename(z)[:-4]
-        inner = 'Konas' + name
         with zipfile.ZipFile(z) as f:
+            inner = f.namelist()[0].split('/')[0]
             site = {n[len(inner) + 1:]: norm(f.read(n)) for n in f.namelist() if not n.endswith('/')}
-        built = folder(os.path.join(ADDON, 'Standalone', inner))
-        fresh = folder(os.path.join(tmp, 'Standalone', inner))
+        source = 'KonasRotation' if inner == 'Rotation' else inner  # (its folder in the repo still has the old name)
+        built = folder(os.path.join(ADDON, 'Standalone', source))
+        fresh = folder(os.path.join(tmp, 'Standalone', source))
         d = diff(site, built)
         print(f'{name}: ' + ('current' if not d else 'OUT OF DATE, differs in ' + ', '.join(d)))
         todo |= bool(d)
