@@ -99,7 +99,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.100.17', updated: '2026-12-31', slash: '/rot',
+    id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.100.18', updated: '2026-12-31', build: 2, slash: '/rot',
     tagline: 'Shows what to press next, with targeting modes and cooldown holds. Spec macros and setup are in the read-me.',
     who: 'All specs',
     images: [],
@@ -108,10 +108,11 @@ const ADDONS = [
         <ul>
         <li>A few seconds after you log in, it sets up Blizzard's Cooldown Manager for your spec and asks you to <code>/reload</code>. Each row is offered once per character and spec. A talent change only adds rows it has not offered before, and rows you remove stay removed.</li>
         <li>The first time you log in with it, it starts unlocked: drag it where you want it (mouse wheel = size), then type <code>/rot lock</code>. <code>/rot unlock</code> unlocks it again later.</li>
-        <li>Under the helper are two clickable icons: targeting mode, and cooldowns. Left-click to change them, right-click for options.</li>
+        <li>Beside the helper's icons are two small clickable ones: targeting mode, and cooldowns. Left-click to change them, right-click for options.</li>
         <li>Keys, if you want them: Esc &rarr; Options &rarr; Keybindings &rarr; Rotation. <b>Hold cooldowns</b> and <b>Cycle target mode</b>. Neither has a default key.</li>
       </ul>`],
-      ["What's new in 0.100.17", `<ul>
+      ["What's new in 0.100.18", `<ul>
+        <li><b>The targeting and cooldown icons moved</b> beside the helper's icons, clear of the cast bar and health bar. You can put them back on the Display tab.</li>
         <li><b>Macros tab.</b> <code>/rot options</code> has a new tab with suggested PvE macros for Feral, Frost, Unholy, Fury, Guardian, Blood and Vengeance. It can create them for you, out of combat.</li>
         <li><b>Hidden while mounted.</b> The helper hides while you're mounted, in a vehicle or on a flight path, and comes back in combat. Turn it off on the Display tab.</li>
       </ul>`],
@@ -154,7 +155,7 @@ const ADDONS = [
         <li>Off-GCD cooldowns (like Incarnation or Pillar of Frost) sit as small icons <b>above</b> the press they go with; trinkets and your potion ride along with your burst.</li>
         <li>Free Ferocious Bites show to the <b>left</b> of the big icon with a gold glow, one per stack, without changing the rotation. On Frost Death Knight, the free Howling Blast from Rime is part of the main row by default. <code>/rot frost rime off</code> shows it as that separate icon instead.</li>
         <li>The finisher glows when you're at full combo points.</li>
-        <li>The left icon under the helper is targeting: Auto, Single target, or Priority target. Left-click cycles them. The right icon holds or releases cooldowns. If the helper is already holding them by itself, left-click lets them go for this pull. On Ula'tek that release lasts only until the current burn window ends. Right-click either icon to open options.</li>
+        <li>The first small icon beside the helper is targeting: Auto, Single target, or Priority target. Left-click cycles them. The second one holds or releases cooldowns. If the helper is already holding them by itself, left-click lets them go for this pull. On Ula'tek that release lasts only until the current burn window ends. Right-click either icon to open options.</li>
       </ul>
       <figure class="ad-inline"><a href="addons/img/rotation-helper.png?v=6" target="_blank" rel="noopener"><img src="addons/img/rotation-helper.png?v=6" alt="Illustration of the Rotation helper" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Commands and keys', `<table class="ad-cmds">
@@ -179,7 +180,7 @@ const ADDONS = [
       </ul>
       <figure class="ad-inline ad-wide"><a href="addons/img/rotation-toggles.png?v=5" target="_blank" rel="noopener"><img src="addons/img/rotation-toggles.png?v=5" alt="Illustration of the targeting and cooldown toggles" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Holding cooldowns', `<ul>
-        <li><b>By hand:</b> <code>/rot hold</code>, the Hold cooldowns key, or the cooldown icon under the helper. They stay held until you release them, or until you log out or <code>/reload</code>.</li>
+        <li><b>By hand:</b> <code>/rot hold</code>, the Hold cooldowns key, or the cooldown icon beside the helper. They stay held until you release them, or until you log out or <code>/reload</code>.</li>
         <li><b>While a dungeon pack is being gathered:</b> offensive cooldowns wait until no new enemy has joined for a moment. On by default.</li>
         <li><b>Small packs:</b> the 90 second and longer cooldowns wait for a bigger pack (4 or more by default), for the first 20 seconds of the fight. Frost Death Knight skips this unless you turn it on.</li>
         <li><b>End of a pull:</b> offensive cooldowns wait for the next pull when this one is about to end. In raids that's trash only, because nothing comes right after a boss.</li>
@@ -225,7 +226,7 @@ const ADDONS = [
       <li><b>Position and scale:</b> unlock or lock the helper, reset its position, and change the overall scale (default 100%).</li>
       <li><b>Icons:</b> number of icons, first icon size, other icons size and spacing. Defaults: 3, 44, 34 and 4.</li>
       <li><b>When and what to show:</b> when the helper appears (default: in combat or with an enemy targeted). <b>Show keybinds</b> and <b>Include keys from your macros</b> are both on, and the macro option is unavailable while keybinds are off.</li>
-      <li>Also here: red when out of range, procs first, orange border when big cooldowns are ready, the full combo point warning, trinkets and combat potion, and the clickable icons under the helper (all on by default). Blizzard's highlight on the action bar button is off by default.</li>
+      <li>Also here: red when out of range, procs first, orange border when big cooldowns are ready, the full combo point warning, trinkets and combat potion, and the clickable icons beside the helper (all on by default). Blizzard's highlight on the action bar button is off by default.</li>
       </ul>
 
       <h4>Specs</h4>
