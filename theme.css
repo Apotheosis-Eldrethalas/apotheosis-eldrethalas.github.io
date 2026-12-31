@@ -384,3 +384,15 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .hs-pin.dim { opacity: .28; }
 .hs-pin .hs-tag { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 1px); font-size: 11px; line-height: 14px; font-weight: 700; white-space: nowrap; padding: 0 4px; border-radius: 4px; background: rgba(5,12,8,.82); pointer-events: none; }
 @media (max-width: 640px) { .hs-pin { min-width: 30px; height: 30px; border-radius: 15px; } .hs-area-l { margin-left: 0; } .hs-scroll { max-height: 62vh; } }
+
+/* Housing choices */
+.hs-want { position: absolute; right: -8px; top: -8px; min-width: 15px; height: 15px; border-radius: 8px; background: #fff; color: #14251b; font-size: 10px; line-height: 15px; text-align: center; box-shadow: 0 0 0 1px #111; }
+.hs-wants { margin: 8px 0; } .hs-wants > div { padding: 2px 0; }
+.hs-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.hs-slots li { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 10px; border: 1px dashed rgba(143,212,164,.3); border-radius: 8px; }
+.hs-slots li.on { border-style: solid; background: rgba(111,203,146,.08); }
+.hs-ord { font-weight: 700; color: var(--g1); min-width: 30px; } .hs-slotb { margin-left: auto; display: flex; gap: 6px; }
+#hs-choose { max-width: 560px; }
+.hs-code { border: 1px solid #c9a74a; border-radius: 10px; padding: 8px 14px; margin-bottom: 12px; background: rgba(201,167,74,.1); }
+.hs-code p { margin: 4px 0; } .hs-codeval { font-family: ui-monospace, Consolas, monospace; font-size: 18px; letter-spacing: .08em; color: #f0d58a; }
+.hs-gone { text-decoration: line-through; opacity: .55; }
