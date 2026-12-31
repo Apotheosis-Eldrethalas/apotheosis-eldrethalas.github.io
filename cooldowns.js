@@ -140,4 +140,4 @@ function cdPlayerHtml(x) {
         <span class="cd-uses">${f.cds[id].map(u => `<span class="cd-use" data-tip="${esc(cdPhaseName(u[1], ph) + ' · ' + u[2] + '% of the top logs used it this many times')}">${cdT(u[0])} <em>${esc(cdPhShort(cdPhaseName(u[1], ph)))}</em></span>`).join('')}</span></div>`; }).join('')}</div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-cdtile]'); if (!b) return; e.stopPropagation();
-  const [k, slug] = b.dataset.cdtile.split('|'); cdTileBoss[k] = slug; if (typeof rotationRender === 'function') rotationRender(); });
+  const v = b.dataset.cdtile, i = v.lastIndexOf('|'); cdTileBoss[v.slice(0, i)] = v.slice(i + 1); if (typeof rotationRender === 'function') rotationRender(); });
