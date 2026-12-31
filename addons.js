@@ -27,7 +27,7 @@ const ADDONS = [
         <li>Hover a button for its exact roll and the super-roll rules. You can also drag the popup directly.</li>
         <li>A tie asks only the tied players to roll again, on the same kind of roll.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/rolls-popup.png?v=3" target="_blank" rel="noopener"><img src="addons/img/rolls-popup.png?v=3" alt="Roll popup" loading="lazy"></a><figcaption class="hint">The roll popup a raider gets when an item is put up, shown in test mode.</figcaption></figure>`],
+      <figure class="ad-inline"><a href="addons/img/rolls-popup.png?v=4" target="_blank" rel="noopener"><img src="addons/img/rolls-popup.png?v=4" alt="Roll popup" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Super rolls', `<ul>
         <li>Primary mains only, main spec. One contested win per week.</li>
         <li>It is used up only if you win and someone else rolled Super, Upgrade or Minor. Losing to another super roll, or nobody else rolling main spec, keeps it.</li>
@@ -45,7 +45,7 @@ const ADDONS = [
         <li><b>Import roster</b>: copy the import from Officer &rarr; Loot addon on this site and paste it. That tells the addon who is a primary main, secondary main, Initiate or everyone else, plus their sims and BiS lists. An empty or unreadable paste leaves the current roster alone. <b>Previous roster</b> in the settings swaps back to the import before this one.</li>
         <li><b>Test</b> runs a pretend roll on the item in the box, or something you wear: your real popup, people from the imported roster rolling, and the result. <b>Test all</b> steps through every popup case and prints PASS / FAIL for each. Nothing goes to chat and nothing is saved.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/rolls-window.png?v=5" target="_blank" rel="noopener"><img src="addons/img/rolls-window.png?v=5" alt="Illustration of the Rolling window" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/rolls-window.png?v=6" target="_blank" rel="noopener"><img src="addons/img/rolls-window.png?v=6" alt="Illustration of the Rolling window" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Commands', `<table class="ad-cmds">
         <tr><td><code>/apoth roll</code></td><td>open the Rolling window</td></tr>
         <tr><td><code>/apoth roll [item]</code></td><td>start a roll on an item</td></tr>
@@ -139,7 +139,7 @@ const ADDONS = [
         <li>The finisher glows when you're at full combo points.</li>
         <li>The left icon under the helper is targeting: Auto, Single target, or Priority target. Left-click cycles them. The right icon holds or releases cooldowns. If the helper is already holding them by itself, left-click lets them go for this pull. On Ula'tek that release lasts only until the current burn window ends. Right-click either icon to open options.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/rotation-helper.png?v=5" target="_blank" rel="noopener"><img src="addons/img/rotation-helper.png?v=5" alt="Illustration of the Rotation helper" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline"><a href="addons/img/rotation-helper.png?v=6" target="_blank" rel="noopener"><img src="addons/img/rotation-helper.png?v=6" alt="Illustration of the Rotation helper" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Commands and keys', `<table class="ad-cmds">
         <tr><td><code>/rot</code></td><td>what it suggests, and why</td></tr>
         <tr><td><code>/rot options</code></td><td>opens the tabbed settings window, even in combat (also Esc &rarr; Options &rarr; AddOns &rarr; Rotation)</td></tr>
@@ -160,7 +160,7 @@ const ADDONS = [
         <li>You pick Priority yourself. Automatic switching is off. If you turn it on, Auto can switch for a marked target (the default trigger). The presets are Recommended, Light cleave, Aggressive and Manual only.</li>
         <li>When combat ends, manual Priority goes back to Auto. Manual Single target stays. Change any of this in <code>/rot options</code> on the <b>Targeting</b> tab, or with <code>/rot prio</code>.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/rotation-toggles.png?v=4" target="_blank" rel="noopener"><img src="addons/img/rotation-toggles.png?v=4" alt="Illustration of the targeting and cooldown toggles" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Auto can show single, area or priority. Manual modes and holds use their own labels. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/rotation-toggles.png?v=5" target="_blank" rel="noopener"><img src="addons/img/rotation-toggles.png?v=5" alt="Illustration of the targeting and cooldown toggles" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Holding cooldowns', `<ul>
         <li><b>By hand:</b> <code>/rot hold</code>, the Hold cooldowns key, or the cooldown icon under the helper. They stay held until you release them, or until you log out or <code>/reload</code>.</li>
         <li><b>While a dungeon pack is being gathered:</b> offensive cooldowns wait until no new enemy has joined for a moment. On by default.</li>
@@ -332,7 +332,7 @@ const ADDONS = [
         <li><b>Spoken calls.</b> In a tank spec, a voice calls tank hits about 5 seconds early. You can also turn on a "Danger" call for deadly abilities.</li>
         <li><b>Break timer.</b> A countdown bar for the whole group.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/timeline-track.png?v=2" target="_blank" rel="noopener"><img src="addons/img/timeline-track.png?v=2" alt="Illustration of the boss timeline and the coming-up icon" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/timeline-track.png?v=3" target="_blank" rel="noopener"><img src="addons/img/timeline-track.png?v=3" alt="Illustration of the boss timeline and the coming-up icon" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Break timer', `<p><code>/break 5</code> starts a 5-minute break and says it in group chat. <code>/break 0</code> cancels it. In a raid, only the leader and assistants can do this. Anyone with Boss Timeline, BigWigs or DBM sees the bar, and a break they start shows here too. It can't be started during a boss fight.</p>
         <p>If you use DBM or BigWigs, <code>/break</code> stays theirs. Use <code>/timeline break 5</code> instead.</p>
         <figure class="ad-inline"><a href="addons/img/timeline-break.png?v=2" target="_blank" rel="noopener"><img src="addons/img/timeline-break.png?v=2" alt="Illustration of the break timer bar" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
@@ -387,8 +387,8 @@ const ADDONS = [
         <li><b>Taken, Avoid, Int, Disp:</b> damage taken, avoidable damage, interrupts and dispels.</li>
         <li>The <b>Columns</b> button on top turns each one on or off and moves it left or right.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/meters-window.png?v=2" target="_blank" rel="noopener"><img src="addons/img/meters-window.png?v=2" alt="Illustration of the Damage Meters window" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
-      <figure class="ad-inline ad-wide"><a href="addons/img/meters-columns.png?v=2" target="_blank" rel="noopener"><img src="addons/img/meters-columns.png?v=2" alt="Illustration of the Columns list" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/meters-window.png?v=3" target="_blank" rel="noopener"><img src="addons/img/meters-window.png?v=3" alt="Illustration of the Damage Meters window" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
+      <figure class="ad-inline ad-wide"><a href="addons/img/meters-columns.png?v=3" target="_blank" rel="noopener"><img src="addons/img/meters-columns.png?v=3" alt="Illustration of the Columns list" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Using it', `<ul>
         <li>Click a column header to sort by it. Click again to flip the order.</li>
         <li>Click a number to see that player's spells.</li>
@@ -449,7 +449,7 @@ const ADDONS = [
         <li><b>Auto-promote these guild ranks to assistant when I lead a raid.</b> On, for the top two ranks.</li>
         <li><b>Say in chat when someone is promoted.</b> On. Only you see it.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/raidtools-options.png?v=2" target="_blank" rel="noopener"><img src="addons/img/raidtools-options.png?v=2" alt="Illustration of the Raid Tools settings" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/raidtools-options.png?v=3" target="_blank" rel="noopener"><img src="addons/img/raidtools-options.png?v=3" alt="Illustration of the Raid Tools settings" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Good to know', `<ul>
         <li>The damage numbers come from Blizzard's damage meter. Keep it switched on under Esc &rarr; Options &rarr; Gameplay &rarr; Damage Meter.</li>
       </ul>`],
@@ -472,8 +472,8 @@ const ADDONS = [
         <li><b>Big cooldowns.</b> Their big defensives and damage cooldowns, picked for their spec. An icon lights up gold, with the time left, while the buff is up on them.</li>
         <li>If your party frames are stacked, the icons sit beside each frame. If they're side by side, the interrupt and the cooldowns go under each frame.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/party-frames.png?v=2" target="_blank" rel="noopener"><img src="addons/img/party-frames.png?v=2" alt="Illustration of stacked party frames with cooldown icons" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
-      <figure class="ad-inline ad-wide"><a href="addons/img/party-frames-side.png?v=2" target="_blank" rel="noopener"><img src="addons/img/party-frames-side.png?v=2" alt="Illustration of party frames side by side with interrupts underneath" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline"><a href="addons/img/party-frames.png?v=3" target="_blank" rel="noopener"><img src="addons/img/party-frames.png?v=3" alt="Illustration of stacked party frames with cooldown icons" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
+      <figure class="ad-inline ad-wide"><a href="addons/img/party-frames-side.png?v=3" target="_blank" rel="noopener"><img src="addons/img/party-frames-side.png?v=3" alt="Illustration of party frames side by side with interrupts underneath" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['How exact is it?', `<ul>
         <li>Your own cooldowns are exact.</li>
         <li><b>In keys,</b> the game hides other players' buffs and spells from addons. Their big cooldowns still light up while the buff is on them, but the time until they're ready again can't be shown there.</li>
