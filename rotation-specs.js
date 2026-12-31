@@ -1,6 +1,6 @@
 /* Addons tab, Rotation: which specs are ready, their macros and their Cooldown Manager entries.
-   Taken from the addon itself: Personal/MacroData.lua and each engine's NEEDS list (repo World-of-Warcraft,
-   branch konas-addon). tools/check_addons.py says when those change.
+   Taken from the addon itself: Personal/MacroData.lua and each engine's NEEDS list (repo World-of-Warcraft).
+   tools/check_addons.py says when those change.
    st: ready (played in game) | test (engine done, not played yet). A spec that isn't here has no engine.
    word: its /rot word. burst: the spell the helper shows trinkets and potion with (Personal/Tuning.lua "anchor").
    optional: nothing in cdm is required, the engine works without (its `buffs` ids and Kit.Row reads).
@@ -176,11 +176,12 @@ const ROT_OPTS = {
     <li><code>scythe &lt;n&gt;</code> Frostscythe from this many enemies. Default 3. <code>ga &lt;n&gt;</code> Glacial Advance from this many. Default 4.</li>
     <li><code>pillarrp &lt;n|off&gt;</code> Runic Power Pillar wants before Breath. Default: the sim's number for your hero tree.</li>
     <li><code>sync on|off</code> keep Pillar, Reaper's Mark, Breath and Frostwyrm's Fury together. Default on. <code>syncsecs &lt;2-10&gt;</code> how long after Pillar they can still go. Default 5.</li>
+    <li><code>rime on|off</code> show Rime's Howling Blast in the main row. Default on. <code>off</code> shows it as a separate free icon instead. In PvP, Rime still has its own separate icon.</li>
   </ul>`,
   'Death Knight|Unholy': `<p>Type <code>/rot unholy</code> for the current settings. Also <code>macro on|off</code> (default off) and <code>enemies &lt;n|off&gt;</code>.</p><ul>
     ${rsOn([['pet','Raise Dead'],['outbreak','Outbreak'],['army','Army of the Dead'],['dt','Dark Transformation'],['bf','Blightfall'],['sr','Soul Reaper']])}
     <li><code>dnd on|off</code> Death and Decay. Default off.</li>
-    <li><code>putrefy on|off</code> Putrefy applies the plagues on packs instead of Outbreak. With Blightburst, on 3 or more enemies: while the plagues are off and a Putrefy charge is ready, Putrefy takes Outbreak's place, including before the pull. Spotting a pack before the pull needs enemy nameplates visible. Without a charge, Outbreak is suggested as before. On by default for San'layn, off for Rider of the Apocalypse. Not used in PvP. Saved separately for each hero tree, so the command changes the tree you are playing. Restore recommended defaults in <code>/rot options</code> puts this back.</li>
+    <li><code>putrefy on|off</code> Putrefy applies the plagues on packs instead of Outbreak. With Blightburst, on 3 or more enemies: while the plagues are off and a Putrefy charge is ready, Putrefy takes Outbreak's place, including before the pull. Spotting a pack before the pull needs enemy nameplates visible. Without a charge, Outbreak is suggested as before. On by default for San'layn, off for Rider of the Apocalypse. Not used in PvP. Saved separately for each hero tree, so the command changes the tree you are playing. Restore recommended defaults on the Cooldowns tab in <code>/rot options</code> puts this back.</li>
     <li><code>aoe &lt;n&gt;</code> pack list from this many enemies. Default 3.</li>
     <li><code>bf &lt;s&gt;</code> Blightfall this many seconds into Dark Transformation. Default 11. <code>sr &lt;s&gt;</code> Soul Reaper. Default 7.</li>
     <li><code>oblock &lt;s&gt;</code> no second Outbreak within this many seconds. Default 20.</li>
