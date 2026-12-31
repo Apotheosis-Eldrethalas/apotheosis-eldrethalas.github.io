@@ -19,7 +19,7 @@ function hsZoomTo(z, px, py) {
   const box = document.getElementById('hs-scroll'), map = document.getElementById('hs-map'); if (!box || !map) return;
   z = Math.max(1, Math.min(4, z)); const r = box.getBoundingClientRect(), dx = px == null ? box.clientWidth / 2 : px - r.left, dy = py == null ? box.clientHeight / 2 : py - r.top;
   const fx = (box.scrollLeft + dx) / map.offsetWidth, fy = (box.scrollTop + dy) / map.offsetHeight;
-  hsZoom = z; map.style.width = z * 100 + '%'; map.classList.toggle('far', z < 1.4);
+  hsZoom = z; map.style.width = z * 100 + '%'; map.classList.toggle('far', z < 1.4); map.classList.toggle('mid', z >= 1.4 && z < 1.9);
   box.scrollLeft = fx * map.offsetWidth - dx; box.scrollTop = fy * map.offsetHeight - dy;
   hsZoomBtns();
 }
@@ -121,7 +121,7 @@ function housingRender() {
     ? `<div class="hs-bar"><button type="button" class="toggle-btn" data-hszoom="out" aria-label="Zoom out">&minus;</button><button type="button" class="toggle-btn" data-hszoom="in" aria-label="Zoom in">+</button>
          <button type="button" class="toggle-btn${hsNames ? ' on' : ''}" data-hsnames="1" aria-pressed="${hsNames}">Names</button>
          <label class="hs-area-l">Area <select id="hs-area"><option value="">All areas</option>${Object.keys(HS_AREAS).map(a => `<option${a === hsArea ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label></div>
-       <div class="hs-scroll" id="hs-scroll"><div class="hs-map${hsEdit ? ' editing' : ''}${hsZoom < 1.4 ? ' far' : ''}" id="hs-map" style="width:${hsZoom * 100}%"><img src="${esc(mapSrc)}" alt="Neighborhood map" draggable="false">${plots.map(pin).join('')}</div></div>
+       <div class="hs-scroll" id="hs-scroll"><div class="hs-map${hsEdit ? ' editing' : ''}${hsZoom < 1.4 ? ' far' : hsZoom < 1.9 ? ' mid' : ''}" id="hs-map" style="width:${hsZoom * 100}%"><img src="${esc(mapSrc)}" alt="Neighborhood map" draggable="false">${plots.map(pin).join('')}</div></div>
        ${hsEdit ? `<p class="hint hs-edit-hint">${hsMove ? `Click the map where plot <b>${esc(hsMove)}</b> should go. <a href="#housing" data-hsmovecancel="1">Cancel</a>` : `Edit mode: click the map to add plot <b>${esc(hsNextVal())}</b>; click a pin to pick it.`}</p>` : ''}`
     : `<div class="hs-nomap"><p>No neighborhood map yet.</p><p class="hint">${off ? 'Take a screenshot of the neighborhood map in game (Housing Dashboard → your neighborhood), then upload it below.' : 'An officer will add the map soon.'}</p></div>`;
 

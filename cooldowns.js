@@ -90,7 +90,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-cdbo
    players of those specs use them on this boss, phase by phase, with the boss ability they usually cover. */
 const cdNorm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 function cdRaidHtml(bossName) {
-  const C = STATE.cooldowns; if (!C || !C.bosses) return '';
+  const C = STATE && STATE.cooldowns; if (!C || !C.bosses) return '';   // (the strategies can load before the site data)
   const boss = C.bosses.find(b => cdNorm(b.name) === cdNorm(bossName)); if (!boss) return '';
   cdNames = (C.phaseNames || {})[boss.slug] || null;
   const by = cdRaiders(), bs = (C.bossSpells || {})[boss.slug] || {}, uses = [];
