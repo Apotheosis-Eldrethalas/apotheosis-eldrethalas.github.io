@@ -372,3 +372,15 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
   .main-tabs a, .subnav a { flex: none; white-space: nowrap; }
   .subnav { padding: 6px 8px; margin-bottom: 8px; }
 }
+
+/* Housing map: zoom window, owner names */
+.hs-scroll { overflow: auto; max-height: 74vh; border-radius: 10px; border: 1px solid rgba(143,212,164,.25); overscroll-behavior: contain; touch-action: pan-x pan-y; }
+.hs-scroll .hs-map { border: 0; border-radius: 0; }
+.hs-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.hs-bar [data-hszoom] { min-width: 36px; font-size: 16px; }
+.hs-bar button:disabled { opacity: .4; }
+.hs-area-l { margin-left: auto; font-size: 13px; color: var(--muted-2); }
+.hs-area-l select { background: #0f1c15; color: inherit; border: 1px solid rgba(143,212,164,.3); border-radius: 6px; padding: 6px 8px; font: inherit; }
+.hs-pin.dim { opacity: .28; }
+.hs-pin .hs-tag { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 1px); font-size: 11px; line-height: 14px; font-weight: 700; white-space: nowrap; padding: 0 4px; border-radius: 4px; background: rgba(5,12,8,.82); pointer-events: none; }
+@media (max-width: 640px) { .hs-pin { min-width: 30px; height: 30px; border-radius: 15px; } .hs-area-l { margin-left: 0; } .hs-scroll { max-height: 62vh; } }
