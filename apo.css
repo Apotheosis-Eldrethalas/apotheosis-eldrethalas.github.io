@@ -641,6 +641,7 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .ad-tile-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .ad-tile-top h3, .ad-tile-top .hint { white-space: nowrap; }
 .ad-tile-top .hint { font-size: 12px; }
+@media (max-width: 640px) { .ad-tile-top { flex-wrap: wrap; gap: 0 12px; } }
 .ad-tile h3 { margin: 0; font-size: 18px; color: var(--g3); }
 .ad-tile p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; }
 .ad-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }

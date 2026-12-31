@@ -87,7 +87,7 @@ const ADDONS = [
   },
   {
     id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.100.14', updated: '2026-12-30', slash: '/rot',
-    tagline: 'A rotation helper: what to press next, with targeting modes, cooldown holds, and its own priority engine for every spec. Macros and setup for yours are in the read-me.',
+    tagline: 'Shows what to press next, with targeting modes and cooldown holds. Spec macros and setup are in the read-me.',
     who: 'All specs',
     images: [],
     sections: [
