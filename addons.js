@@ -33,7 +33,7 @@ const ADDONS = [
         <li>Hover a button for its exact roll and the super-roll rules. You can also drag the popup directly.</li>
         <li>A tie asks only the tied players to roll again, on the same kind of roll.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/rolls-popup.png?v=4" target="_blank" rel="noopener"><img src="addons/img/rolls-popup.png?v=4" alt="Roll popup" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline"><a href="addons/img/rolls-popup.png?v=5" target="_blank" rel="noopener"><img src="addons/img/rolls-popup.png?v=5" alt="Roll popup" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Super rolls', `<ul>
         <li>Primary mains only, main spec. One contested win per week.</li>
         <li>It is used up only if you win and someone else rolled Super, Upgrade or Minor. Losing to another super roll, or nobody else rolling main spec, keeps it.</li>
@@ -52,7 +52,7 @@ const ADDONS = [
         <li><b>Import roster</b>: copy the import from Officer &rarr; Loot addon on this site and paste it. That tells the addon who is a primary main, secondary main, Initiate or everyone else, plus their sims and BiS lists. An empty or unreadable paste leaves the current roster alone. <b>Previous roster</b> in the settings swaps back to the import before this one.</li>
         <li><b>Test</b> runs a pretend roll on the item in the box, or something you wear: your real popup, people from the imported roster rolling, and the result. <b>Test all</b> steps through every popup case and prints PASS / FAIL for each. Nothing goes to chat and nothing is saved.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/rolls-window.png?v=6" target="_blank" rel="noopener"><img src="addons/img/rolls-window.png?v=6" alt="Illustration of the Rolling window" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/rolls-window.png?v=7" target="_blank" rel="noopener"><img src="addons/img/rolls-window.png?v=7" alt="Illustration of the Rolling window" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Commands', `<table class="ad-cmds">
         <tr><td><code>/apoth roll</code></td><td>open the Rolling window</td></tr>
         <tr><td><code>/apoth roll [item]</code></td><td>start a roll on an item</td></tr>
@@ -79,7 +79,7 @@ const ADDONS = [
         <li><b>Ask before a new roll replaces a running one.</b> On. Off cancels the running roll.</li>
         <li><b>Put a winner's item in the trade window.</b> On. You still press Trade.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/rolls-options.png?v=2" target="_blank" rel="noopener"><img src="addons/img/rolls-options.png?v=2" alt="Illustration of the Rolls options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
+      <figure class="ad-inline ad-wide"><a href="addons/img/rolls-options.png?v=3" target="_blank" rel="noopener"><img src="addons/img/rolls-options.png?v=3" alt="Illustration of the Rolls options" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure></details>
       <details class="ad-opt"><summary>Boss drops and upgrades</summary><ul>
         <li><b>Show the Boss drops list</b> and <b>Also catch drops from roll starts, loot messages and the loot window.</b> Both on.</li>
         <li><b>Show each roller's sim upgrade %</b>, <b>your upgrade % on the roll popup</b> and <b>in item tooltips.</b> All on.</li>
@@ -266,6 +266,12 @@ const ADDONS = [
       <li><b>Keybindings:</b> shows your keys for <b>Hold Major Cooldowns</b> and <b>Cycle Targeting Mode</b>, with a button to open the game's keybindings.</li>
       </ul>
 
+      <h4>Macros</h4>
+
+      <figure class="ad-inline ad-wide"><a href="addons/img/rotation-options-7-macros.png?v=1" target="_blank" rel="noopener"><img src="addons/img/rotation-options-7-macros.png?v=1" alt="Illustration of the Macros tab in the Rotation settings window" loading="lazy"></a><figcaption class="hint">Illustration of the settings window, drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
+
+      <ul><li>Suggested PvE macros for Feral, Frost, Unholy, Fury, Guardian, Blood and Vengeance. Copy one into <code>/macro</code>, or press <b>Create macro</b> out of combat.</li></ul>
+
       <h4>Advanced</h4>
 
       <figure class="ad-inline ad-wide"><a href="addons/img/rotation-options-6-advanced.png?v=0.100.14b" target="_blank" rel="noopener"><img src="addons/img/rotation-options-6-advanced.png?v=0.100.14b" alt="Illustration of the Advanced tab in the Rotation settings window" loading="lazy"></a><figcaption class="hint">Illustration of the settings window, drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
@@ -405,7 +411,8 @@ const ADDONS = [
         <li><b>Taken, Avoid, Int, Disp:</b> damage taken, avoidable damage, interrupts and dispels.</li>
         <li>The <b>Columns</b> button on top turns each one on or off and moves it left or right.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/meters-columns.png?v=3" target="_blank" rel="noopener"><img src="addons/img/meters-columns.png?v=3" alt="Illustration of the Columns list" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/meters-window.png?v=4" target="_blank" rel="noopener"><img src="addons/img/meters-window.png?v=4" alt="Illustration of the Damage Meters window" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
+      <figure class="ad-inline ad-wide"><a href="addons/img/meters-columns.png?v=4" target="_blank" rel="noopener"><img src="addons/img/meters-columns.png?v=4" alt="Illustration of the Columns list" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Using it', `<ul>
         <li>Click a column header to sort by it. Click again to flip the order.</li>
         <li>Click a number to see that player's spells.</li>
@@ -461,7 +468,8 @@ const ADDONS = [
         <li><b>The planner</b> lets you lock a tank, healer or damage dealer to odds, evens or a group. You can keep a set of locks for each boss.</li>
         <li>You need to be raid leader or assistant, and out of combat.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/raidtools-split.png?v=2" target="_blank" rel="noopener"><img src="addons/img/raidtools-split.png?v=2" alt="Illustration of the raid split in chat" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/raidtools-split.png?v=3" target="_blank" rel="noopener"><img src="addons/img/raidtools-split.png?v=3" alt="Illustration of the raid split in chat" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
+      <figure class="ad-inline ad-wide"><a href="addons/img/raidtools-planner.png?v=1" target="_blank" rel="noopener"><img src="addons/img/raidtools-planner.png?v=1" alt="Illustration of the Raid Tools split planner" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Commands', `<table class="ad-cmds">
         <tr><td><code>/raidtools</code></td><td>open the settings (also Esc &rarr; Options &rarr; AddOns &rarr; Raid Tools)</td></tr>
         <tr><td><code>/raidtools planner</code></td><td>open or close the split planner</td></tr>
@@ -476,7 +484,7 @@ const ADDONS = [
         <li><b>Balance melee and ranged on each side.</b> On. <b>Count healers in that balance.</b> Off.</li>
         <li><b>Learn specs by inspecting raid members.</b> On. It uses this to tell melee from ranged.</li>
       </ul>
-      <figure class="ad-inline ad-wide"><a href="addons/img/raidtools-options.png?v=3" target="_blank" rel="noopener"><img src="addons/img/raidtools-options.png?v=3" alt="Illustration of the Raid Tools settings" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline ad-wide"><a href="addons/img/raidtools-options.png?v=4" target="_blank" rel="noopener"><img src="addons/img/raidtools-options.png?v=4" alt="Illustration of the Raid Tools settings" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Good to know', `<ul>
         <li>The damage numbers come from Blizzard's damage meter. Keep it switched on under Esc &rarr; Options &rarr; Gameplay &rarr; Damage Meter.</li>
       </ul>`],
@@ -500,8 +508,8 @@ const ADDONS = [
         <li><b>Cast on them by someone else.</b> Power Infusion, Pain Suppression, Ironbark, Life Cocoon and similar show at the end of the row while they have it.</li>
         <li>If your party frames are side by side, the interrupt sits above each frame and the cooldowns are centered under it. If they're stacked, everything goes beside each frame.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/party-frames.png?v=3" target="_blank" rel="noopener"><img src="addons/img/party-frames.png?v=3" alt="Illustration of stacked party frames with cooldown icons" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
-      <figure class="ad-inline ad-wide"><a href="addons/img/party-frames-side.png?v=3" target="_blank" rel="noopener"><img src="addons/img/party-frames-side.png?v=3" alt="Illustration of party frames side by side with interrupts underneath" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline"><a href="addons/img/party-frames.png?v=4" target="_blank" rel="noopener"><img src="addons/img/party-frames.png?v=4" alt="Illustration of stacked party frames with cooldown icons" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
+      <figure class="ad-inline ad-wide"><a href="addons/img/party-frames-side.png?v=4" target="_blank" rel="noopener"><img src="addons/img/party-frames-side.png?v=4" alt="Illustration of party frames side by side with interrupts above" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['How exact is it?', `<ul>
         <li>Your own cooldowns are exact.</li>
         <li><b>In keys,</b> the game hides other players' buffs and spells from addons. Their big cooldowns still light up while the buff is on them. The time until they're ready again isn't shown there, so the icons stay grey in between.</li>
