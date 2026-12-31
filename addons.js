@@ -456,7 +456,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'party', name: 'Party Cooldowns', zip: 'addons/PartyCooldowns.zip', version: '0.98.2', updated: '2026-12-31', slash: '/partycds',
+    id: 'party', name: 'Party Cooldowns', zip: 'addons/PartyCooldowns.zip', version: '0.98.3', updated: '2026-12-31', build: 2, slash: '/partycds',
     tagline: "Your party's interrupts, big defensives and damage cooldowns, as icons on Blizzard's party frames.",
     who: 'Mythic+ groups',
     images: [],
@@ -469,14 +469,15 @@ const ADDONS = [
       </ul>`],
       ['What it does', `<ul>
         <li><b>Interrupts.</b> Each party member's interrupt, with its cooldown and how many times they used it this key.</li>
-        <li><b>Big cooldowns.</b> Their big defensives and damage cooldowns, picked for their spec. The frame around an icon is gold while the buff is up on them.</li>
+        <li><b>Big cooldowns.</b> Their big defensives and damage cooldowns, picked for their spec. An icon lights up gold, with the time left, while the buff is up on them.</li>
         <li>If your party frames are stacked, the icons sit beside each frame. If they're side by side, the interrupt and the cooldowns go under each frame.</li>
       </ul>
       <figure class="ad-inline"><a href="addons/img/party-frames.png?v=2" target="_blank" rel="noopener"><img src="addons/img/party-frames.png?v=2" alt="Illustration of stacked party frames with cooldown icons" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
       <figure class="ad-inline ad-wide"><a href="addons/img/party-frames-side.png?v=2" target="_blank" rel="noopener"><img src="addons/img/party-frames-side.png?v=2" alt="Illustration of party frames side by side with interrupts underneath" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['How exact is it?', `<ul>
         <li>Your own cooldowns are exact.</li>
-        <li>In keys, the game hides which spells other players cast. Their cooldowns start when the buff shows up on them.</li>
+        <li><b>In keys,</b> the game hides other players' buffs and spells from addons. Their big cooldowns still light up while the buff is on them, but the time until they're ready again can't be shown there.</li>
+        <li>In other dungeons, that time starts when the buff shows up on them.</li>
         <li>Their interrupts are matched with Blizzard's own damage meter, and by timing if that doesn't say. A few can be missed. <code>/partycds how</code> shows how they were worked out.</li>
         <li>The times are each spec's normal cooldown. Talents can make them shorter.</li>
       </ul>`],
