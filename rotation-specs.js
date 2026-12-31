@@ -1,4 +1,4 @@
-/* Raid > Addons > Rotation: which specs are ready, their macros and their Cooldown Manager entries.
+/* Addons tab, Rotation: which specs are ready, their macros and their Cooldown Manager entries.
    Taken from the addon itself: Personal/MacroData.lua and each engine's NEEDS list (repo World-of-Warcraft,
    branch konas-addon). tools/check_addons.py says when those change.
    st: ready (played in game) | test (engine done, not played yet). A spec that isn't here has no engine.

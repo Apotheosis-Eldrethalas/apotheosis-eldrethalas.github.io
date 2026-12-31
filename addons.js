@@ -1,4 +1,4 @@
-/* Raid > Addons: the guild's own addons - a card for each with its read-me and download.
+/* Addons tab: the guild's own addons - a card for each with its read-me and download.
    Rotation also has class / spec tiles; their data is in rotation-specs.js. The zips live in addons/ next to this page; to update one, replace
    its zip (and bump `version` / `updated` below, and `build` for a second zip on the same day). */
 const ADDONS = [

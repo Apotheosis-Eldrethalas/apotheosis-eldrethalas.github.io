@@ -12,12 +12,13 @@ let STATE = null, WHEN = '';
 const NAV = [
   { id: 'guild', label: 'Guild' },
   { id: 'raid', label: 'Raid', kids: [
-    { id: 'roster', label: 'Roster' }, { id: 'rules', label: 'Raiding & Loot Rules' }, { id: 'strats', label: 'Raid Boss Strats' }, { id: 'addons', label: 'Addons' },
+    { id: 'roster', label: 'Roster' }, { id: 'rules', label: 'Raiding & Loot Rules' }, { id: 'strats', label: 'Raid Boss Strats' },
     { id: 'lootgrp', label: 'Loot', kids: [{ id: 'loot', label: 'Boss Priority' }, { id: 'priority', label: 'BiS Priority' }, { id: 'sims', label: 'Sims Priority' }] },
     { id: 'info', label: 'Informational', kids: [{ id: 'vault', label: 'Great Vault' }, { id: 'talents', label: 'Talents Check' }, { id: 'rotation', label: 'Rotation' }, { id: 'cooldowns', label: 'Cooldowns' }] }] },
   { id: 'mythic', label: 'Mythic+', kids: [{ id: 'mguild', label: 'Guild' }, { id: 'mplus', label: 'Teams' }] },
   { id: 'housing', label: 'Housing' },
   { id: 'requests', label: 'Requests' },
+  { id: 'addons', label: 'Addons' },
   { id: 'officer', label: 'Officer', off: true, kids: [{ id: 'approvals', label: 'Approvals' }, { id: 'upload', label: 'Upload Sims' }, { id: 'attendance', label: 'Attendance' },
     { id: 'performance', label: 'Performance' }, { id: 'stratnotes', label: 'Strat Notes' }, { id: 'lootaddon', label: 'Loot addon' }] }];
 const navPath = id => { const walk = (list, path) => { for (const n of list) { const p = path.concat(n); if (n.id === id) return p; if (n.kids) { const r = walk(n.kids, p); if (r) return r; } } return null; };
@@ -775,7 +776,7 @@ const nList = (a, n) => a.length <= n ? a.map(esc).join(', ') : a.slice(0, n).ma
 function talentsHtml() {
   const T = STATE.talents || { specs: [], checks: {} }, info = T.info;
   const kill = info && info.fromKill, prof = info && info.fromProfile;
-  const talDay = ms => new Date(ms).toLocaleDateString([], { month: 'short', day: 'numeric' }), talAt = T.specs.map(s => s.fetched).filter(Boolean).sort((a, b) => a - b);
+  const talDay = ms => new Date(ms).toLocaleDateString([], { month: 'short', day: 'numeric' }), talAt = talDates(STATE);
   const talOld = sp => sp.fetched && Date.now() - sp.fetched > 9 * 86400000 ? ` <small class="age-old">compared ${talDay(sp.fetched)}</small>` : '';
   $('tal-info').innerHTML = talAt.length ? `top builds from ${[...new Set([talDay(talAt[0]), talDay(talAt[talAt.length - 1])])].join(' to ')} &middot; ` +
     'top 15 US players per boss &middot; ' + (kill && !prof ? 'talents from each top kill' : kill ? `talents from ${kill} top kills, ${prof} current builds` : 'top players\' current builds') + ' &middot; each spec refreshes weekly' : '';
@@ -1714,10 +1715,13 @@ document.addEventListener('submit', e => {
 /* ------------------------------------------------------------------ how old each kind of data really is (last time new data was saved) */
 const ageDay = ms => { const d = new Date(ms), t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   return d.toDateString() === new Date().toDateString() ? 'today, ' + t : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ' + t; };
+// Talent dates of the specs our raiders play now (a spec nobody plays any more is not refreshed, so its old date says nothing)
+const talDates = s => { const used = {}; (s.roster || []).filter(p => p.raid).forEach(p => [p.main].concat(p.alts || []).forEach(c => { if (c && c.spec) used[c.spec + '|' + c.cls] = 1; }));
+  return ((s.talents || {}).specs || []).filter(x => used[x.spec + '|' + x.cls]).map(x => x.fetched).filter(Boolean).sort((a, b) => a - b); };
 function agesHtml(s) {
   const st = s.status; if (!st || !Object.keys(st).length) return '';
   const H = 3600000, D = 24 * H, now = Date.now(), ok = k => (st[k] || {}).ok || 0;
-  const tal = ((s.talents || {}).specs || []).map(x => x.fetched).filter(Boolean).sort((a, b) => a - b);
+  const tal = talDates(s);
   const rows = [['Characters, gear and keys', ok('characters'), 8 * H, 'characters'], ['Guild raid logs', ok('guildLogs'), 12 * H, 'guildLogs'], ['Raid parses', ok('parses') || Math.max(0, ...(s.roster || []).flatMap(p => [p.main].concat(p.alts || [])).map(c => (c.logs || {}).fetched || 0)), 30 * H, 'parses'],
     ['Rotation', ok('rotation') || (s.rotation || {}).fetched, 8 * D, 'rotation'], ['Cooldowns', ok('cooldowns') || (s.cooldowns || {}).fetched, 8 * D, 'cooldowns'], ['Talent builds (oldest spec)', tal[0], 9 * D, 'talents']]
     .filter(r => r[1] || st[r[3]]).map(r => ({ n: r[0], at: r[1], old: !r[1] || now - r[1] > r[2], note: (st[r[3]] || {}).state !== 'ok' ? (st[r[3]] || {}).note || '' : '' }));
