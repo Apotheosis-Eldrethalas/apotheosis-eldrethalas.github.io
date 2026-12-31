@@ -635,15 +635,19 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .hs-filters { display: inline-flex; gap: 6px; }
 
 /* Raid > Addons */
-.ad-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.ad-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 12px; }
 .ad-tile { display: flex; flex-direction: column; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 10px; background: rgba(6,11,8,.45); }
 .ad-tile.on { border-color: var(--g1); }
-.ad-tile-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; }
+.ad-tile-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ad-tile-top h3, .ad-tile-top .hint { white-space: nowrap; }
+.ad-tile-top .hint { font-size: 12px; }
 .ad-tile h3 { margin: 0; font-size: 18px; color: var(--g3); }
 .ad-tile p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; }
 .ad-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; }
 #ad-panel .rb-btn, .ad-tile .rb-btn { background: #102019; border-color: #2a4a37; color: #d5e8dc; font-family: inherit; cursor: pointer; }
 #ad-panel .rb-btn:hover, .ad-tile .rb-btn:hover { border-color: var(--g1); color: #fff; }
+.ad-tile .ad-read[aria-expanded="true"] { background: #d9a24a; border-color: #d9a24a; color: #1a1206; }
+.ad-tile .ad-read[aria-expanded="true"]:hover { background: #e8b865; border-color: #e8b865; color: #1a1206; }
 #ad-panel button:focus-visible, .ad-tile .rb-btn:focus-visible, #rs-racial:focus-visible { outline: 2px solid var(--g2); outline-offset: 2px; }
 .rs-key { font-size: 13px; line-height: 1.9; margin: 0 0 12px; }
 .rs-key span { font-weight: 700; margin-left: 10px; } .rs-key span:first-child { margin-left: 0; }

@@ -87,8 +87,8 @@ const ADDONS = [
   },
   {
     id: 'rotation', name: 'Rotation', zip: 'addons/Rotation.zip', version: '0.100.14', updated: '2026-12-30', slash: '/rot',
-    tagline: 'A rotation helper: what to press next, with targeting modes, cooldown holds, and its own priority engine for every spec.',
-    who: 'Anyone who wants a next-button helper',
+    tagline: 'A rotation helper: what to press next, with targeting modes, cooldown holds, and its own priority engine for every spec. Macros and setup for yours are in the read-me.',
+    who: 'All specs',
     images: [],
     sections: [
       ['Quick start', `<p>The only command is <code>/rot</code>.</p>
@@ -263,7 +263,7 @@ const ADDONS = [
   {
     id: 'bars', name: 'Bars', zip: 'addons/Bars.zip', version: '0.100.13', updated: '2026-12-30', slash: '/bars',
     tagline: "Fades Blizzard's action bars, bags, micro menu and more until you mouse over them.",
-    who: 'Anyone who wants a cleaner screen',
+    who: 'A cleaner screen',
     images: [],
     sections: [
       ['Quick start', `<ul>
@@ -315,7 +315,7 @@ const ADDONS = [
   {
     id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.98.1', updated: '2026-12-31', slash: '/timeline',
     tagline: "Blizzard's boss timeline, easier to read: what's coming, when, and a big warning for the next ability.",
-    who: 'Anyone who raids or runs dungeons, tanks most of all',
+    who: 'Raids and dungeons, tanks most of all',
     images: [],
     sections: [
       ['Quick start', `<ul>
@@ -369,7 +369,7 @@ const ADDONS = [
   {
     id: 'meters', name: 'Damage Meters', zip: 'addons/DamageMeters.zip', version: '0.98.1', updated: '2026-12-31', slash: '/meters',
     tagline: 'One meter window: a row per player, with columns for damage, healing, deaths, threat, interrupts and more.',
-    who: 'Anyone who wants everything in one meter',
+    who: 'Everything in one meter',
     images: [],
     sections: [
       ['Quick start', `<ul>
@@ -450,7 +450,7 @@ const ADDONS = [
     ],
   },
 ];
-let adOpen = 'rolls';
+let adOpen = '';                      // which read-me is open (none to start with)
 let adSpec = '';                       // the class / spec picked under Rotation
 const adRacial = store('apoAddonRacial', {});   // { r: 'Blood Fury' }
 
@@ -460,9 +460,9 @@ function addonsRender() {
   const tile = a => `<div class="ad-tile${adOpen === a.id ? ' on' : ''}">
     <div class="ad-tile-top"><h3>${esc(a.name)}</h3><span class="hint">v${a.version} &middot; updated ${a.updated}</span></div>
     <p>${a.tagline}</p>
-    <p class="hint">For: ${esc(a.who)}</p>
+    <p class="hint ad-who">For: ${esc(a.who)}</p>
     <div class="ad-actions">
-      <button type="button" class="rb-btn big ad-read" data-ad="${a.id}" aria-expanded="${adOpen === a.id}" aria-controls="ad-panel">${adOpen === a.id ? 'Close read-me' : a.id === 'rotation' ? 'Read-me &amp; spec setup' : 'Read-me'}</button>
+      <button type="button" class="rb-btn big ad-read" data-ad="${a.id}" aria-expanded="${adOpen === a.id}" aria-controls="ad-panel">${adOpen === a.id ? 'Close read-me' : 'Read-me'}</button>
       <a class="rb-btn big" href="${a.zip}?d=${a.updated}${a.build ? '-' + a.build : ''}" download="${esc(a.name)}.zip">&#11015; Download</a>
     </div></div>`;
   const a = ADDONS.find(x => x.id === adOpen);
