@@ -684,5 +684,17 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .ad-shots figure { margin: 0; }
 .ad-shots img { width: 100%; border-radius: 8px; border: 1px solid #333; display: block; }
 .ad-shots figcaption { margin-top: 4px; font-size: 12px; }
+.ad-inline { margin: 10px 0 0; }
+.ad-inline img { width: 100%; max-width: 920px; height: auto; border-radius: 8px; border: 1px solid #333; display: block; }
+.ad-inline figcaption { margin-top: 4px; font-size: 12px; }
+@media (max-width: 700px) {
+  .ad-inline.ad-wide { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ad-inline.ad-wide img { width: 640px; max-width: none; }
+}
+.ad-opt { margin: 8px 0 0; border: 1px solid var(--line-2); border-radius: 8px; background: rgba(6,11,8,.35); }
+.ad-opt summary { cursor: pointer; padding: 8px 12px; font-weight: 650; color: var(--g3, #e6c36a); }
+.ad-opt ul { margin: 0; padding: 0 12px 10px 32px; }
+.ad-opt .ad-inline { padding: 0 12px 10px; }
+.rs-box .ad-opt, .rs-box ul { margin-top: 6px; }
 .ad-cmds { border-collapse: collapse; font-size: 13.5px; width: auto !important; }
 .ad-cmds td { padding: 3px 14px 3px 0; vertical-align: top; }
