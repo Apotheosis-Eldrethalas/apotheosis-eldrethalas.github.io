@@ -157,7 +157,7 @@ const ADDONS = [
         <li>The finisher glows when you're at full combo points.</li>
         <li>The first small icon beside the helper is targeting: Auto, Single target, or Priority target. Left-click cycles them. The second one holds or releases cooldowns. If the helper is already holding them by itself, left-click lets them go for this pull. On Ula'tek that release lasts only until the current burn window ends. Right-click either icon to open options.</li>
       </ul>
-      <figure class="ad-inline"><a href="addons/img/rotation-helper.png?v=6" target="_blank" rel="noopener"><img src="addons/img/rotation-helper.png?v=6" alt="Illustration of the Rotation helper" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
+      <figure class="ad-inline"><a href="addons/img/rotation-helper.png?v=7" target="_blank" rel="noopener"><img src="addons/img/rotation-helper.png?v=7" alt="Illustration of the Rotation helper" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
       ['Commands and keys', `<table class="ad-cmds">
         <tr><td><code>/rot</code></td><td>what it suggests, and why</td></tr>
         <tr><td><code>/rot options</code></td><td>opens the tabbed settings window, even in combat (also Esc &rarr; Options &rarr; AddOns &rarr; Rotation)</td></tr>
@@ -220,7 +220,7 @@ const ADDONS = [
 
       <h4>Display</h4>
 
-      <figure class="ad-inline ad-wide"><a href="addons/img/rotation-options-2-display.png?v=0.100.14b" target="_blank" rel="noopener"><img src="addons/img/rotation-options-2-display.png?v=0.100.14b" alt="Illustration of the Display tab in the Rotation settings window" loading="lazy"></a><figcaption class="hint">Illustration of the settings window, drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
+      <figure class="ad-inline ad-wide"><a href="addons/img/rotation-options-2-display.png?v=0.100.18" target="_blank" rel="noopener"><img src="addons/img/rotation-options-2-display.png?v=0.100.18" alt="Illustration of the Display tab in the Rotation settings window" loading="lazy"></a><figcaption class="hint">Illustration of the settings window, drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>
 
       <ul><li><b>Placement:</b> <b>Where it sits</b> and, for the center placement, its height. Default: Center stack when that exists, otherwise wherever you drag it.</li>
       <li><b>Position and scale:</b> unlock or lock the helper, reset its position, and change the overall scale (default 100%).</li>
