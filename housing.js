@@ -13,13 +13,13 @@ const HS_AREAS = { 'Brumewood Hollow': [0, 2, 6, 8, 10, 15, 17, 18, 20, 21, 33, 
   'Small Aerie': [11, 16, 46, 47, 48, 49, 51, 53, 54], 'Stoneveil Ridge': [3, 22, 23, 31, 32], 'The Outer Banks': [4, 12, 19, 24, 25, 28, 29, 40, 43, 50, 52] };
 const HS_AREA = {}; Object.keys(HS_AREAS).forEach(a => HS_AREAS[a].forEach(n => { HS_AREA[n] = a; }));
 const HS_MAP = 'housing-map.svg?v=1', HS_ZOOMS = [1, 1.5, 2.2, 3.2];
-let hsArea = '', hsNames = false, hsZoom = window.innerWidth < 640 ? 2.2 : 1, hsScroll = null;
+let hsArea = '', hsNames = false, hsZoom = 1, hsScroll = null;
 /* Zoom around the middle of what is on screen (or around a point of the window) */
 function hsZoomTo(z, px, py) {
   const box = document.getElementById('hs-scroll'), map = document.getElementById('hs-map'); if (!box || !map) return;
   z = Math.max(1, Math.min(4, z)); const r = box.getBoundingClientRect(), dx = px == null ? box.clientWidth / 2 : px - r.left, dy = py == null ? box.clientHeight / 2 : py - r.top;
   const fx = (box.scrollLeft + dx) / map.offsetWidth, fy = (box.scrollTop + dy) / map.offsetHeight;
-  hsZoom = z; map.style.width = z * 100 + '%';
+  hsZoom = z; map.style.width = z * 100 + '%'; map.classList.toggle('far', z < 1.4);
   box.scrollLeft = fx * map.offsetWidth - dx; box.scrollTop = fy * map.offsetHeight - dy;
   hsZoomBtns();
 }
@@ -82,8 +82,8 @@ function hsWaitHtml(off) {
   const cell = (c, i) => { const n = c.c[i]; if (n == null) return '<td class="hint">-</td>'; const p = hsFind(n), free = p && p.status === 'Free';
     return `<td><a href="#housing" data-hsgo="${esc(n)}"${free ? '' : ' class="hs-gone" title="Taken"'}>${esc(n)}</a>${off && free ? ` <button type="button" class="toggle-btn" data-hsassign="${esc(n)}" data-who="${esc(hsFull(c))}">Assign</button>` : ''}</td>`; };
   return `<div class="card" id="hs-wait"><div class="card-head"><h2>Waiting for a plot</h2><span class="hint">${w.length} member${w.length === 1 ? '' : 's'}</span></div>
-    <div class="table-wrap"><table class="logs-table hs-table"><thead><tr><th>Character</th><th>1st</th><th>2nd</th><th>3rd</th><th>Note</th><th>Since</th>${off ? '<th></th>' : ''}</tr></thead><tbody>${w.map(c =>
-      `<tr><td>${hsWho(c)}${c.player && c.player.toLowerCase() !== c.name.toLowerCase() ? ` <span class="hint">(${esc(c.player)})</span>` : ''}</td>${[0, 1, 2].map(i => cell(c, i)).join('')}<td class="hint">${esc(c.note)}</td><td class="hint">${esc(c.at)}</td>
+    <div class="table-wrap"><table class="logs-table hs-table"><thead><tr><th>Character</th><th>1st</th><th>2nd</th><th>3rd</th><th class="hs-x">Note</th><th class="hs-x">Since</th>${off ? '<th></th>' : ''}</tr></thead><tbody>${w.map(c =>
+      `<tr><td>${hsWho(c)}${c.player && c.player.toLowerCase() !== c.name.toLowerCase() ? ` <span class="hint">(${esc(c.player)})</span>` : ''}</td>${[0, 1, 2].map(i => cell(c, i)).join('')}<td class="hint hs-x">${esc(c.note)}</td><td class="hint hs-x">${esc(c.at)}</td>
        ${off ? `<td class="hs-btns"><button type="button" class="toggle-btn" data-hscode="${esc(hsFull(c))}">New code</button><button type="button" class="toggle-btn danger" data-hsdrop="${esc(hsFull(c))}">Remove</button></td>` : ''}</tr>`).join('')}</tbody></table></div></div>`;
 }
 /* Public posts: no officer key */
@@ -121,13 +121,13 @@ function housingRender() {
     ? `<div class="hs-bar"><button type="button" class="toggle-btn" data-hszoom="out" aria-label="Zoom out">&minus;</button><button type="button" class="toggle-btn" data-hszoom="in" aria-label="Zoom in">+</button>
          <button type="button" class="toggle-btn${hsNames ? ' on' : ''}" data-hsnames="1" aria-pressed="${hsNames}">Names</button>
          <label class="hs-area-l">Area <select id="hs-area"><option value="">All areas</option>${Object.keys(HS_AREAS).map(a => `<option${a === hsArea ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label></div>
-       <div class="hs-scroll" id="hs-scroll"><div class="hs-map${hsEdit ? ' editing' : ''}" id="hs-map" style="width:${hsZoom * 100}%"><img src="${esc(mapSrc)}" alt="Neighborhood map" draggable="false">${plots.map(pin).join('')}</div></div>
+       <div class="hs-scroll" id="hs-scroll"><div class="hs-map${hsEdit ? ' editing' : ''}${hsZoom < 1.4 ? ' far' : ''}" id="hs-map" style="width:${hsZoom * 100}%"><img src="${esc(mapSrc)}" alt="Neighborhood map" draggable="false">${plots.map(pin).join('')}</div></div>
        ${hsEdit ? `<p class="hint hs-edit-hint">${hsMove ? `Click the map where plot <b>${esc(hsMove)}</b> should go. <a href="#housing" data-hsmovecancel="1">Cancel</a>` : `Edit mode: click the map to add plot <b>${esc(hsNextVal())}</b>; click a pin to pick it.`}</p>` : ''}`
     : `<div class="hs-nomap"><p>No neighborhood map yet.</p><p class="hint">${off ? 'Take a screenshot of the neighborhood map in game (Housing Dashboard → your neighborhood), then upload it below.' : 'An officer will add the map soon.'}</p></div>`;
 
   // Right-hand panel: the picked plot
   let panel;
-  if (!sel) panel = `<div class="hs-panel"><h3>Pick a plot</h3><p class="hint">Tap a numbered pin on the map${plots.length ? ' or a row in the list below' : ''}.</p>
+  if (!sel) panel = `<div class="hs-panel"><h3>Pick a plot</h3><p class="hint">Tap a numbered pin on the map (on a phone, pinch or press + to zoom in)${plots.length ? ' or a row in the list below' : ''}.</p>
       <div class="hs-legend"><span class="hs-dot free"></span> Free <span class="hs-dot res"></span> Reserved <span class="hs-dot home"></span> Moved in</div>
       <p class="hint" style="margin:8px 0 0">A small number on a free plot shows how many members want it.</p></div>`;
   else {
@@ -170,8 +170,8 @@ function housingRender() {
       <div class="hs-wrap"><div class="hs-left">${mapHtml}</div>${panel}</div></div>
     ${hsMineHtml()}${hsWaitHtml(off)}
     <div class="card"><div class="card-head"><h2>${hsArea ? esc(hsArea) : 'All plots'}</h2><span class="hs-filters">${[['all', 'All'], ['Free', 'Free'], ['Reserved', 'Reserved'], ['Moved in', 'Moved in']].map(([k, l]) => `<button type="button" class="chip${hsFilter === k ? ' on' : ''}" data-hsfilter="${k}">${l}</button>`).join('')}</span></div>
-      ${list.length ? `<div class="table-wrap"><table class="logs-table hs-table"><thead><tr><th>Plot</th><th>Area</th><th>Status</th><th>Character</th><th>Player</th><th>Note</th><th>Since</th></tr></thead><tbody>${list.map(p => `<tr data-hsrow="${esc(p.n)}"${String(p.n) === String(hsSel) ? ' class="sel"' : ''}>
-        <td><b>${esc(p.n)}</b></td><td class="hint">${esc(HS_AREA[p.n] || '')}</td><td><span class="hs-pill ${HS_STATUS[p.status]}">${esc(p.status)}</span></td><td>${hsWho(p) || '<span class="hint">-</span>'}</td><td>${esc(p.player || '')}</td><td class="hint">${esc(p.note)}</td><td class="hint">${p.status === 'Free' ? '' : esc(p.at)}</td></tr>`).join('')}</tbody></table></div>`
+      ${list.length ? `<div class="table-wrap"><table class="logs-table hs-table"><thead><tr><th>Plot</th><th class="hs-x">Area</th><th>Status</th><th>Character</th><th class="hs-x">Player</th><th class="hs-x">Note</th><th class="hs-x">Since</th></tr></thead><tbody>${list.map(p => `<tr data-hsrow="${esc(p.n)}"${String(p.n) === String(hsSel) ? ' class="sel"' : ''}>
+        <td><b>${esc(p.n)}</b></td><td class="hint hs-x">${esc(HS_AREA[p.n] || '')}</td><td><span class="hs-pill ${HS_STATUS[p.status]}">${esc(p.status)}</span></td><td>${hsWho(p) || '<span class="hint">-</span>'}</td><td class="hs-x">${esc(p.player || '')}</td><td class="hint hs-x">${esc(p.note)}</td><td class="hint hs-x">${p.status === 'Free' ? '' : esc(p.at)}</td></tr>`).join('')}</tbody></table></div>`
         : `<p class="empty">${plots.length ? 'No plots here.' : 'No plots on the map yet.'}</p>`}
       ${plots.length && homeless.length ? `<p class="hint" style="margin:10px 0 0"><b>Raid team without a plot (${homeless.length}):</b> ${homeless.map(p => nameHtml(p.main)).join(' &middot; ')}</p>` : ''}</div>
     <datalist id="hs-members">${h.members.map(m => `<option value="${esc(m.n)}">`).join('')}</datalist>`;

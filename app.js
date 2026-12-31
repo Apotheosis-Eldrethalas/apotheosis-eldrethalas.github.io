@@ -1416,7 +1416,12 @@ function navRender(pendN) {
   // Phones: the tab rows scroll sideways, keep the open tab in view
   ['tabs', 'subtabs', 'subtabs2'].forEach(id => { const el = $(id), on = el.querySelector('.on'); if (!on || el.scrollWidth <= el.clientWidth) return;
     const a = on.getBoundingClientRect(), b = el.getBoundingClientRect(); if (a.left < b.left + 8 || a.right > b.right - 8) el.scrollLeft += a.left - b.left - (b.width - a.width) / 2; });
+  tabEdges();
 }
+// A fade on the side where a tab row has more to scroll to
+function tabEdges() { ['tabs', 'subtabs', 'subtabs2'].forEach(id => { const el = $(id); if (!el) return; const more = el.scrollWidth - el.clientWidth;
+  el.classList.toggle('more-r', more > 4 && el.scrollLeft < more - 4); el.classList.toggle('more-l', more > 4 && el.scrollLeft > 4); }); }
+['tabs', 'subtabs', 'subtabs2'].forEach(id => $(id).addEventListener('scroll', tabEdges, { passive: true })); window.addEventListener('resize', tabEdges);
 
 function render() {
   if (!STATE) return;

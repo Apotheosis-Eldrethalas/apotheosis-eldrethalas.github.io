@@ -227,7 +227,7 @@ function rotationRender() {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-rotopen]');
   if (t && !e.target.closest('a')) { const k = t.dataset.rotopen; rotOpen.has(k) ? rotOpen.delete(k) : rotOpen.add(k); rotationRender(); return; }
-  const ob = e.target.closest('[data-ropboss]'); if (ob) { const v = ob.dataset.ropboss, i = v.indexOf('|'); rotOpBoss[v.slice(0, i)] = v.slice(i + 1); rotationRender(); return; }
+  const ob = e.target.closest('[data-ropboss]'); if (ob) { const v = ob.dataset.ropboss, i = v.lastIndexOf('|'); rotOpBoss[v.slice(0, i)] = v.slice(i + 1); rotationRender(); return; }
   const r = e.target.closest('[data-rotrole]'); if (r) { rotRole = r.dataset.rotrole; rotationRender(); }
 });
 if (typeof STATE !== 'undefined' && STATE) rotationRender();
