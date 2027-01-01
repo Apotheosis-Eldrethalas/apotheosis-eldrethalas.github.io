@@ -71,7 +71,7 @@ function dgOnTab() {
 function dgEnsureLoaded() {
   if (DUNGEONS || dgLoading || dgErr) return;
   dgLoading = true;
-  fetch('dungeons.json?v=3', { cache: 'no-cache' }).then(r => r.json()).then(j => {
+  fetch('dungeons.json?v=4', { cache: 'no-cache' }).then(r => r.json()).then(j => {
     DUNGEONS = j; dgLoading = false; dgFromHash();
     if (typeof render === 'function' && STATE) render(); else dungeonsRender();
   }).catch(e => { dgErr = e.message; dgLoading = false; dungeonsRender(); });
@@ -184,6 +184,7 @@ function dgBossesHtml(d) {
   if (!bosses.length) return `<div class="card"><div class="card-head"><h2>Bosses</h2></div><p class="empty">Boss notes coming.</p></div>`;
   const role = (title, items, cls) => items && items.length ? `<div class="sg-sec ${cls}"><h3>${title}</h3><ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
   return bosses.map((b, i) => {
+    const everyone = role('Everyone', b.everyone, 'everyone');
     const roles = [
       role(`${typeof roleIcon === 'function' ? roleIcon('Tank') : ''} Tanks`, b.tank, 'tank'),
       role(`${typeof roleIcon === 'function' ? roleIcon('Healer') : ''} Healers`, b.healer, 'healer'),
@@ -191,6 +192,7 @@ function dgBossesHtml(d) {
     ].filter(Boolean).join('');
     return `<div class="card dg-boss"><div class="card-head"><h2>${i + 1}. ${esc(b.name)}</h2></div>
     ${b.summary ? `<p class="lead">${esc(b.summary)}</p>` : ''}
+    ${everyone}
     ${roles ? `<div class="sg-roles">${roles}</div>` : ''}</div>`;
   }).join('');
 }
