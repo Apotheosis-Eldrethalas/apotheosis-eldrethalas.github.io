@@ -22,6 +22,13 @@ const DG_NEED_LABEL = {
 
 let WH = {}; try { WH = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { WH = {}; }
 Object.keys(WH).forEach(k => { if (!WH[k] || !WH[k].i) delete WH[k]; });
+function saveWhCache() {
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { stored = {}; }
+  Object.keys(stored).forEach(k => { if (stored[k] && stored[k].i && !(WH[k] && WH[k].i)) WH[k] = stored[k]; });
+  Object.keys(WH).forEach(k => { if (WH[k] && WH[k].i) stored[k] = WH[k]; });
+  try { localStorage.setItem('apoWH', JSON.stringify(stored)); } catch (e) { /* full */ }
+}
 const whQueue = [], whQueued = new Set(), whTries = {}; let whActive = 0, whTimer = 0;
 const abIcon = n => n ? 'https://wow.zamimg.com/images/wow/icons/large/' + n + '.jpg' : '';
 const spellIdOf = u => { const m = String(u || '').match(/spell=(\d+)/); return m ? m[1] : ''; };
@@ -39,7 +46,7 @@ function whPump() {
       whActive--; whQueued.delete(id);
       if (!WH[id] && (whTries[id] || 0) < 3) setTimeout(() => { whQueued.add(id); whQueue.push(id); whPump(); }, 1500 * (whTries[id] || 1));
       clearTimeout(whTimer);
-      whTimer = setTimeout(() => { try { localStorage.setItem('apoWH', JSON.stringify(WH)); } catch (e) { /* full */ } dgPaintIcons(); }, 300);
+      whTimer = setTimeout(() => { saveWhCache(); dgPaintIcons(); }, 300);
       whPump();
     });
   }
@@ -56,10 +63,19 @@ function dgPaintIcons() {
   });
 }
 
-fetch('dungeons.json?v=1', { cache: 'no-cache' }).then(r => r.json()).then(j => {
-  DUNGEONS = j; dgFromHash();
-  if (typeof render === 'function' && STATE) render(); else dungeonsRender();
-}).catch(e => { dgErr = e.message; dungeonsRender(); });
+let dgLoading = false;
+function dgOnTab() {
+  if (typeof tab === 'string') return tab === 'dungeons';
+  return ((location.hash || '').slice(1).split('/')[0] === 'dungeons');
+}
+function dgEnsureLoaded() {
+  if (DUNGEONS || dgLoading || dgErr) return;
+  dgLoading = true;
+  fetch('dungeons.json?v=2', { cache: 'no-cache' }).then(r => r.json()).then(j => {
+    DUNGEONS = j; dgLoading = false; dgFromHash();
+    if (typeof render === 'function' && STATE) render(); else dungeonsRender();
+  }).catch(e => { dgErr = e.message; dgLoading = false; dungeonsRender(); });
+}
 
 const dgSeasons = () => {
   const list = (DUNGEONS && DUNGEONS.seasons) || [];
@@ -118,8 +134,8 @@ function dgBadges(summary, tipMap) {
 }
 function dgCollectSpells(d) {
   const ids = [];
-  (d.interrupts || []).forEach(x => ids.push(spellIdOf(x.wowheadUrl)));
-  (d.dispels || []).forEach(x => ids.push(spellIdOf(x.wowheadUrl)));
+  dgSpellRows(d.interrupts).forEach(x => ids.push(spellIdOf(x.wowheadUrl)));
+  dgSpellRows(d.dispels).forEach(x => ids.push(spellIdOf(x.wowheadUrl)));
   return ids.filter(Boolean);
 }
 function dgSourcesHtml(d) {
@@ -128,16 +144,19 @@ function dgSourcesHtml(d) {
   return `<p class="sg-links">Sources: ${items.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || l.url.replace(/^https?:\/\/(www\.)?/, ''))}</a>`).join(' &middot; ')}</p>`;
 }
 
+const dgPlaceholderSpell = s => /^(see ptr note|cast \(see note\)|debuff \(see note\))$/i.test(String(s || '').trim());
+const dgSpellRows = rows => (rows || []).filter(x => !dgPlaceholderSpell(x.spell));
+const dgPtrNotes = d => [...(d.interrupts || []), ...(d.dispels || [])].filter(x => dgPlaceholderSpell(x.spell) && x.note);
 function dgInterruptsHtml(d) {
-  const rows = d.interrupts || [];
-  if (!rows.length) return `<div class="card"><div class="card-head"><h2>Must-interrupt</h2></div><p class="empty">No must-interrupt list for this dungeon yet.</p></div>`;
+  const rows = dgSpellRows(d.interrupts);
+  if (!rows.length) return `<div class="card"><div class="card-head"><h2>Must-interrupt</h2></div><p class="empty">No named interrupt list for this dungeon yet.</p></div>`;
   return `<div class="card"><div class="card-head"><h2>Must-interrupt</h2><span class="hint">hover a spell for the in-game text</span></div>
     <div class="table-wrap"><table class="logs-table dg-table"><thead><tr><th>Mob</th><th>Spell</th><th>Where</th><th>Note</th></tr></thead>
     <tbody>${rows.map(x => `<tr><td>${esc(x.mob || '')}</td><td>${dgSpell(x.spell, x.wowheadUrl)}</td><td>${esc(x.location || '')}</td><td>${esc(x.note || '')}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function dgDispelsHtml(d, ref) {
-  const rows = d.dispels || [];
-  if (!rows.length) return `<div class="card"><div class="card-head"><h2>Dispels</h2></div><p class="empty">No dispel list for this dungeon yet.</p></div>`;
+  const rows = dgSpellRows(d.dispels);
+  if (!rows.length) return `<div class="card"><div class="card-head"><h2>Dispels</h2></div><p class="empty">No named dispel list for this dungeon yet.</p></div>`;
   const groups = DG_DISPEL_ORDER.map(type => ({ type, items: rows.filter(x => x.type === type) })).filter(g => g.items.length);
   const extra = rows.filter(x => !DG_DISPEL_ORDER.includes(x.type));
   if (extra.length) groups.push({ type: extra[0].type || 'other', items: extra });
@@ -233,6 +252,7 @@ function dgDungeonHtml(cur) {
       <div class="sb-facts">${facts.map(([k, v]) => `<span><b>${esc(k)}</b> ${esc(v)}</span>`).join('')}</div>
       ${dgBadges(d.dispelSummary, ref)}</div></div>
     ${dgPtr(s) || d.status === 'ptr' ? `<div class="card st-ptr"><p><b>PTR / Season 3.</b> This guide may change before the season goes live.</p></div>` : ''}
+    ${dgPtrNotes(d).length ? `<div class="card"><div class="card-head"><h2>PTR notes</h2><span class="hint">may change</span></div><ul>${dgPtrNotes(d).map(x => `<li>${esc(x.note)}</li>`).join('')}</ul></div>` : ''}
     ${dgInterruptsHtml(d)}
     ${dgDispelsHtml(d, ref)}
     ${dgNeedsHtml(d)}
@@ -245,7 +265,8 @@ function dgDungeonHtml(cur) {
 
 function dungeonsRender() {
   const el = document.getElementById('tab-dungeons'); if (!el) return;
-  if (!DUNGEONS) { el.innerHTML = `<div class="card"><p class="empty">${dgErr ? 'Could not load the dungeon guides: ' + esc(dgErr) : 'Loading dungeon guides…'}</p></div>`; return; }
+  if (!dgOnTab()) return;
+  if (!DUNGEONS) { dgEnsureLoaded(); el.innerHTML = `<div class="card"><p class="empty">${dgErr ? 'Could not load the dungeon guides: ' + esc(dgErr) : 'Loading dungeon guides…'}</p></div>`; return; }
   dgFromHash();
   const cur = dgCurrent(); if (!cur) { el.innerHTML = '<div class="card"><p class="empty">No dungeon guides yet.</p></div>'; return; }
   const season = cur.s, ref = DUNGEONS.dispelClassReference || {};

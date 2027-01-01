@@ -17,6 +17,13 @@ function loadAbil() {
 // Icons + descriptions for boss spells come from Wowhead's public tooltip feed (Blizzard's API has none for boss spells), kept in this browser
 let WH = {}; try { WH = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { WH = {}; }
 Object.keys(WH).forEach(k => { if (!WH[k] || !WH[k].i) delete WH[k]; });            // drop blanks saved by the first version
+function saveWhCache() {
+  let stored = {};
+  try { stored = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { stored = {}; }
+  Object.keys(stored).forEach(k => { if (stored[k] && stored[k].i && !(WH[k] && WH[k].i)) WH[k] = stored[k]; });
+  Object.keys(WH).forEach(k => { if (WH[k] && WH[k].i) stored[k] = WH[k]; });
+  try { localStorage.setItem('apoWH', JSON.stringify(stored)); } catch (e) { /* full */ }
+}
 const whQueue = [], whQueued = new Set(), whTries = {}; let whActive = 0, whTimer = 0;
 const abIcon = n => n ? 'https://wow.zamimg.com/images/wow/icons/large/' + n + '.jpg' : '';  // Wowhead's icon server has the newest icons
 function whFill(list) {
@@ -33,7 +40,7 @@ function whPump() {
       whActive--; whQueued.delete(id);
       if (!WH[id] && (whTries[id] || 0) < 3) setTimeout(() => { whQueued.add(id); whQueue.push(id); whPump(); }, 1500 * (whTries[id] || 1));
       clearTimeout(whTimer);
-      whTimer = setTimeout(() => { try { localStorage.setItem('apoWH', JSON.stringify(WH)); } catch (e) { /* full */ } abRxBoss = ''; stratsRender(); }, 300);
+      whTimer = setTimeout(() => { saveWhCache(); abRxBoss = ''; stratsRender(); }, 300);
       whPump();
     });
   }
@@ -63,7 +70,7 @@ function abilLink(b, html) {
 // Newest season first. Coming Soon seasons stay listed, but the tab still opens on the newest live season.
 const seasonNum = s => { const m = (String(s.id || '') + ' ' + String(s.name || '')).match(/\d+/); return m ? Number(m[0]) : 0; };
 const seasonComingSoon = s => !!(s && s.comingSoon);
-fetch('strats.json?v=9', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
+fetch('strats.json?v=10', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
   .catch(e => { stratErr = e.message; stratsRender(); });
 
 const stratAll = () => (STRATS ? STRATS.seasons : []).flatMap(s => s.raids.flatMap(r => r.bosses.map(b => ({ s, r, b }))));
@@ -267,7 +274,7 @@ function stratBossHtml(cur) {
       ${list(`${roleIcon('Healer')} Healers <span class="hint">cooldowns &amp; dispels</span>`, b.healer, 'healer')}
       ${list(`${roleIcon('DPS')} Raid &amp; DPS <span class="hint">soaks, positioning, adds</span>`, b.raid, 'dps')}</div>` : ''}
     ${typeof cdRaidHtml === 'function' ? cdRaidHtml(b.name) : ''}
-    ${b.wipes && b.wipes.length ? `<div class="card wipes"><div class="card-head"><h2>&#9888; What wipes us</h2></div><ul>${b.wipes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${b.wipes && b.wipes.length ? `<div class="card wipes"><div class="card-head"><h2>&#9888; What wipes us</h2></div><ul>${b.wipes.map(gl).join('')}</ul></div>` : ''}
     ${ach}
     ${abilCard}
     ${b.status !== 'ready' ? `<div class="card"><p class="empty">${b.status === 'draft' ? 'This guide is a short draft.' : 'The full guide for this boss isn\'t written yet.'} ${((b.links || []).length || (b.sources || []).length) ? 'In the meantime, the guides below cover it.' : ''}</p></div>` : ''}
