@@ -499,6 +499,7 @@ ol.cliff li::before { content: counter(c); flex: none; width: 24px; height: 24px
 .sg-sec { background: var(--card, #1e1e1e); border: 1px solid #2e2e2e; border-radius: 12px; padding: 12px 16px; border-top: 3px solid #888; }
 .sg-sec h3 { margin-top: 2px; display: flex; align-items: center; gap: 6px; } .sg-sec h3 .hint { font-weight: 400; font-size: 12px; }
 .sg-sec.tank { border-top-color: #79c0ff; } .sg-sec.healer { border-top-color: #7ee787; } .sg-sec.dps { border-top-color: #ff7b72; }
+.sg-sec.everyone { border-top-color: #e3b341; }
 .wipes { border-top: 3px solid #f85149; }
 .sg-links { font-size: 13px; color: #999; }
 .sn-pick { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
@@ -756,6 +757,7 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .dg-need { margin: 0 0 14px; }
 .dg-need:last-child { margin-bottom: 0; }
 .dg-need h3, .dg-trash h3, .dg-wcl h3, .dg-kg h3, .dg-mdt h3 { font-size: 14px; margin: 0 0 8px; }
+.dg-boss .sg-sec.everyone { margin-bottom: 14px; }
 .dg-boss .sg-roles { margin-bottom: 0; }
 .dg-trash { margin: 0 0 12px; }
 .dg-trash:last-child { margin-bottom: 0; }
