@@ -766,9 +766,6 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
   .dg-embed iframe { height: 420px; }
   .dg-dung { padding: 8px 10px; }
 }
-@media (max-width: 420px) {
-  .dg-dungeons { grid-template-columns: 1fr; }
-}
 
 /* ---------- Phones: nothing wider than the screen ---------- */
 @media (max-width: 640px) {
