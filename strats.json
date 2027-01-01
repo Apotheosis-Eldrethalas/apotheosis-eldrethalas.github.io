@@ -4518,6 +4518,1678 @@
      ]
     }
    ]
+  },
+  {
+   "id": "s3",
+   "name": "Season 3",
+   "comingSoon": {
+    "title": "Season 3 Coming Soon",
+    "patch": "Midnight: Eclipse, patch 12.2",
+    "patchDate": "Likely February 16, 2027 (Americas), subject to change",
+    "raidOpens": "Week of February 23, 2027: Normal, Heroic, Mythic and Raid Finder Wing 1 (Wowhead overview, Dec 29, 2026)",
+    "note": "Guides are based on PTR testing (Dec 3–14, 2026) and may change before launch."
+   },
+   "raids": [
+    {
+     "id": "worldcore",
+     "name": "The Worldcore",
+     "location": "The Mantle Vault, Solace Point (/way #2587 36.1 14.6)",
+     "bosses": [
+      {
+       "id": "azhemoth",
+       "name": "Azhemoth",
+       "journal": "Azhemoth",
+       "status": "draft",
+       "order": 1,
+       "wing": "Thraegar's Breach",
+       "ptr": {
+        "tested": true,
+        "heroicTest": "Dec 3, 2026",
+        "mythicTest": "Dec 10, 2026",
+        "note": "PTR, may change"
+       },
+       "setup": "2 tanks · 4 healers · 14 DPS",
+       "lust": "On pull, or after he lands (Crumbled Azerite buff)",
+       "style": "Crystal aiming · air phase with adds",
+       "summary": "Stage one is about aiming: Azhemoth throws Azerite crystals at players, and each crystal keeps flying until it hits a wall or another crystal. At 100 energy he flies up, takes almost no damage and rains Azerite down while Unbound Azerite and Shardlings are dealt with on the ground.",
+       "cliff": [
+        "[D] Aim crystals at an empty wall, never through another crystal.",
+        "[D] Rupturing Spikes: drop Fractured Earth at the edge.",
+        "[T] Swap after every Bonecrumble Slam.",
+        "[T] Keep the Unbound Azerite more than 40 yards apart.",
+        "[THD] HC: Get all Unbound Azerite low together, and stay out of where he lands."
+       ],
+       "phases": [
+        {
+         "t": "Stage One: Crystalline Assault",
+         "items": [
+          "Crystalline Sling launches crystals at players. A crystal that hits a wall causes Crystalline Tremor: raid damage that is smaller the farther you are from the impact.",
+          "Two crystals hitting each other cause Crystalline Collision, a heavy raid hit. Never aim a crystal through another crystal or across the boss.",
+          "Crystalline Rebound pulls every crystal back to Azhemoth and shatters it: raid damage for each crystal still on the floor. Stay out of their path.",
+          "Rupturing Spikes marks players; after 6 seconds a spike erupts and leaves Fractured Earth (damage and 50% slow). Drop it at the edge.",
+          "Earthfracture Stomp damages everyone and leaves Fractured Earth under the boss, so the tank moves him a few steps after each stomp."
+         ]
+        },
+        {
+         "t": "Stage Two: Skybound Radiance",
+         "items": [
+          "At 100 energy he draws out Unbound Azerite and Azerite Shardlings, then flies up (Brilliant Ascent) with Aerial Aegis (takes 99% less damage) and rains Radiant Deluge orbs. Dodge the orbs.",
+          "Unbound Azerite within 40 yards of each other gain Amplified Resonance (+50% damage, -50% damage taken). Tanks hold them apart.",
+          "At 1% health an Unbound Azerite turns into a crust. Shattering Descent, his landing, breaks the crusts into Crumbled Azerite (+100% damage and healing, small burn). Don't stand where he lands: the impact stuns.",
+          "Azerite Shardlings fixate on one player. Kite them into area damage.",
+          "HC: Unbound Echoes: at 1% an Unbound Azerite's power goes to another one (+30% damage, stacks every 5 seconds), so get them all low together.",
+          "HC: Shardlings apply Jagged Fists, a stacking bleed."
+         ]
+        }
+       ],
+       "tank": [
+        "Bonecrumble Slam: heavy hit; the target takes 500% more damage from the next Bonecrumble Slam for 50 seconds. Swap after every slam.",
+        "Move him off the Fractured Earth left by Earthfracture Stomp.",
+        "Hold the Unbound Azerite apart in stage two."
+       ],
+       "healer": [
+        "Crystalline Tremor, Earthfracture Stomp and Crystalline Rebound are the raid hits.",
+        "A Crystalline Collision is the big one: raid cooldowns if it happens.",
+        "Stage two: Radiant Deluge hits and Shardling bleeds on Heroic."
+       ],
+       "raid": [
+        "Spread ranged so crystals can be aimed at empty walls.",
+        "Kill Shardlings on the way while kiting.",
+        "Use the Crumbled Azerite buff after he lands."
+       ],
+       "wipes": [
+        "Two crystals collide (Crystalline Collision).",
+        "Unbound Azerite left close together.",
+        "HC: One Unbound Azerite left at 1% while another keeps growing from Unbound Echoes."
+       ],
+       "diff": {
+        "normal": [
+         "No Unbound Echoes or Jagged Fists."
+        ],
+        "heroic": [
+         "Unbound Echoes: a dying Unbound Azerite empowers another.",
+         "Shardlings apply Jagged Fists (stacking bleed)."
+        ],
+        "mythic": [
+         "PTR, may change: Shattering Crystals drop Explosive Geodes; a geode's shield breaks only when Explode is interrupted, and each break splits it in two. Testers said one missed interrupt could wipe the raid."
+        ]
+       },
+       "spells": [
+        {
+         "n": "Crystalline Sling",
+         "id": 1308551,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308551"
+        },
+        {
+         "n": "Crystalline Tremor",
+         "id": 1308609,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308609"
+        },
+        {
+         "n": "Crystalline Collision",
+         "id": 1310229,
+         "u": "https://www.wowhead.com/ptr-2/spell=1310229"
+        },
+        {
+         "n": "Crystalline Rebound",
+         "id": 1308615,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308615"
+        },
+        {
+         "n": "Rupturing Spikes",
+         "id": 1310958,
+         "u": "https://www.wowhead.com/ptr-2/spell=1310958"
+        },
+        {
+         "n": "Fractured Earth",
+         "id": 1310268,
+         "u": "https://www.wowhead.com/ptr-2/spell=1310268"
+        },
+        {
+         "n": "Earthfracture Stomp",
+         "id": 1310265,
+         "u": "https://www.wowhead.com/ptr-2/spell=1310265"
+        },
+        {
+         "n": "Bonecrumble Slam",
+         "id": 1313406,
+         "u": "https://www.wowhead.com/ptr-2/spell=1313406"
+        },
+        {
+         "n": "Brilliant Ascent",
+         "id": 1311501,
+         "u": "https://www.wowhead.com/ptr-2/spell=1311501"
+        },
+        {
+         "n": "Aerial Aegis",
+         "id": 1311489,
+         "u": "https://www.wowhead.com/ptr-2/spell=1311489"
+        },
+        {
+         "n": "Radiant Deluge",
+         "id": 1311019,
+         "u": "https://www.wowhead.com/ptr-2/spell=1311019"
+        },
+        {
+         "n": "Amplified Resonance",
+         "id": 1309212,
+         "u": "https://www.wowhead.com/ptr-2/spell=1309212"
+        },
+        {
+         "n": "Unbound Echoes",
+         "id": 1329348,
+         "u": "https://www.wowhead.com/ptr-2/spell=1329348"
+        },
+        {
+         "n": "Jagged Fists",
+         "id": 1327918,
+         "u": "https://www.wowhead.com/ptr-2/spell=1327918"
+        },
+        {
+         "n": "Shattering Descent",
+         "id": 1311557,
+         "u": "https://www.wowhead.com/ptr-2/spell=1311557"
+        },
+        {
+         "n": "Crumbled Azerite",
+         "id": 1315453,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315453"
+        }
+       ],
+       "links": [
+        {
+         "t": "Wowhead: PTR dungeon journal (datamined)",
+         "u": "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106"
+        },
+        {
+         "t": "ConquestCapped tactics (PTR)",
+         "u": "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/"
+        },
+        {
+         "t": "GamingCy",
+         "u": "https://gamingcy.com/blog/the-worldcore-raid-guide"
+        }
+       ],
+       "hero": "On pull, or after he lands",
+       "sources": [
+        "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
+        "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
+        "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ]
+      },
+      {
+       "id": "kethrezar",
+       "name": "Keth'rezar, Oblivion's Grasp",
+       "journal": "Keth'rezar, Oblivion's Grasp",
+       "status": "draft",
+       "order": 2,
+       "wing": "Thraegar's Breach",
+       "ptr": {
+        "tested": true,
+        "heroicTest": "Dec 3, 2026",
+        "mythicTest": "Dec 10, 2026",
+        "note": "PTR, may change"
+       },
+       "setup": "2 tanks · 4–5 healers · soak rotation for orbs and cages",
+       "lust": "On pull, before the floor fills with Consuming Horror pools",
+       "style": "Void arena · orb soaks and cage soaks",
+       "summary": "The fight is inside a void arena. Orbs crawl toward the boss and must be soaked, groups get locked in a cage that the boss smashes on one side, and at 100 energy only players who have been Void-Tempered by a cage survive Phantasmal Wrath.",
+       "cliff": [
+        "[THD] Soak every Writhing Madness orb before it reaches the boss.",
+        "[THD] Cage: a group goes in with the tank, and someone stands where the fist lands.",
+        "[THD] Take cages in turns so everyone is Void-Tempered before Phantasmal Wrath.",
+        "[D] Aim Phantasmal Oblivion beams away from the raid, through other Echoes if you can.",
+        "[THD] Stay off the arena walls (Void Bound)."
+       ],
+       "phases": [
+        {
+         "t": "Stage One: Grasp of Oblivion",
+         "items": [
+          "Oblivion's Grasp traps the raid in the void arena; the boundaries give Void Bound (knockback, less speed, damage and healing).",
+          "Writhing Madness orbs move toward Keth'rezar. A soaked orb is a stacking DoT that cuts healing taken but gives speed. An orb that reaches him gives the debuff to the whole raid. Spread soaks so nobody takes several in a row.",
+          "When Writhing Madness ends it leaves a pool of Consuming Horror, bigger with more stacks. Drop pools along one wall.",
+          "Abyssal Domain slams the tank, splits the damage among everyone within 10 yards and traps them in a dark cage. Then Abyssal Crush hits one side of the cage: someone must stand where the fist lands, or everyone inside is stunned and damaged (Unchecked Anger).",
+          "Players who leave a cage are Void-Tempered: they resist Phantasmal Wrath but take more damage from the next cage slam.",
+          "At 100 energy Phantasmal Wrath knocks back and damages everyone without Void-Tempered and summons Phantasmal Echoes. Each Echo targets a player with Phantasmal Oblivion, a beam that also hits other Phantasms."
+         ]
+        },
+        {
+         "t": "Stage Two: End of Oblivion",
+         "items": [
+          "The cage slam turns into Abyssal Assault: the fist hits players with Oblivion's End (+200% damage from the next Assault for 15 seconds), so tanks swap on every slam.",
+          "Orbs keep coming, so keep the soak rotation going."
+         ]
+        }
+       ],
+       "tank": [
+        "Go into Abyssal Domain with a group so the slam is split.",
+        "Stage two: swap on Oblivion's End stacks."
+       ],
+       "healer": [
+        "Soakers of Writhing Madness take less healing.",
+        "Cage slams are split damage: the group inside needs healing.",
+        "Phantasmal Wrath hits anyone not Void-Tempered hard for 30 seconds."
+       ],
+       "raid": [
+        "Rotate who soaks orbs and who goes into cages.",
+        "HC: Consuming Horror pools last 10 minutes, so pool placement matters all fight."
+       ],
+       "wipes": [
+        "An orb reaches the boss.",
+        "Nobody stands where Abyssal Crush lands.",
+        "Players without Void-Tempered when Phantasmal Wrath goes out.",
+        "Middle of the room filled with pools."
+       ],
+       "diff": {
+        "normal": [
+         "Pools do not last as long."
+        ],
+        "heroic": [
+         "Consuming Horror pools last 10 minutes."
+        ],
+        "mythic": [
+         "PTR, may change: roaming Consuming Horrors, a second slam on the opposite side of the cage after every Abyssal Crush, and Phantasmal Echoes also in stage two."
+        ]
+       },
+       "spells": [
+        {
+         "n": "Oblivion's Grasp",
+         "id": 1317945,
+         "u": "https://www.wowhead.com/ptr-2/spell=1317945"
+        },
+        {
+         "n": "Void Bound",
+         "id": 1304906,
+         "u": "https://www.wowhead.com/ptr-2/spell=1304906"
+        },
+        {
+         "n": "Writhing Madness",
+         "id": 1305273,
+         "u": "https://www.wowhead.com/ptr-2/spell=1305273"
+        },
+        {
+         "n": "Consuming Horror",
+         "id": 1305304,
+         "u": "https://www.wowhead.com/ptr-2/spell=1305304"
+        },
+        {
+         "n": "Abyssal Domain",
+         "id": 1306631,
+         "u": "https://www.wowhead.com/ptr-2/spell=1306631"
+        },
+        {
+         "n": "Abyssal Crush",
+         "id": 1306935,
+         "u": "https://www.wowhead.com/ptr-2/spell=1306935"
+        },
+        {
+         "n": "Unchecked Anger",
+         "id": 1307546,
+         "u": "https://www.wowhead.com/ptr-2/spell=1307546"
+        },
+        {
+         "n": "Void-Tempered",
+         "id": 1310859,
+         "u": "https://www.wowhead.com/ptr-2/spell=1310859"
+        },
+        {
+         "n": "Phantasmal Wrath",
+         "id": 1310880,
+         "u": "https://www.wowhead.com/ptr-2/spell=1310880"
+        },
+        {
+         "n": "Phantasmal Echoes",
+         "id": 1308191,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308191"
+        },
+        {
+         "n": "Phantasmal Oblivion",
+         "id": 1308484,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308484"
+        },
+        {
+         "n": "Abyssal Assault",
+         "id": 1309589,
+         "u": "https://www.wowhead.com/ptr-2/spell=1309589"
+        },
+        {
+         "n": "Oblivion's End",
+         "id": 1315707,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315707"
+        }
+       ],
+       "links": [
+        {
+         "t": "Wowhead: PTR dungeon journal (datamined)",
+         "u": "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106"
+        },
+        {
+         "t": "ConquestCapped tactics (PTR)",
+         "u": "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/"
+        },
+        {
+         "t": "GamingCy",
+         "u": "https://gamingcy.com/blog/the-worldcore-raid-guide"
+        }
+       ],
+       "hero": "On pull",
+       "sources": [
+        "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
+        "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
+        "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ]
+      },
+      {
+       "id": "eccutus",
+       "name": "Forgewatcher Eccutus",
+       "journal": "Forgewatcher Eccutus",
+       "status": "draft",
+       "order": 3,
+       "wing": "Path of the Watcher",
+       "ptr": {
+        "tested": true,
+        "heroicTest": "Dec 3, 2026",
+        "mythicTest": "Dec 10, 2026",
+        "note": "PTR, may change"
+       },
+       "setup": "2 tanks · 4 healers · dispel plan for Targeting Signature",
+       "lust": "In the first Protocol: Forge Order, when he takes more damage",
+       "style": "Break matrices with his own weapons",
+       "summary": "Eccutus fills the room with Titanic Matrices, and each active one gives him armor. His own weapon attacks disarm matrices, so the raid aims those attacks at them before Lens Flare sweeps the room. At 100 energy he walks to the forge and takes much more damage.",
+       "cliff": [
+        "[H] Dispel Targeting Signature where the blade's line crosses a matrix.",
+        "[D] Marked by Constellating Arrow? Stand so its path crosses matrices.",
+        "[THD] Clear matrices out of the Lens Flare path before it sweeps.",
+        "[T] Point Hammer of Conviction at a matrix and swap on the debuff.",
+        "[D] During Protocol: Forge Order, soak Energy Beams to slow the forge (stacking damage)."
+       ],
+       "phases": [
+        {
+         "t": "Break the matrices",
+         "items": [
+          "Titanic Matrices cover the floor; each active one gives him Matrix Armor (stacking damage reduction).",
+          "Alignment Blade marks players with Targeting Signature. Dispelling it leaves a decoy where the player stood, and the blades fly to it in a line. Dispel players who stand so the line crosses a matrix.",
+          "Constellating Arrow bounces through all marked players. Marked players stand so the path crosses matrices.",
+          "Cynosure Staff hits points on the ground; bring the surges to matrices.",
+          "Lens Flare sweeps an arcane field through the room. Any matrix still in it is destroyed (Matrix Obliteration): raid damage plus a stacking DoT."
+         ]
+        },
+        {
+         "t": "Protocol: Forge Order",
+         "items": [
+          "At 100 energy he walks to the forge to craft a new weapon and takes much more damage. Heroic testers saw up to about 20 seconds of free damage while he walked.",
+          "Energy Beams cross the room and speed up the new weapon when they reach the forge. Standing in a beam slows the forge but gives stacking Arcane damage.",
+          "HC: Containment Field sweeps across the forge room, damaging and slowing players in it."
+         ]
+        }
+       ],
+       "tank": [
+        "Hammer of Conviction: frontal cone, +400% Physical damage taken for 30 seconds. Face it at a matrix and swap tanks."
+       ],
+       "healer": [
+        "Targeting Signature dispels are planned, not instant.",
+        "Energy Beam soakers take stacking Arcane damage.",
+        "Matrix Obliteration stacks hurt the whole raid."
+       ],
+       "raid": [
+        "Aim every weapon at matrices.",
+        "Burst during Protocol: Forge Order."
+       ],
+       "wipes": [
+        "Matrices left in the Lens Flare path.",
+        "Tank debuff from Hammer of Conviction not swapped."
+       ],
+       "diff": {
+        "normal": [
+         "No Containment Field."
+        ],
+        "heroic": [
+         "Containment Field sweeps the forge room (damage and 60% slow). The tactics guide says the journal lists no separate Heroic mechanics otherwise."
+        ],
+        "mythic": [
+         "PTR, may change: a broken matrix bursts into Stellar Shrapnel that flies out and returns; if nobody stands on the core when the shards come back, the matrix reforms."
+        ]
+       },
+       "spells": [
+        {
+         "n": "Titanic Matrices",
+         "id": 1323408,
+         "u": "https://www.wowhead.com/ptr-2/spell=1323408"
+        },
+        {
+         "n": "Alignment Blade",
+         "id": 1334330,
+         "u": "https://www.wowhead.com/ptr-2/spell=1334330"
+        },
+        {
+         "n": "Targeting Signature",
+         "id": 1321121,
+         "u": "https://www.wowhead.com/ptr-2/spell=1321121"
+        },
+        {
+         "n": "Constellating Arrow",
+         "id": 1321081,
+         "u": "https://www.wowhead.com/ptr-2/spell=1321081"
+        },
+        {
+         "n": "Cynosure Staff",
+         "id": 1326557,
+         "u": "https://www.wowhead.com/ptr-2/spell=1326557"
+        },
+        {
+         "n": "Lens Flare",
+         "id": 1319070,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319070"
+        },
+        {
+         "n": "Matrix Obliteration",
+         "id": 1319071,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319071"
+        },
+        {
+         "n": "Protocol: Forge Order",
+         "id": 1321646,
+         "u": "https://www.wowhead.com/ptr-2/spell=1321646"
+        },
+        {
+         "n": "Energy Beam",
+         "id": 1323845,
+         "u": "https://www.wowhead.com/ptr-2/spell=1323845"
+        },
+        {
+         "n": "Hammer of Conviction",
+         "id": 1319247,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319247"
+        },
+        {
+         "n": "Containment Field",
+         "id": 1319227,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319227"
+        },
+        {
+         "n": "Stellar Shrapnel",
+         "id": 1330931,
+         "u": "https://www.wowhead.com/ptr-2/spell=1330931"
+        }
+       ],
+       "links": [
+        {
+         "t": "Wowhead: PTR dungeon journal (datamined)",
+         "u": "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106"
+        },
+        {
+         "t": "ConquestCapped tactics (PTR)",
+         "u": "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/"
+        },
+        {
+         "t": "GamingCy",
+         "u": "https://gamingcy.com/blog/the-worldcore-raid-guide"
+        }
+       ],
+       "hero": "In the first Protocol: Forge Order",
+       "sources": [
+        "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
+        "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
+        "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ]
+      },
+      {
+       "id": "vixilath",
+       "name": "Vixilath",
+       "journal": "Vixilath",
+       "status": "draft",
+       "order": 4,
+       "wing": "Path of the Watcher",
+       "ptr": {
+        "tested": true,
+        "heroicTest": "Dec 3, 2026",
+        "mythicTest": "Dec 10, 2026",
+        "note": "PTR, may change"
+       },
+       "setup": "2 tanks · 4 healers · 2–4 fast players for the cannons (a rotation on Heroic)",
+       "lust": "In the first window after a Colossal Titanshell hits the boss",
+       "style": "Load and fire two Titanstrike Cannons",
+       "summary": "Vixilath guards the bridge to the Worldcore. The boss himself is simple: stay out of his beam and stack for soaks. The real fight is loading the two Titanstrike Cannons with munitions from caches on the bridge and firing the right shell.",
+       "cliff": [
+        "[D] Cannon Primed!: load it fast, Heat Vent burns the raid until it's loaded.",
+        "[D] Carrying munitions: don't get hit and don't touch an Umbral Formation.",
+        "[THD] Stay out of Omega Beam; use the Aegisguard dome.",
+        "[THD] Cosmic Collision: stack on the target.",
+        "[T] Swap on Voidclaw Slam."
+       ],
+       "phases": [
+        {
+         "t": "Loading the cannons",
+         "items": [
+          "When a cannon reaches 100 energy it gets Cannon Primed!, and Heat Vent burns the whole raid until munitions are loaded.",
+          "Caches on the bridge open and a player picks one of three munitions: Colossal Titanshell (hits the boss, +5% damage taken for 20 seconds), Aegisguard Canister (dome, -60% damage taken) or Realmbreaker Round (knocks everyone away and gives Destabilize; a destabilized player who runs into an Umbral Formation destroys it).",
+          "Munitions explode (Volatile Detonation) if the carrier is hit or touches an Umbral Formation. Carrying them also draws void adds, so others kill or stop those adds.",
+          "HC: Titanic Resistance: a player who uses a cannon or cache takes damage over time for 5 minutes and can't use titan devices again until it ends, so carriers rotate.",
+          "HC: Winged Horrors (Dark Force) and Voidbound Burrowers (Frantic Leap) can blow up carried munitions. The Aegisguard dome also protects enemies inside it, so keep the boss out."
+         ]
+        },
+        {
+         "t": "Boss mechanics",
+         "items": [
+          "Omega Beam at 100 energy hits everything in front of him and the whole raid with every blast. Stay out of the front.",
+          "Cosmic Collision drops a star on a player after 8 seconds; the damage is split among everyone within 10 yards. HC: it leaves Cosmic Miasma, a growing patch that is smaller when more players soak.",
+          "Unstable Energy ends in Void Eruption and leaves Umbral Formations that damage the raid until destroyed. Drop them away from the carriers' route.",
+          "Voidclaw Slam knocks the tank back and leaves a formation; the target takes 300% more from the next Voidclaw Slam for 22 seconds."
+         ]
+        }
+       ],
+       "tank": [
+        "Swap on Voidclaw Slam.",
+        "Keep the boss out of the Aegisguard dome on Heroic."
+       ],
+       "healer": [
+        "Heat Vent ticks until the cannon is loaded.",
+        "Omega Beam and Volatile Detonation are the big raid hits."
+       ],
+       "raid": [
+        "Assign cannon carriers and a backup rotation.",
+        "Protect carriers from adds.",
+        "Stack for Cosmic Collision."
+       ],
+       "wipes": [
+        "Cannon left unloaded while Heat Vent burns.",
+        "Carried munitions blown up.",
+        "Raid in front of Omega Beam."
+       ],
+       "diff": {
+        "normal": [
+         "No Titanic Resistance, so the same players can keep using the cannons."
+        ],
+        "heroic": [
+         "Titanic Resistance (5 minutes).",
+         "Cosmic Miasma pools.",
+         "Winged Horrors and Voidbound Burrowers can detonate munitions.",
+         "Aegisguard dome protects enemies too."
+        ],
+        "mythic": [
+         "PTR, may change: The Oracle joins with a Void Shell that only titan power can break; destroying an Umbral Formation sends a quake (Shuddering Tremor) through the raid."
+        ]
+       },
+       "spells": [
+        {
+         "n": "Cannon Primed!",
+         "id": 1308560,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308560"
+        },
+        {
+         "n": "Heat Vent",
+         "id": 1308563,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308563"
+        },
+        {
+         "n": "Colossal Titanshell",
+         "id": 1309014,
+         "u": "https://www.wowhead.com/ptr-2/spell=1309014"
+        },
+        {
+         "n": "Aegisguard Canister",
+         "id": 1308949,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308949"
+        },
+        {
+         "n": "Realmbreaker Round",
+         "id": 1309011,
+         "u": "https://www.wowhead.com/ptr-2/spell=1309011"
+        },
+        {
+         "n": "Destabilize",
+         "id": 1310059,
+         "u": "https://www.wowhead.com/ptr-2/spell=1310059"
+        },
+        {
+         "n": "Volatile Detonation",
+         "id": 1312103,
+         "u": "https://www.wowhead.com/ptr-2/spell=1312103"
+        },
+        {
+         "n": "Titanic Resistance",
+         "id": 1308923,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308923"
+        },
+        {
+         "n": "Omega Beam",
+         "id": 1308392,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308392"
+        },
+        {
+         "n": "Cosmic Collision",
+         "id": 1308158,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308158"
+        },
+        {
+         "n": "Cosmic Miasma",
+         "id": 1308363,
+         "u": "https://www.wowhead.com/ptr-2/spell=1308363"
+        },
+        {
+         "n": "Unstable Energy",
+         "id": 1307616,
+         "u": "https://www.wowhead.com/ptr-2/spell=1307616"
+        },
+        {
+         "n": "Void Eruption",
+         "id": 1307630,
+         "u": "https://www.wowhead.com/ptr-2/spell=1307630"
+        },
+        {
+         "n": "Umbral Formation",
+         "id": 1307583,
+         "u": "https://www.wowhead.com/ptr-2/spell=1307583"
+        },
+        {
+         "n": "Voidclaw Slam",
+         "id": 1307463,
+         "u": "https://www.wowhead.com/ptr-2/spell=1307463"
+        },
+        {
+         "n": "Dark Force",
+         "id": 1312407,
+         "u": "https://www.wowhead.com/ptr-2/spell=1312407"
+        },
+        {
+         "n": "Frantic Leap",
+         "id": 1312506,
+         "u": "https://www.wowhead.com/ptr-2/spell=1312506"
+        }
+       ],
+       "links": [
+        {
+         "t": "Wowhead: PTR dungeon journal (datamined)",
+         "u": "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106"
+        },
+        {
+         "t": "ConquestCapped tactics (PTR)",
+         "u": "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/"
+        },
+        {
+         "t": "GamingCy",
+         "u": "https://gamingcy.com/blog/the-worldcore-raid-guide"
+        }
+       ],
+       "hero": "After the first Colossal Titanshell",
+       "sources": [
+        "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
+        "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
+        "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ]
+      },
+      {
+       "id": "gemellus",
+       "name": "Gemellus Prime",
+       "journal": "Gemellus Prime",
+       "status": "draft",
+       "order": 5,
+       "wing": "Seat of the Architect (5 or 6, either order)",
+       "ptr": {
+        "tested": true,
+        "heroicTest": "Dec 4, 2026",
+        "mythicTest": "Dec 11, 2026",
+        "note": "PTR, may change"
+       },
+       "setup": "2 tanks · 4 healers · a positioning plan for every Proliferate",
+       "lust": "After the first shatter, when Gemellus takes more damage",
+       "style": "Positioning decides which adds spawn",
+       "summary": "At 100 energy Gemellus casts Proliferate and turns into a Constellation shaped by where the raid stands: groups make big stars, players alone make small stars. Killing the Constellation leaves a chosen debuff on the boss, so the raid plans the shape in advance.",
+       "cliff": [
+        "[THD] Proliferate: stand in the planned shape.",
+        "[D] Kill the spawn first: Shield of Many protects the Prime while they live.",
+        "[D] Cosmic Rip: marked players move away from the group; Null Zones at the edge.",
+        "[D] HC: Silent Oblivion: decide before the pull whether to interrupt (it splits the caster in two).",
+        "[T] Swap after a few Galactic Blast stacks; keep your back away from the edge."
+       ],
+       "phases": [
+        {
+         "t": "Choosing the Constellation",
+         "items": [
+          "Proliferate lasts 8 seconds, then erupts into a Constellation.",
+          "Two From One (two big groups): after the shatter, Cosmic Rip splits Gemellus every time it teleports.",
+          "Leader of the Swarm (one big group and many alone): Gravity Pulse grows stronger.",
+          "Cosmic Invaders (everyone alone): dispelling Astral Cinders causes Wrack, a healing absorb on the dispeller.",
+          "Every shatter makes Gemellus take 20% more damage and makes Candescent Stardust hit 10% harder. Pick the debuff the group handles best.",
+          "While spawn are alive, Shield of Many reduces the Prime's damage taken by 99% for 20 seconds."
+         ]
+        },
+        {
+         "t": "Between Constellations",
+         "items": [
+          "Galactic Blast knocks the tank back and adds damage and knockback to later blasts.",
+          "Cosmic Rip teleports to up to 3 players, damages everyone within 7 yards and leaves a Null Zone for 2 minutes.",
+          "Gravity Pulse pushes everyone away.",
+          "Astral Cinders and Psychic Sear hit random players and those around them, so ranged spread.",
+          "HC: Mercurial Gemellus casts Silent Oblivion, which silences the raid for 12 seconds. Interrupting it splits the caster in two, sharing its health."
+         ]
+        }
+       ],
+       "tank": [
+        "Galactic Blast stacks: swap after a few, back away from edges."
+       ],
+       "healer": [
+        "Candescent Stardust is steady raid damage and gets harder after each shatter.",
+        "Wrack absorbs healing on the dispeller if Cosmic Invaders was chosen."
+       ],
+       "raid": [
+        "Plan the shape for each Proliferate.",
+        "Spread for Astral Cinders and Psychic Sear.",
+        "Move against Gravity Pulse."
+       ],
+       "wipes": [
+        "Unplanned shape spawns the wrong adds.",
+        "Spawn left alive while the Prime is shielded.",
+        "Null Zones covering the room."
+       ],
+       "diff": {
+        "normal": [
+         "No Silent Oblivion."
+        ],
+        "heroic": [
+         "Mercurial Gemellus casts Silent Oblivion; interrupting splits the caster in two."
+        ],
+        "mythic": [
+         "PTR, may change: Hunger: Mote and Hunger: Star kill marked players who are not forming a small or large star when it ends."
+        ]
+       },
+       "spells": [
+        {
+         "n": "Proliferate",
+         "id": 1318509,
+         "u": "https://www.wowhead.com/ptr-2/spell=1318509"
+        },
+        {
+         "n": "Constellation: Two From One",
+         "id": 1315695,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315695"
+        },
+        {
+         "n": "Constellation: Leader of the Swarm",
+         "id": 1315697,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315697"
+        },
+        {
+         "n": "Constellation: Cosmic Invaders",
+         "id": 1315698,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315698"
+        },
+        {
+         "n": "Shatter: Two From One",
+         "id": 1319409,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319409"
+        },
+        {
+         "n": "Shatter: Leader of the Swarm",
+         "id": 1319414,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319414"
+        },
+        {
+         "n": "Shatter: Cosmic Invaders",
+         "id": 1319416,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319416"
+        },
+        {
+         "n": "Shield of Many",
+         "id": 1319548,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319548"
+        },
+        {
+         "n": "Galactic Blast",
+         "id": 1315806,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315806"
+        },
+        {
+         "n": "Cosmic Rip",
+         "id": 1318359,
+         "u": "https://www.wowhead.com/ptr-2/spell=1318359"
+        },
+        {
+         "n": "Null Zone",
+         "id": 1318429,
+         "u": "https://www.wowhead.com/ptr-2/spell=1318429"
+        },
+        {
+         "n": "Gravity Pulse",
+         "id": 1318160,
+         "u": "https://www.wowhead.com/ptr-2/spell=1318160"
+        },
+        {
+         "n": "Astral Cinders",
+         "id": 1315895,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315895"
+        },
+        {
+         "n": "Psychic Sear",
+         "id": 1315869,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315869"
+        },
+        {
+         "n": "Wrack",
+         "id": 1322960,
+         "u": "https://www.wowhead.com/ptr-2/spell=1322960"
+        },
+        {
+         "n": "Silent Oblivion",
+         "id": 1325658,
+         "u": "https://www.wowhead.com/ptr-2/spell=1325658"
+        },
+        {
+         "n": "Candescent Stardust",
+         "id": 1325963,
+         "u": "https://www.wowhead.com/ptr-2/spell=1325963"
+        }
+       ],
+       "links": [
+        {
+         "t": "Wowhead: PTR dungeon journal (datamined)",
+         "u": "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106"
+        },
+        {
+         "t": "ConquestCapped tactics (PTR)",
+         "u": "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/"
+        },
+        {
+         "t": "GamingCy",
+         "u": "https://gamingcy.com/blog/the-worldcore-raid-guide"
+        }
+       ],
+       "hero": "After the first shatter",
+       "sources": [
+        "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
+        "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
+        "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ]
+      },
+      {
+       "id": "oracle",
+       "name": "The Oracle",
+       "journal": "The Oracle",
+       "status": "draft",
+       "order": 6,
+       "wing": "Seat of the Architect (5 or 6, either order)",
+       "ptr": {
+        "tested": true,
+        "heroicTest": "Dec 4, 2026",
+        "mythicTest": "Dec 11, 2026 (cut short by bugs)",
+        "note": "PTR, may change"
+       },
+       "setup": "2 tanks · 4 healers · assigned rift soakers and interrupters",
+       "lust": "In stage two, when all damage goes into the boss",
+       "style": "Rift soaks, interrupts, two add phases",
+       "summary": "The Oracle opens rifts that grow into black holes unless someone stands in them, and calls adds that must be interrupted or kited. At 100 energy Calamity Foretold brings void-corrupted versions of Turalyon and Arator, then a final stage with frontals and split-damage strikes.",
+       "cliff": [
+        "[THD] Every rift needs a soaker, or it becomes a Black Hole.",
+        "[D] Devour Soul: only the target can interrupt it. Don't break them all at once.",
+        "[T] Someone always in melee, or Annihilation Pulse hits the raid.",
+        "[THD] Stage two: stay out of Desolation Beam in front of him.",
+        "[THD] Mindshatter Assault: stack on the marked player, then leave the Void Mist."
+       ],
+       "phases": [
+        {
+         "t": "Stage One: Rift Expanse",
+         "items": [
+          "Riftshred opens rifts that grow. Standing in one damages you but shrinks it; a rift nobody soaks becomes a Black Hole.",
+          "Devouring Phantasms channel Devour Soul on a player, and only the target can interrupt it. Breaking it causes Phantasmal Burst (stacks on Heroic and Mythic).",
+          "Ravenous Shades fixate on a player and try to Consume them. Kite, stun or slow them.",
+          "Dark Discharge hits the tank and everyone within 12 yards and leaves Dark Remnants (+500% Dark Discharge damage, stacks). Swap tanks and stand away from the raid.",
+          "The Oracle must always have someone in melee range, or Annihilation Pulse damages the whole raid."
+         ]
+        },
+        {
+         "t": "Future Sight: Turalyon and Arator",
+         "items": [
+          "Each Calamity Foretold brings one corrupted hero. At 100 energy they cast Future Materialized and drain the raid, so kill them before that.",
+          "Turalyon: Atonement Strike hits in front of him; only the tank should be in front. Interrupt the Lightforged Battlemage's Blinding Light, and spread for the Fervid Warrior's leaps.",
+          "HC: Turalyon throws Light's Hammer, which heals him and his allies while players stand in it. Leave it fast.",
+          "Arator: Hymn of the Forgotten hits the raid, and Waves of Agony go out from him. Stop the Loneliness Manifest before it reaches Arator, or Spirit Convergence damages and stuns the raid."
+         ]
+        },
+        {
+         "t": "Stage Two: Desolation Strikes",
+         "items": [
+          "Desolation Beam blasts in front of him. On the Heroic test it had no boss mod warning, so keep everyone except the tank out of his front.",
+          "Mindshatter Assault: after 6 seconds the marked player erupts; damage is split among everyone within 8 yards, and everyone outside is disoriented (Shattered Mind). It leaves Void Mist, which damages and silences."
+         ]
+        }
+       ],
+       "tank": [
+        "Dark Discharge: swap on Dark Remnants and stand away from the raid.",
+        "Keep melee range on The Oracle.",
+        "Face Turalyon away from the raid."
+       ],
+       "healer": [
+        "Rift soakers take steady damage.",
+        "Phantasmal Burst stacks.",
+        "Mindshatter Assault split damage."
+       ],
+       "raid": [
+        "Assign rift soakers.",
+        "Interrupt Blinding Light.",
+        "Kill Loneliness Manifest adds before they reach Arator."
+       ],
+       "wipes": [
+        "A rift becomes a Black Hole.",
+        "Nobody in melee range.",
+        "Future Materialized goes off.",
+        "Standing in Desolation Beam."
+       ],
+       "diff": {
+        "normal": [
+         "No Light's Hammer; Phantasmal Burst doesn't stack."
+        ],
+        "heroic": [
+         "Turalyon throws Light's Hammer.",
+         "Phantasmal Burst stacks."
+        ],
+        "mythic": [
+         "PTR, may change: Ravenous Shades that touch a rift become Rift-Charged; Umbral Collapse dispel; Lightforged Construct; Fire of Resentment; Loneliness Manifest stuns on touch. The Mythic test was cut short by bugs."
+        ]
+       },
+       "spells": [
+        {
+         "n": "Riftshred",
+         "id": 1318075,
+         "u": "https://www.wowhead.com/ptr-2/spell=1318075"
+        },
+        {
+         "n": "Void Rift",
+         "id": 1317842,
+         "u": "https://www.wowhead.com/ptr-2/spell=1317842"
+        },
+        {
+         "n": "Black Hole",
+         "id": 1318111,
+         "u": "https://www.wowhead.com/ptr-2/spell=1318111"
+        },
+        {
+         "n": "Devour Soul",
+         "id": 1317648,
+         "u": "https://www.wowhead.com/ptr-2/spell=1317648"
+        },
+        {
+         "n": "Phantasmal Burst",
+         "id": 1318040,
+         "u": "https://www.wowhead.com/ptr-2/spell=1318040"
+        },
+        {
+         "n": "Fixate",
+         "id": 1326654,
+         "u": "https://www.wowhead.com/ptr-2/spell=1326654"
+        },
+        {
+         "n": "Consume",
+         "id": 1326672,
+         "u": "https://www.wowhead.com/ptr-2/spell=1326672"
+        },
+        {
+         "n": "Dark Discharge",
+         "id": 1325608,
+         "u": "https://www.wowhead.com/ptr-2/spell=1325608"
+        },
+        {
+         "n": "Dark Remnants",
+         "id": 1322183,
+         "u": "https://www.wowhead.com/ptr-2/spell=1322183"
+        },
+        {
+         "n": "Calamity Foretold",
+         "id": 1322333,
+         "u": "https://www.wowhead.com/ptr-2/spell=1322333"
+        },
+        {
+         "n": "Annihilation Pulse",
+         "id": 1330744,
+         "u": "https://www.wowhead.com/ptr-2/spell=1330744"
+        },
+        {
+         "n": "Atonement Strike",
+         "id": 1319530,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319530"
+        },
+        {
+         "n": "Blinding Light",
+         "id": 1317550,
+         "u": "https://www.wowhead.com/ptr-2/spell=1317550"
+        },
+        {
+         "n": "Light's Hammer",
+         "id": 1317592,
+         "u": "https://www.wowhead.com/ptr-2/spell=1317592"
+        },
+        {
+         "n": "Future Materialized",
+         "id": 1322765,
+         "u": "https://www.wowhead.com/ptr-2/spell=1322765"
+        },
+        {
+         "n": "Hymn of the Forgotten",
+         "id": 1321215,
+         "u": "https://www.wowhead.com/ptr-2/spell=1321215"
+        },
+        {
+         "n": "Waves of Agony",
+         "id": 1320608,
+         "u": "https://www.wowhead.com/ptr-2/spell=1320608"
+        },
+        {
+         "n": "Spirit Convergence",
+         "id": 1321085,
+         "u": "https://www.wowhead.com/ptr-2/spell=1321085"
+        },
+        {
+         "n": "Desolation Beam",
+         "id": 1319578,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319578"
+        },
+        {
+         "n": "Mindshatter Assault",
+         "id": 1319370,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319370"
+        },
+        {
+         "n": "Shattered Mind",
+         "id": 1319387,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319387"
+        },
+        {
+         "n": "Void Mist",
+         "id": 1319410,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319410"
+        }
+       ],
+       "links": [
+        {
+         "t": "Wowhead: PTR dungeon journal (datamined)",
+         "u": "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106"
+        },
+        {
+         "t": "ConquestCapped tactics (PTR)",
+         "u": "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/"
+        },
+        {
+         "t": "GamingCy",
+         "u": "https://gamingcy.com/blog/the-worldcore-raid-guide"
+        }
+       ],
+       "hero": "In stage two",
+       "sources": [
+        "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
+        "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
+        "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ]
+      },
+      {
+       "id": "archaedas",
+       "name": "Echo of Archaedas",
+       "journal": "Echo of Archaedas",
+       "status": "draft",
+       "order": 7,
+       "wing": "Seat of the Architect",
+       "ptr": {
+        "tested": true,
+        "heroicTest": "Dec 4, 2026",
+        "mythicTest": "Dec 11, 2026",
+        "note": "PTR, may change"
+       },
+       "setup": "2 tanks · 4–5 healers · interrupters for the Containment Apparatuses",
+       "lust": "In stage two, when Totality and Eclipsed Verdict make it a race",
+       "style": "Moving with the eclipse · untangling beams",
+       "summary": "The Dark Eclipse spreads across the floor and damages anyone inside, but outside it the room hurts players too, and several mechanics work differently inside and outside. When the eclipse reaches the middle the boss fades and the raid stops a meltdown, then he returns for Totality.",
+       "cliff": [
+        "[THD] Lockdown Network: move until no beams cross.",
+        "[THD] Unauthorized Access? Go into the eclipse.",
+        "[T] Keep the Worldcore Warder away from the boss, and move it in and out of the eclipse.",
+        "[D] Interrupt Containment Apparatuses; inside the eclipse they lose most abilities.",
+        "[D] Meltdown: kill Corrupted Custodians and carry Mainframe Components to the mainframe."
+       ],
+       "phases": [
+        {
+         "t": "Stage One: The Titans' Will",
+         "items": [
+          "The Dark Eclipse damages players inside; Resonance of the Worldsoul damages players outside it.",
+          "Lockdown marks players; after 6 seconds the marks go off and link players with beams. The network ends when none of its beams cross, giving Unauthorized Access (-80% eclipse damage). Players with it should go into the eclipse, because outside it Purging Protocol damages them.",
+          "Deploy Constructs brings a Worldcore Warder and Containment Apparatuses. Projected Plating makes the Warder take 95% less damage near the boss. Outside the eclipse it builds Titanic Resonance (+500% damage at 100); inside it loses Resonance and explodes (Corruption Overload) when it runs out.",
+          "A Containment Apparatus tethers the closest player. Interrupting it moves the tether to the interrupter. Inside the eclipse it loses every ability except Titanic Barrage.",
+          "Forging Strike knocks the tank back, applies Fractured Will (+300% Forging Strike damage, stacks) and makes a Replication Circuit that forges Holographic Guardians.",
+          "HC: Void Convulsions: every player or construct that crosses the eclipse edge deals raid damage."
+         ]
+        },
+        {
+         "t": "Intermission: Meltdown",
+         "items": [
+          "Runaway Meltdown damages the raid every 4 seconds, more while Corrupted Custodians channel Overwrite.",
+          "Kill the Corrupted Custodians; each drops a Mainframe Component. Carry them back to the Worldcore Mainframe; returning enough ends the meltdown with Core Discharge (knockback).",
+          "Dodge Dark Lightning and spread so one strike hits one player."
+         ]
+        },
+        {
+         "t": "Stage Two: Totality",
+         "items": [
+          "Totality: raid damage every 2 seconds for 8 seconds.",
+          "Eclipsed Verdict hits the tank with stacking Null Fracture and launches Corrupted Masses. Each falls slowly and bursts on the raid, leaving Corruption (healing absorb). Players under a Mass draw it toward them.",
+          "Darkened Cosmos drops stars that link into an Umbral Constellation. Drop the stars at the edge so the beams don't cross the raid.",
+          "HC: Directive: Eradicate adds stun waves."
+         ]
+        }
+       ],
+       "tank": [
+        "Forging Strike: swap on Fractured Will stacks.",
+        "Move the Warder in and out of the eclipse and away from the boss.",
+        "Stage two: swap on Null Fracture."
+       ],
+       "healer": [
+        "Reverberating Slams hit everyone twice.",
+        "Runaway Meltdown ramps while Custodians channel.",
+        "Corruption absorbs healing."
+       ],
+       "raid": [
+        "Untangle Lockdown Networks.",
+        "Interrupt apparatuses.",
+        "Carry components in the intermission."
+       ],
+       "wipes": [
+        "A Lockdown Network that never gets untangled.",
+        "Warder reaching 100 Resonance.",
+        "Slow meltdown.",
+        "Umbral Constellation beams across the raid."
+       ],
+       "diff": {
+        "normal": [
+         "No Void Convulsions or Directive: Eradicate."
+        ],
+        "heroic": [
+         "Void Convulsions when anything crosses the eclipse edge.",
+         "Warder shields itself at low health and puts a healing absorb on the raid.",
+         "Directive: Eradicate stun waves in stage two.",
+         "Tactics guide also lists Waning Twilight (lower max health in the eclipse without Unauthorized Access); not seen in the journal text, unconfirmed."
+        ],
+        "mythic": [
+         "PTR, may change: Umbral Grasp network, sparks to soak after Forging Strike, shielded components, Total Lockdown, Stellar Collapse on Corrupted Masses."
+        ]
+       },
+       "spells": [
+        {
+         "n": "The Dark Eclipse",
+         "id": 1317303,
+         "u": "https://www.wowhead.com/ptr-2/spell=1317303"
+        },
+        {
+         "n": "Lockdown",
+         "id": 1319949,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319949"
+        },
+        {
+         "n": "Lockdown Network",
+         "id": 1319895,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319895"
+        },
+        {
+         "n": "Unauthorized Access",
+         "id": 1326106,
+         "u": "https://www.wowhead.com/ptr-2/spell=1326106"
+        },
+        {
+         "n": "Purging Protocol",
+         "id": 1333946,
+         "u": "https://www.wowhead.com/ptr-2/spell=1333946"
+        },
+        {
+         "n": "Deploy Constructs",
+         "id": 1321060,
+         "u": "https://www.wowhead.com/ptr-2/spell=1321060"
+        },
+        {
+         "n": "Projected Plating",
+         "id": 1321071,
+         "u": "https://www.wowhead.com/ptr-2/spell=1321071"
+        },
+        {
+         "n": "Titanic Resonance",
+         "id": 1319665,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319665"
+        },
+        {
+         "n": "Corruption Overload",
+         "id": 1323334,
+         "u": "https://www.wowhead.com/ptr-2/spell=1323334"
+        },
+        {
+         "n": "Containment",
+         "id": 1326841,
+         "u": "https://www.wowhead.com/ptr-2/spell=1326841"
+        },
+        {
+         "n": "Forging Strike",
+         "id": 1317329,
+         "u": "https://www.wowhead.com/ptr-2/spell=1317329"
+        },
+        {
+         "n": "Fractured Will",
+         "id": 1329815,
+         "u": "https://www.wowhead.com/ptr-2/spell=1329815"
+        },
+        {
+         "n": "Replication Circuit",
+         "id": 1329402,
+         "u": "https://www.wowhead.com/ptr-2/spell=1329402"
+        },
+        {
+         "n": "Void Convulsions",
+         "id": 1327328,
+         "u": "https://www.wowhead.com/ptr-2/spell=1327328"
+        },
+        {
+         "n": "Runaway Meltdown",
+         "id": 1325471,
+         "u": "https://www.wowhead.com/ptr-2/spell=1325471"
+        },
+        {
+         "n": "Overwrite",
+         "id": 1326117,
+         "u": "https://www.wowhead.com/ptr-2/spell=1326117"
+        },
+        {
+         "n": "Mainframe Component",
+         "id": 1324619,
+         "u": "https://www.wowhead.com/ptr-2/spell=1324619"
+        },
+        {
+         "n": "Dark Lightning",
+         "id": 1325258,
+         "u": "https://www.wowhead.com/ptr-2/spell=1325258"
+        },
+        {
+         "n": "Totality",
+         "id": 1324139,
+         "u": "https://www.wowhead.com/ptr-2/spell=1324139"
+        },
+        {
+         "n": "Eclipsed Verdict",
+         "id": 1318047,
+         "u": "https://www.wowhead.com/ptr-2/spell=1318047"
+        },
+        {
+         "n": "Null Fracture",
+         "id": 1323491,
+         "u": "https://www.wowhead.com/ptr-2/spell=1323491"
+        },
+        {
+         "n": "Corrupted Mass",
+         "id": 1323561,
+         "u": "https://www.wowhead.com/ptr-2/spell=1323561"
+        },
+        {
+         "n": "Corruption",
+         "id": 1323705,
+         "u": "https://www.wowhead.com/ptr-2/spell=1323705"
+        },
+        {
+         "n": "Darkened Cosmos",
+         "id": 1330345,
+         "u": "https://www.wowhead.com/ptr-2/spell=1330345"
+        },
+        {
+         "n": "Umbral Constellation",
+         "id": 1330971,
+         "u": "https://www.wowhead.com/ptr-2/spell=1330971"
+        },
+        {
+         "n": "Directive: Eradicate",
+         "id": 1333721,
+         "u": "https://www.wowhead.com/ptr-2/spell=1333721"
+        }
+       ],
+       "links": [
+        {
+         "t": "Wowhead: PTR dungeon journal (datamined)",
+         "u": "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106"
+        },
+        {
+         "t": "ConquestCapped tactics (PTR)",
+         "u": "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/"
+        },
+        {
+         "t": "GamingCy",
+         "u": "https://gamingcy.com/blog/the-worldcore-raid-guide"
+        }
+       ],
+       "hero": "In stage two",
+       "sources": [
+        "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
+        "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
+        "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ]
+      },
+      {
+       "id": "xalatath",
+       "name": "Xal'atath",
+       "journal": "Xal'atath",
+       "status": "draft",
+       "order": 8,
+       "wing": "Midnight",
+       "ptr": {
+        "tested": false,
+        "note": "Not tested on the PTR. Journal only, untested, may change."
+       },
+       "setup": "2 tanks · 4–5 healers",
+       "lust": "Most likely in the intermission (Twilight Execution)",
+       "style": "Three stages and an intermission · journal only",
+       "summary": "Not tested on the PTR, so nobody outside Blizzard has played this fight. From the journal: stage one is the Harbinger with whispers, orbs and illusions; stage two fights Dark Recollections inside the Eyes of Midnight; after an intermission she ascends as the Empress of the Eclipse.",
+       "cliff": [
+        "[T] Swap after each Blade of the Black Empire.",
+        "[THD] Psychic Torment: face your fears to escape.",
+        "[THD] HC: Whispers of Dissension: marked players must not touch each other.",
+        "[D] Intermission: every cooldown during Twilight Execution.",
+        "[THD] Stage three: stay inside the Crescent of Light."
+       ],
+       "phases": [
+        {
+         "t": "Stage One: The Harbinger (journal only)",
+         "items": [
+          "The Eyes of Midnight fire Barrage, crash down with Plummet (Pulverized stacks) and open into portals with Swarm, leaving Scar.",
+          "At 100 energy Psychic Torment traps players in their own mind; face your fears to escape.",
+          "False Promises shows projections that cast Entrap, a cone in front of them.",
+          "Blade of the Black Empire hits for all damage stored by Hungering Strikes and leaves a healing absorb.",
+          "HC: Whispers of Dissension makes some players enemies of each other; touching each other kills (Betrayal)."
+         ]
+        },
+        {
+         "t": "Stage Two: Descent into Darkness (journal only)",
+         "items": [
+          "The Eyes become Horizon's Gates. The raid fights Dark Recollections: memories of a nerubian queen, a cartel goblin, an ethereal king, a void lord, an elven ranger and a dark naaru.",
+          "Collective Memories: the memories share damage taken, so cleave them together.",
+          "Spacetime Dilation speeds up time inside, with stacking haste."
+         ]
+        },
+        {
+         "t": "Intermission and Stage Three (journal only)",
+         "items": [
+          "Twilight Execution: Arator's hammer strikes after 30 seconds for 100% of the damage she took during that time.",
+          "Devour the Worldsoul and Midnight Eclipse cover the arena; survivors inside the Crescent of Light become Emboldened and gain Deliverance charges to clear the March of the Eclipse.",
+          "Maw of Infinity pulls her into a black hole that devours anyone who crosses its edge. Heavenfall hits the tank; Armageddon meteors.",
+          "HC: Galaxy's Cloak also leaves Forgotten Suns; a sun hitting a Forgotten Star causes Fusion Nova."
+         ]
+        }
+       ],
+       "tank": [
+        "Blade of the Black Empire: swap after each.",
+        "Heavenfall: Heavenstruck +500% Heavenfall damage for 2 minutes."
+       ],
+       "healer": [
+        "Maw of Infinity is heavy raid damage.",
+        "Psychic Torment."
+       ],
+       "raid": [
+        "Untested. Strategy to be written after the first live kills."
+       ],
+       "wipes": [
+        "Unknown until tested."
+       ],
+       "diff": {
+        "normal": [
+         "Journal only."
+        ],
+        "heroic": [
+         "Journal only: Whispers of Dissension, Forgotten Suns."
+        ],
+        "mythic": [
+         "Journal only; Apocalypse soaks mentioned by the tactics guide."
+        ]
+       },
+       "spells": [
+        {
+         "n": "Whispers of Dissension",
+         "id": 1315504,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315504"
+        },
+        {
+         "n": "Betrayal",
+         "id": 1321811,
+         "u": "https://www.wowhead.com/ptr-2/spell=1321811"
+        },
+        {
+         "n": "Psychic Torment",
+         "id": 1315496,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315496"
+        },
+        {
+         "n": "Eyes of Midnight",
+         "id": 1315516,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315516"
+        },
+        {
+         "n": "Plummet",
+         "id": 1315519,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315519"
+        },
+        {
+         "n": "Swarm",
+         "id": 1315521,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315521"
+        },
+        {
+         "n": "False Promises",
+         "id": 1315507,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315507"
+        },
+        {
+         "n": "Entrap",
+         "id": 1321531,
+         "u": "https://www.wowhead.com/ptr-2/spell=1321531"
+        },
+        {
+         "n": "Blade of the Black Empire",
+         "id": 1315514,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315514"
+        },
+        {
+         "n": "Hungering Strikes",
+         "id": 1319847,
+         "u": "https://www.wowhead.com/ptr-2/spell=1319847"
+        },
+        {
+         "n": "Dark Recollections",
+         "id": 1315584,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315584"
+        },
+        {
+         "n": "Collective Memories",
+         "id": 1322683,
+         "u": "https://www.wowhead.com/ptr-2/spell=1322683"
+        },
+        {
+         "n": "Twilight Execution",
+         "id": 1315618,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315618"
+        },
+        {
+         "n": "Devour the Worldsoul",
+         "id": 1315643,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315643"
+        },
+        {
+         "n": "Midnight Eclipse",
+         "id": 1326274,
+         "u": "https://www.wowhead.com/ptr-2/spell=1326274"
+        },
+        {
+         "n": "March of the Eclipse",
+         "id": 1315645,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315645"
+        },
+        {
+         "n": "Crescent of Light",
+         "id": 1315646,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315646"
+        },
+        {
+         "n": "Deliverance",
+         "id": 1315648,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315648"
+        },
+        {
+         "n": "Maw of Infinity",
+         "id": 1315632,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315632"
+        },
+        {
+         "n": "Heavenfall",
+         "id": 1315638,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315638"
+        },
+        {
+         "n": "Armageddon",
+         "id": 1315639,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315639"
+        },
+        {
+         "n": "Galaxy's Cloak",
+         "id": 1315628,
+         "u": "https://www.wowhead.com/ptr-2/spell=1315628"
+        }
+       ],
+       "links": [
+        {
+         "t": "Wowhead: PTR dungeon journal (datamined)",
+         "u": "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106"
+        },
+        {
+         "t": "ConquestCapped tactics (PTR)",
+         "u": "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/"
+        },
+        {
+         "t": "GamingCy (datamined)",
+         "u": "https://gamingcy.com/blog/the-worldcore-raid-guide"
+        }
+       ],
+       "hero": "Intermission (likely)",
+       "sources": [
+        "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
+        "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
+        "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "gearhold",
+     "name": "The Gearhold",
+     "location": "The Mantle Vault (lair)",
+     "bosses": [
+      {
+       "id": "noctinaxx",
+       "name": "Noctinaxx",
+       "journal": "Noctinaxx",
+       "status": "draft",
+       "order": 1,
+       "wing": "The Gearhold (lair)",
+       "ptr": {
+        "tested": true,
+        "heroicTest": "Dec 4, 2026",
+        "mythicTest": "Not tested; Blizzard said it will be tested later",
+        "note": "PTR, may change"
+       },
+       "setup": "Lair: World, Normal, Heroic, flexible Mythic",
+       "style": "Lair boss · Azerite crystals",
+       "summary": "A giant Azerite bat. Crystals are immune until made Brittle by Divebomb or Sonic Blast; Resonating Screech shatters every crystal left and each one hits the raid with Azerite Shards, so crystals must be broken before the screech.",
+       "cliff": [
+        "[THD] Break crystals before Resonating Screech.",
+        "[THD] Divebomb: stack to split the damage.",
+        "[THD] Echo Assault: spread (6 yards).",
+        "[T] Sonic Blast ignores armor; swap on Discordant Ringing."
+       ],
+       "phases": [
+        {
+         "t": "Crystals",
+         "items": [
+          "Azerite Crystals are immune until Brittle. Divebomb makes crystals it hits Brittle (unless it hits 5 or fewer players); Sonic Blast makes crystals in its line Brittle.",
+          "Each destroyed crystal gives Azerite Surge (+2% damage and healing for 25 seconds).",
+          "Resonating Screech shatters all crystals; each one applies Azerite Shards to the raid.",
+          "Echo Assault: a wave goes out and comes back; players hit explode for damage within 6 yards. HC: Malignant Echo leaves echoes that explode on the way back.",
+          "Living Crystals release golems that fixate and pulse Purified Resonance."
+         ]
+        }
+       ],
+       "tank": [
+        "Sonic Blast ignores armor and applies Discordant Ringing (+500% Sonic Blast damage, 1.5 min). Taunts can change the target while it casts."
+       ],
+       "healer": [
+        "Resonating Screech and Azerite Shards.",
+        "Azerite Resonance ticks on the raid."
+       ],
+       "raid": [
+        "Stack for Divebomb.",
+        "Spread for Echo Assault."
+       ],
+       "wipes": [
+        "Crystals left for Resonating Screech."
+       ],
+       "spells": [
+        {
+         "n": "Resonating Screech",
+         "id": 1294383,
+         "u": "https://www.wowhead.com/ptr-2/spell=1294383"
+        },
+        {
+         "n": "Azerite Shards",
+         "id": 1294385,
+         "u": "https://www.wowhead.com/ptr-2/spell=1294385"
+        },
+        {
+         "n": "Divebomb",
+         "id": 1297079,
+         "u": "https://www.wowhead.com/ptr-2/spell=1297079"
+        },
+        {
+         "n": "Brittle",
+         "id": 1294390,
+         "u": "https://www.wowhead.com/ptr-2/spell=1294390"
+        },
+        {
+         "n": "Sonic Blast",
+         "id": 1323462,
+         "u": "https://www.wowhead.com/ptr-2/spell=1323462"
+        },
+        {
+         "n": "Discordant Ringing",
+         "id": 1328963,
+         "u": "https://www.wowhead.com/ptr-2/spell=1328963"
+        },
+        {
+         "n": "Echo Assault",
+         "id": 1302850,
+         "u": "https://www.wowhead.com/ptr-2/spell=1302850"
+        },
+        {
+         "n": "Malignant Echo",
+         "id": 1323668,
+         "u": "https://www.wowhead.com/ptr-2/spell=1323668"
+        },
+        {
+         "n": "Azerite Surge",
+         "id": 1323836,
+         "u": "https://www.wowhead.com/ptr-2/spell=1323836"
+        }
+       ],
+       "links": [
+        {
+         "t": "Wowhead: PTR dungeon journal (datamined)",
+         "u": "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106"
+        },
+        {
+         "t": "ConquestCapped tactics (PTR)",
+         "u": "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/"
+        }
+       ],
+       "sources": [
+        "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
+        "https://conquestcapped.com/guides/wow/the-worldcore-raid-overview/"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "metas": {
@@ -4530,6 +6202,11 @@
    "name": "Glory of the Venomous Raider",
    "reward": "Crimson Venomfang mount",
    "note": "All 8 Venomous Abyss boss achievements, Normal or higher."
+  },
+  "s3": {
+   "name": "Glory of the Worldcore Raider",
+   "reward": "Discordant Core Drake",
+   "note": "Boss achievements from The Worldcore, Normal or higher. Wowhead's page also calls it 'Glory of the Worldsoul Raider' once; name to confirm."
   }
  }
 }
