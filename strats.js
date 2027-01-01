@@ -107,15 +107,23 @@ function comingSoonHtml(season) {
     info.patchDate && ['Expected patch', info.patchDate],
     info.raidOpens && ['Raid opens', info.raidOpens]
   ].filter(Boolean);
-  return `<div class="card st-soon"><div class="card-head"><h2>${esc(info.title || ((season.name || 'Season') + ' Coming Soon'))}</h2><span class="hint">Coming Soon</span></div>
+  return `<div class="card st-soon"><div class="card-head"><h2>${esc(info.title || ((season.name || 'Season') + ' Coming Soon'))}</h2></div>
     ${facts.length ? `<div class="sb-facts st-soon-facts">${facts.map(([k, v]) => `<span><b>${esc(k)}</b> ${esc(v)}</span>`).join('')}</div>` : ''}
     <p class="lead">${esc(info.note || 'Based on PTR testing - may change.')}</p></div>`;
+}
+function stratSourceLabel(u, title) {
+  if (title) return title;
+  if (/worldcore-raid-overview/i.test(u)) return 'ConquestCapped: raid overview (PTR)';
+  if (/worldcore-boss-tactics/i.test(u)) return 'ConquestCapped tactics (PTR)';
+  if (/wowhead\.com\/news\/patch-12-2-dungeon-journal/i.test(u)) return 'Wowhead: PTR dungeon journal (datamined)';
+  if (/gamingcy\.com\/blog\/the-worldcore-raid-guide/i.test(u)) return 'GamingCy';
+  return u.replace(/^https?:\/\/(www\.)?/, '');
 }
 function stratSourcesHtml(b) {
   const links = b.links || [], titleOf = u => ((links.find(l => l.u === u) || {}).t) || '';
   const items = [], seen = new Set();
-  (b.sources || []).forEach(u => { if (!u || seen.has(u)) return; seen.add(u); items.push({ t: titleOf(u) || u.replace(/^https?:\/\//, ''), u }); });
-  links.forEach(l => { if (!l || !l.u || seen.has(l.u)) return; seen.add(l.u); items.push({ t: l.t || l.u, u: l.u }); });
+  (b.sources || []).forEach(u => { if (!u || seen.has(u)) return; seen.add(u); items.push({ t: stratSourceLabel(u, titleOf(u)), u }); });
+  links.forEach(l => { if (!l || !l.u || seen.has(l.u)) return; seen.add(l.u); items.push({ t: stratSourceLabel(l.u, l.t), u: l.u }); });
   if (!items.length) return '';
   const label = (b.sources && b.sources.length) ? 'Sources' : 'Full guides';
   return `<p class="sg-links">${label}: ${items.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(' &middot; ')}</p>`;
@@ -239,7 +247,7 @@ function stratBossHtml(cur) {
       <div class="sb-title"><span class="hint">${esc(cur.s.name)} &middot; ${esc(cur.r.name)}</span><h2>${esc(b.name)} ${statusTag(b)}</h2>
         ${facts.length ? `<div class="sb-facts">${facts.map(([k, v]) => `<span><b>${k}</b> ${esc(v)}</span>`).join('')}</div>` : ''}</div>
     </div>
-    ${ptrUntested ? `<div class="card st-ptr"><p><b>Not tested on the PTR.</b> ${esc((b.ptr && b.ptr.note) || 'Journal only, untested, may change.')}</p></div>` : ''}
+    ${ptrUntested ? `<div class="card st-ptr"><p><b>Not tested on the PTR.</b> ${esc(String((b.ptr && b.ptr.note) || 'Journal only, untested, may change.').replace(/^Not tested on the PTR\.\s*/i, ''))}</p></div>` : ''}
     <div class="sb-top">
       <div class="card cliff-card"><div class="card-head"><h2>&#9889; Before the pull</h2><span class="hint">${cl.custom ? 'officer version' : 'say these every pull'}</span></div>
         ${cl.hero ? `<div class="hero-line">${HERO_ICON}<div><b>Heroism / Bloodlust</b><span>${esc(cl.hero)}</span></div></div>` : ''}
