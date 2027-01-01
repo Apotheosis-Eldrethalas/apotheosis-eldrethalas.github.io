@@ -55,6 +55,8 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .st-chip.soon { border-color: rgba(227,179,65,.45); }
 .st-chip .soon-lbl { background: rgba(227,179,65,.16); color: #e3c272; }
 .st-chip.on .soon-lbl { background: rgba(255,255,255,.16); color: #fff; }
+.st-export-opts label { color: #cfe2d5; }
+.st-export-text { background: #0b140f; border-color: #2a4a37; color: #dce8df; }
 .dg-dung { background: #0f1c15; border-color: #284634; color: #cfe2d5; }
 .dg-dung:hover { border-color: var(--g1); color: #fff; }
 .dg-dung.on { border-color: var(--g1); box-shadow: 0 0 0 1px var(--g1) inset; background: #13281c; }

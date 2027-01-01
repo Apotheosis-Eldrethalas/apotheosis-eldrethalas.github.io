@@ -281,6 +281,104 @@ function stratBossHtml(cur) {
     ${stratSourcesHtml(b)}`;
 }
 
+/* ---------- Export raid notes (APONOTES v1) for Raid Tools / Boss Timeline ----------
+   Format: docs/raid-notes-export.md. Plain text, one record per line, '~' fields, no '|'. */
+const SX_MAX = 249;   // each line stays under 250 characters
+let sxOpen = false, sxHeroic = true, sxRoles = true, sxOfficer = true, sxCopied = false;
+const sxSafe = s => {
+  const raw = String(s ?? '');
+  let t = raw;
+  if (/<[a-z/!]/i.test(raw)) { const d = document.createElement('div'); d.innerHTML = raw; t = d.textContent || ''; }
+  return t.replace(/\|/g, '/').replace(/~/g, '-').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
+};
+const sxHc = line => { const s = String(line || ''), hc = /^HC:\s*/.test(s); return { hc, text: hc ? s.replace(/^HC:\s*/, '') : s }; };
+const sxCliffRole = roles => {
+  const r = String(roles || '').toUpperCase();
+  if (!r || r === 'THD' || r.length > 1) return 'all';
+  return r === 'T' ? 'tank' : r === 'H' ? 'healer' : r === 'D' ? 'dps' : 'all';
+};
+function sxPushL(lines, bossId, kind, role, hc, text) {
+  const body = sxSafe(text); if (!body) return;
+  const prefix = `L~${sxSafe(bossId)}~${kind}~${role}~${hc ? 1 : 0}~`;
+  const budget = Math.max(8, SX_MAX - prefix.length);
+  let rest = body;
+  while (rest.length) {
+    if (rest.length <= budget) { lines.push(prefix + rest); break; }
+    let cut = rest.lastIndexOf(' ', budget);
+    if (cut < Math.floor(budget * 0.4)) cut = budget;
+    lines.push(prefix + rest.slice(0, cut).trim());
+    rest = rest.slice(cut).trim();
+  }
+}
+function sxGuideLine(lines, bossId, kind, role, raw, opt) {
+  const { hc, text } = sxHc(raw);
+  if (hc && !opt.heroic) return;
+  sxPushL(lines, bossId, kind, role, hc, text);
+}
+function raidNotesExport(season, raid, opt) {
+  opt = opt || {};
+  const heroic = opt.heroic !== false, roles = opt.roles !== false;
+  const officer = !!(opt.officer && typeof officerKey !== 'undefined' && officerKey);
+  const date = opt.date || new Date().toISOString().slice(0, 10);
+  const lines = [`APONOTES~1~${sxSafe(season.id)}~${sxSafe(raid.id)}~${sxSafe(raid.name)}~${date}`];
+  (raid.bosses || []).forEach((b, i) => {
+    const order = i + 1, id = b.id;
+    lines.push(`BOSS~${sxSafe(id)}~${order}~${sxSafe(b.name)}`);
+    const cl = stratCliff(b);
+    cl.lines.forEach(raw => {
+      const parsed = cliffParse(raw), { hc, text } = sxHc(parsed.text);
+      if (hc && !heroic) return;
+      sxPushL(lines, id, 'cliff', sxCliffRole(parsed.roles), hc, text);
+    });
+    if (cl.hero) sxPushL(lines, id, 'lust', 'all', 0, cl.hero);
+    if (roles) {
+      (b.tank || []).forEach(x => sxGuideLine(lines, id, 'role', 'tank', x, { heroic }));
+      (b.healer || []).forEach(x => sxGuideLine(lines, id, 'role', 'healer', x, { heroic }));
+      (b.raid || []).forEach(x => sxGuideLine(lines, id, 'role', 'dps', x, { heroic }));
+    }
+    (b.wipes || []).forEach(x => sxGuideLine(lines, id, 'wipe', 'all', x, { heroic }));
+    if (officer) stratNotes(id).forEach(n => { if (n && n.text) sxPushL(lines, id, 'officer', 'all', 0, n.text); });
+  });
+  lines.push(`END~${lines.length + 1}`);
+  return lines.join('\n');
+}
+function sxCurrentRaid() {
+  if (!STRATS) return null;
+  const season = STRATS.seasons.find(s => s.id === stratSeason), raid = season && season.raids.find(r => r.id === stratRaid);
+  return season && raid ? { season, raid } : null;
+}
+function sxExportText() {
+  const cur = sxCurrentRaid(); if (!cur) return '';
+  return raidNotesExport(cur.season, cur.raid, { heroic: sxHeroic, roles: sxRoles, officer: sxOfficer && !!officerKey });
+}
+function sxPanelHtml() {
+  if (!sxOpen) return '';
+  const cur = sxCurrentRaid(); if (!cur) return '';
+  const text = sxExportText();
+  const off = typeof officerKey !== 'undefined' && officerKey;
+  return `<div class="card st-export" id="st-export">
+    <div class="card-head"><h2>Export raid notes</h2><span class="hint">${esc(cur.raid.name)} &middot; paste into Raid Tools or Boss Timeline</span></div>
+    <p class="lead">Every boss in this raid, in pull order: cliff notes, Hero call, role points and wipe lines. The text is safe for a WoW edit box.</p>
+    <div class="st-export-opts">
+      ${off ? `<label><input type="checkbox" data-sxopt="officer"${sxOfficer ? ' checked' : ''}> Include officer notes</label>` : ''}
+      <label><input type="checkbox" data-sxopt="heroic"${sxHeroic ? ' checked' : ''}> Include Heroic lines</label>
+      <label><input type="checkbox" data-sxopt="roles"${sxRoles ? ' checked' : ''}> Include role notes</label>
+    </div>
+    <textarea id="st-export-text" class="st-export-text" readonly spellcheck="false" rows="14">${esc(text)}</textarea>
+    <div class="st-export-bar">
+      <button type="button" class="toggle-btn" data-sxcopy="1">${sxCopied ? 'Copied' : 'Copy'}</button>
+      <button type="button" class="toggle-btn" data-sxclose="1">Close</button>
+      <span class="hint">${text.split('\n').length} lines</span>
+    </div>
+  </div>`;
+}
+function sxCopy() {
+  const ta = document.getElementById('st-export-text'), text = ta ? ta.value : sxExportText();
+  const done = () => { sxCopied = true; stratsRender(); setTimeout(() => { sxCopied = false; const b = document.querySelector('[data-sxcopy]'); if (b) b.textContent = 'Copy'; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => { if (ta) { ta.focus(); ta.select(); } try { document.execCommand('copy'); done(); } catch (e) { prompt('Copy this (Ctrl+C):', text); } });
+  else { if (ta) { ta.focus(); ta.select(); } try { document.execCommand('copy'); done(); } catch (e) { prompt('Copy this (Ctrl+C):', text); } }
+}
+
 function stratsRender() {
   const el = document.getElementById('strats-body'); if (!el) return;
   if (!STRATS) { el.innerHTML = `<div class="card"><p class="empty">${stratErr ? 'Could not load the guides: ' + esc(stratErr) : 'Loading guides…'}</p></div>`; return; }
@@ -289,8 +387,9 @@ function stratsRender() {
   el.innerHTML = `<div class="st-nav">
       <div class="st-row">${STRATS.seasons.map(s => `<a class="st-chip big${s.id === stratSeason ? ' on' : ''}${seasonComingSoon(s) ? ' soon' : ''}" data-stseason="${s.id}">${esc(s.name)}${seasonComingSoon(s) ? ' <span class="soon-lbl">Coming Soon</span>' : ''}</a>`).join('')}</div>
       ${comingSoonHtml(season)}
-      <div class="st-row">${season.raids.map(r => `<a class="st-chip${r.id === stratRaid ? ' on' : ''}" data-straid="${r.id}">${esc(r.name)} <span class="n">${r.bosses.length}</span></a>`).join('')}</div>
+      <div class="st-row">${season.raids.map(r => `<a class="st-chip${r.id === stratRaid ? ' on' : ''}" data-straid="${r.id}">${esc(r.name)} <span class="n">${r.bosses.length}</span></a>`).join('')}<button type="button" class="st-chip st-export-btn${sxOpen ? ' on' : ''}" data-sxopen="1">${sxOpen ? 'Hide export' : 'Export raid notes'}</button></div>
     </div>
+    ${sxPanelHtml()}
     <div class="st-bosses">${raid.bosses.map((b, i) => { const art = stratArt(b);
       return `<a class="st-boss${b.id === stratPick ? ' on' : ''}${art ? ' has-art' : ''}" data-stboss="${b.id}"${art ? ` style="--art:url('${esc(art)}')"` : ''}>
         <span class="num">${i + 1}</span><span class="nm">${esc(b.name)}</span>${b.status !== 'ready' ? '<span class="dot" title="Guide coming"></span>' : ''}${notesN(b.id) ? `<span class="nn" title="Officer notes">&#128221; ${notesN(b.id)}</span>` : ''}</a>`; }).join('')}</div>
@@ -384,6 +483,9 @@ document.addEventListener('click', e => {
   const t = e.target;
   const s = t.closest('[data-stseason]'); if (s) { e.preventDefault(); stratSeason = s.dataset.stseason; stratRaid = ''; stratPick = ''; stratCurrent(); history.replaceState(null, '', '#strats/' + stratPick); stratsRender(); return; }
   const r = t.closest('[data-straid]'); if (r) { e.preventDefault(); stratRaid = r.dataset.straid; stratPick = ''; stratCurrent(); history.replaceState(null, '', '#strats/' + stratPick); stratsRender(); return; }
+  if (t.closest('[data-sxopen]')) { e.preventDefault(); sxOpen = !sxOpen; sxCopied = false; stratsRender(); return; }
+  if (t.closest('[data-sxclose]')) { e.preventDefault(); sxOpen = false; sxCopied = false; stratsRender(); return; }
+  if (t.closest('[data-sxcopy]')) { e.preventDefault(); sxCopy(); return; }
   const bo = t.closest('[data-stboss]');
   if (bo) { e.preventDefault(); stratPick = bo.dataset.stboss; stratRaid = ''; stratSeason = ''; stratCurrent(); if (bo.dataset.tab) { tab = 'strats'; render(); } history.replaceState(null, '', '#strats/' + stratPick); stratsRender(); window.scrollTo({ top: document.getElementById('tab-strats').offsetTop - 10, behavior: 'smooth' }); e.stopImmediatePropagation(); return; }
   const sb = t.closest('[data-snboss]'); if (sb) { snPick = sb.dataset.snboss; snEdit = ''; snImg = null; snMsg = ''; }   // the tab switch itself is handled by app.js
@@ -408,6 +510,13 @@ document.addEventListener('change', e => {
   if (e.target.id === 'sn-file') snReadImage(e.target.files[0]);
   if (e.target.id === 'ap-file') snReadImage(e.target.files[0], 'ap');
   if (e.target.dataset && e.target.dataset.appick) { apPick = e.target.value; apImg = null; stratNotesTabRender(); }
+  const sx = e.target.dataset && e.target.dataset.sxopt;
+  if (sx) {
+    if (sx === 'heroic') sxHeroic = e.target.checked;
+    if (sx === 'roles') sxRoles = e.target.checked;
+    if (sx === 'officer') sxOfficer = e.target.checked;
+    sxCopied = false; stratsRender();
+  }
 });
 document.addEventListener('paste', e => {
   if (tab !== 'stratnotes') return;
