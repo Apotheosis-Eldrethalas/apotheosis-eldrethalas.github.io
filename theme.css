@@ -55,6 +55,10 @@ h1, h2, .gi-text h2, .card-head h2, .section-title h2 { font-family: Cinzel, Geo
 .st-chip.soon { border-color: rgba(227,179,65,.45); }
 .st-chip .soon-lbl { background: rgba(227,179,65,.16); color: #e3c272; }
 .st-chip.on .soon-lbl { background: rgba(255,255,255,.16); color: #fff; }
+.dg-dung { background: #0f1c15; border-color: #284634; color: #cfe2d5; }
+.dg-dung:hover { border-color: var(--g1); color: #fff; }
+.dg-dung.on { border-color: var(--g1); box-shadow: 0 0 0 1px var(--g1) inset; background: #13281c; }
+.dg-embed { border-color: var(--line-2); }
 .st-soon, .st-ptr { border-top-color: #e3b341; }
 .off-count { display: inline-block; margin-left: 6px; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #e3b341; color: #1a1406; font-size: 11px; font-weight: 800; text-align: center; }
 .chip { background: #0f1c15; border-color: #284634; color: #cfe2d5; }

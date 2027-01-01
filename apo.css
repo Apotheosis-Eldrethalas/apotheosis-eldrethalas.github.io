@@ -712,3 +712,60 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .rs-box .ad-opt, .rs-box ul { margin-top: 6px; }
 .ad-cmds { border-collapse: collapse; font-size: 13.5px; width: auto !important; }
 .ad-cmds td { padding: 3px 14px 3px 0; vertical-align: top; }
+
+/* ---------- Mythic+ Dungeon Guides ---------- */
+#tab-dungeons { min-width: 0; max-width: 100%; }
+#tab-dungeons .card { min-width: 0; max-width: 100%; }
+.dg-nav { margin-bottom: 12px; }
+.dg-dungeons { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.dg-dung { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 10px 12px; border: 1px solid #333; border-radius: 10px; background: #1a1a1a; color: #e6e6e6; cursor: pointer; text-decoration: none; }
+.dg-dung .nm { font-weight: 700; font-size: 13.5px; line-height: 1.25; }
+.dg-dung .sn { font-size: 11px; color: #aaa; font-weight: 700; letter-spacing: .04em; }
+.dg-dung.on { border-color: #1f6feb; box-shadow: 0 0 0 1px #1f6feb inset; }
+.dg-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.dg-badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; border: 1px solid transparent; }
+.dg-badge.poison { background: rgba(70,167,88,.18); color: #7ee787; border-color: rgba(70,167,88,.4); }
+.dg-badge.disease { background: rgba(180,140,60,.18); color: #e3b341; border-color: rgba(227,179,65,.4); }
+.dg-badge.curse { background: rgba(162,108,240,.18); color: #c9a6ff; border-color: rgba(162,108,240,.4); }
+.dg-badge.magic { background: rgba(62,142,247,.18); color: #79c0ff; border-color: rgba(62,142,247,.4); }
+.dg-badge.bleed { background: rgba(229,72,77,.18); color: #ff7b72; border-color: rgba(229,72,77,.4); }
+.dg-badge.enrage { background: rgba(240,138,60,.18); color: #ffa657; border-color: rgba(240,138,60,.4); }
+.dg-head { min-height: 0; }
+.dg-head .dg-badges { margin-top: 10px; }
+#tab-dungeons .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.dg-table { width: max-content; min-width: 100%; }
+.dg-table th, .dg-table td, .dg-table td:first-child { white-space: nowrap; }
+.dg-table td:last-child, .dg-table th:last-child { white-space: normal; min-width: 220px; max-width: 420px; }
+.dg-table .ab { white-space: nowrap; }
+.dg-table .dg-comps { white-space: normal; min-width: 180px; }
+.dg-disp { margin: 0 0 14px; }
+.dg-disp:last-child { margin-bottom: 0; }
+.dg-disp-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0 0 8px; }
+.dg-need { margin: 0 0 14px; }
+.dg-need:last-child { margin-bottom: 0; }
+.dg-need h3, .dg-trash h3, .dg-wcl h3, .dg-kg h3, .dg-mdt h3 { font-size: 14px; margin: 0 0 8px; }
+.dg-boss .sg-roles { margin-bottom: 0; }
+.dg-trash { margin: 0 0 12px; }
+.dg-trash:last-child { margin-bottom: 0; }
+.dg-trash-mob { margin: 0 0 8px; }
+.dg-trash-mob ul { margin: 4px 0 0; padding-left: 18px; }
+.dg-trash-mob li { font-size: 13.5px; line-height: 1.5; color: #cfcfcf; }
+.dg-wcl, .dg-kg, .dg-mdt { margin: 0 0 16px; }
+.dg-mdt { margin-bottom: 0; }
+.dg-kg-list { margin: 0 0 8px; padding-left: 18px; }
+.dg-kg-list li { margin: 4px 0; font-size: 13.5px; }
+.dg-kg-list .toggle-btn { margin-left: 6px; padding: 2px 8px; font-size: 12px; }
+.dg-map-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.dg-embed { margin-top: 8px; border: 1px solid #333; border-radius: 10px; overflow: hidden; background: #0b0d0c; max-width: 100%; }
+.dg-embed iframe { display: block; width: 100%; max-width: 100%; height: min(72vh, 720px); border: 0; }
+.dg-comps { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.dg-comp { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-size: 12.5px; }
+.dg-mdt p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .dg-dungeons { grid-template-columns: 1fr 1fr; }
+  .dg-embed iframe { height: 420px; }
+  .dg-dung { padding: 8px 10px; }
+}
+@media (max-width: 420px) {
+  .dg-dungeons { grid-template-columns: 1fr; }
+}
