@@ -1158,7 +1158,7 @@ function ranksHtml() {
   const offSet = rankOffLocal || offList(m.officer);
   const set = m.raider != null;
   const fix = (R.rows || []).filter(r => r.ok === false && !r.demote), dem = (R.rows || []).filter(r => r.demote), shown = ranksAll ? (R.rows || []).filter(r => !r.demote) : fix;
-  const raidRanks = [...new Set(R.waiting ? [m.raider] : [m.raider, m.secondary, m.initiate])].filter(n => n != null).map(nameOf).join(', ');
+  const raidRanks = [...new Set([m.raider, m.secondary, m.initiate])].filter(n => n != null).map(nameOf).join(', ');
   const orHigher = r => r.kind === 'Raider' || (r.kind === 'Secondary main' && m.secondary == null);
   const action = r => r.demote ? `Demote below ${nameOf(r.want)}` : r.current == null ? 'Invite to the guild' : orHigher(r) ? `Promote to ${nameOf(r.want)} or higher` : `Set to ${nameOf(r.want)}`;
   const row = r => `<tr><td>${r.demote ? `<b>${esc(r.name)}</b>` : nameHtml(r)}</td><td>${esc(r.kind)}</td>
@@ -1166,7 +1166,6 @@ function ranksHtml() {
     <td class="hint">${r.demote ? 'below ' + esc(nameOf(r.want)) : r.want == null ? 'in the guild' : orHigher(r) ? esc(nameOf(r.want)) + ' or higher' : esc(nameOf(r.want))}</td>
     <td>${r.ok ? '<span class="pill ok">OK</span>' : `<b style="color:${r.demote ? '#ff7b72' : '#e3b341'}">${action(r)}</b>`}</td></tr>`;
   return `<div class="card" id="appr-ranks"><div class="card-head"><h2>Guild ranks</h2><span class="hint">raid characters only &middot; in-game ranks from Blizzard${R.fetched ? ', ' + new Date(R.fetched).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''}</span></div>
-    ${R.waiting ? '<p class="hint">The new in-game ranks (Primary, Secondary, Initiate) are saved. Blizzard&rsquo;s member list still has the old order, so this check uses the old ranks until it catches up, then switches by itself. No need to change anything here.</p>' : ''}
     <div class="rank-set">${sel('raider', 'Primary main rank <span class="hint">(this or higher)</span>')}${sel('secondary', 'Secondary main rank <span class="hint">(optional)</span>')}${sel('initiate', 'Initiate rank <span class="hint">(optional)</span>')}</div>
     <div class="rank-off"><span class="rank-lbl">Officer ranks <span class="hint">(never flagged)</span></span>${leg.map(l => `<button type="button" class="rank-chip${offSet.indexOf(l.rank) >= 0 ? ' on' : ''}" data-rankchip="${l.rank}" data-tip="${esc(l.n + ' members, e.g. ' + l.sample.join(', '))}">${offSet.indexOf(l.rank) >= 0 ? '&#10003; ' : ''}${esc(rankName(l))}</button>`).join('')}${rankMsg ? `<span class="hint rank-msg">${rankMsg}</span>` : ''}</div>
     ${!leg.length ? '<p class="empty">No guild ranks yet: they load with the next refresh.</p>' : !set ? '<p class="empty">Pick the Primary main rank above.</p>' :
