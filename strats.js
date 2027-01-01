@@ -60,9 +60,10 @@ function abilLink(b, html) {
     return pre + `<span class="ab${abilPic(b, a.n) ? ' has-pic' : ''}" data-tip="${esc(abilTip(b, a))}">${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${name}</span>`; });
 }
 
-// Newest season first (and the default): Season 3, Season 2, Season 1 ...
+// Newest season first. Coming Soon seasons stay listed, but the tab still opens on the newest live season.
 const seasonNum = s => { const m = (String(s.id || '') + ' ' + String(s.name || '')).match(/\d+/); return m ? Number(m[0]) : 0; };
-fetch('strats.json?v=8', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
+const seasonComingSoon = s => !!(s && s.comingSoon);
+fetch('strats.json?v=9', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
   .catch(e => { stratErr = e.message; stratsRender(); });
 
 const stratAll = () => (STRATS ? STRATS.seasons : []).flatMap(s => s.raids.flatMap(r => r.bosses.map(b => ({ s, r, b }))));
@@ -90,9 +91,42 @@ function stratCurrent() {
   let cur = stratPick && stratFind(stratPick);
   if (!cur && stratRaid) cur = all.find(x => x.r.id === stratRaid);
   if (!cur && stratSeason) cur = all.find(x => x.s.id === stratSeason);
-  if (!cur) cur = all[0];
+  if (!cur) cur = all.find(x => !seasonComingSoon(x.s)) || all[0];
   stratSeason = cur.s.id; stratRaid = cur.r.id; stratPick = cur.b.id;
   return cur;
+}
+function comingSoonInfo(season) {
+  const c = season && season.comingSoon;
+  if (!c) return null;
+  return c === true ? { title: (season.name || 'Season') + ' Coming Soon' } : c;
+}
+function comingSoonHtml(season) {
+  const info = comingSoonInfo(season); if (!info) return '';
+  const facts = [
+    info.patch && ['Patch', info.patch],
+    info.patchDate && ['Expected patch', info.patchDate],
+    info.raidOpens && ['Raid opens', info.raidOpens]
+  ].filter(Boolean);
+  return `<div class="card st-soon"><div class="card-head"><h2>${esc(info.title || ((season.name || 'Season') + ' Coming Soon'))}</h2></div>
+    ${facts.length ? `<div class="sb-facts st-soon-facts">${facts.map(([k, v]) => `<span><b>${esc(k)}</b> ${esc(v)}</span>`).join('')}</div>` : ''}
+    <p class="lead">${esc(info.note || 'Based on PTR testing - may change.')}</p></div>`;
+}
+function stratSourceLabel(u, title) {
+  if (title) return title;
+  if (/worldcore-raid-overview/i.test(u)) return 'ConquestCapped: raid overview (PTR)';
+  if (/worldcore-boss-tactics/i.test(u)) return 'ConquestCapped tactics (PTR)';
+  if (/wowhead\.com\/news\/patch-12-2-dungeon-journal/i.test(u)) return 'Wowhead: PTR dungeon journal (datamined)';
+  if (/gamingcy\.com\/blog\/the-worldcore-raid-guide/i.test(u)) return 'GamingCy';
+  return u.replace(/^https?:\/\/(www\.)?/, '');
+}
+function stratSourcesHtml(b) {
+  const links = b.links || [], titleOf = u => ((links.find(l => l.u === u) || {}).t) || '';
+  const items = [], seen = new Set();
+  (b.sources || []).forEach(u => { if (!u || seen.has(u)) return; seen.add(u); items.push({ t: stratSourceLabel(u, titleOf(u)), u }); });
+  links.forEach(l => { if (!l || !l.u || seen.has(l.u)) return; seen.add(l.u); items.push({ t: stratSourceLabel(l.u, l.t), u: l.u }); });
+  if (!items.length) return '';
+  const label = (b.sources && b.sources.length) ? 'Sources' : 'Full guides';
+  return `<p class="sg-links">${label}: ${items.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(' &middot; ')}</p>`;
 }
 
 function noteHtml(n, b, canEdit, i, total) {
@@ -201,15 +235,23 @@ function stratBossHtml(cur) {
       <h3>During the fight</h3><ol class="ach-how">${b.ach.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
       ${b.ach.note ? `<p class="hint">&#9432; ${esc(b.ach.note)}</p>` : ''}
       ${meta ? `<p class="ach-meta">${esc(meta.name)}: ${esc(meta.note)} Reward: <b>${esc(meta.reward)}</b>.</p>` : ''}</div>` : '';
-  const facts = [b.setup && ['Setup', b.setup], b.lust && ['Lust', b.lust], b.style && ['Fight', b.style]].filter(Boolean);
+  const facts = [b.setup && ['Setup', b.setup], b.lust && ['Lust', b.lust], b.style && ['Fight', b.style], b.wing && ['Wing', b.wing]].filter(Boolean);
+  const ptrUntested = b.ptr && b.ptr.tested === false;
+  const abs = abilsOf(b);
+  const ptrBoss = !!(b.ptr || seasonComingSoon(cur.s));
+  const abilCard = abs.length ? `<div class="card"><div class="card-head"><h2>Boss abilities</h2><span class="hint">from the Adventure Guide &middot; hover for details${officerKey ? ' &middot; add pictures in Strat Notes' : ''}</span></div>
+      <div class="ab-grid">${abs.map(a => `<span class="ab chip${abilPic(b, a.n) ? ' has-pic' : ''}" data-tip="${esc(abilTip(b, a))}">${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${esc(a.n)}</span>`).join('')}</div></div>`
+    : ptrBoss ? `<div class="card"><div class="card-head"><h2>Boss abilities</h2></div><p class="empty">Ability list arrives with the patch.</p></div>`
+    : ABIL ? '' : `<div class="card"><p class="empty">Loading boss abilities…</p></div>`;
   return `<div class="sb-head${art ? ' has-art' : ''}"${art ? ` style="--art:url('${esc(art)}')"` : ''}>
       <div class="sb-title"><span class="hint">${esc(cur.s.name)} &middot; ${esc(cur.r.name)}</span><h2>${esc(b.name)} ${statusTag(b)}</h2>
         ${facts.length ? `<div class="sb-facts">${facts.map(([k, v]) => `<span><b>${k}</b> ${esc(v)}</span>`).join('')}</div>` : ''}</div>
     </div>
+    ${ptrUntested ? `<div class="card st-ptr"><p><b>Not tested on the PTR.</b> ${esc(String((b.ptr && b.ptr.note) || 'Journal only, untested, may change.').replace(/^Not tested on the PTR\.\s*/i, ''))}</p></div>` : ''}
     <div class="sb-top">
       <div class="card cliff-card"><div class="card-head"><h2>&#9889; Before the pull</h2><span class="hint">${cl.custom ? 'officer version' : 'say these every pull'}</span></div>
         ${cl.hero ? `<div class="hero-line">${HERO_ICON}<div><b>Heroism / Bloodlust</b><span>${esc(cl.hero)}</span></div></div>` : ''}
-        ${cl.lines.length ? `<ol class="cliff">${cl.lines.map(x => { const c = cliffParse(x); return `<li><span class="cl-text">${abilLink(b, esc(c.text))}</span>${cliffIcons(c.roles)}</li>`; }).join('')}</ol>` : '<p class="empty">No cliff notes yet.</p>'}
+        ${cl.lines.length ? `<ol class="cliff">${cl.lines.map(x => { const c = cliffParse(x), hc = /^HC:\s*/.test(c.text), text = hc ? c.text.replace(/^HC:\s*/, '') : c.text; return `<li>${hc ? HC_TAG : ''}<span class="cl-text">${abilLink(b, esc(text))}</span>${cliffIcons(c.roles)}</li>`; }).join('')}</ol>` : '<p class="empty">No cliff notes yet.</p>'}
         ${officerKey ? `<a class="hint" data-tab="stratnotes" data-snboss="${esc(b.id)}" href="#stratnotes">Edit cliff notes</a>` : ''}</div>
       <div class="card notes-card"><div class="card-head"><h2>&#128221; Officer notes</h2><span class="hint">${notes.length ? notes.length + ' note' + (notes.length === 1 ? '' : 's') : 'our own strat'}</span></div>
         ${notes.length ? notes.map((n, i) => noteHtml(n, b, !!officerKey, i, notes.length)).join('') : '<p class="empty">No officer notes for this boss yet.</p>'}
@@ -227,11 +269,9 @@ function stratBossHtml(cur) {
     ${typeof cdRaidHtml === 'function' ? cdRaidHtml(b.name) : ''}
     ${b.wipes && b.wipes.length ? `<div class="card wipes"><div class="card-head"><h2>&#9888; What wipes us</h2></div><ul>${b.wipes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     ${ach}
-    ${abilsOf(b).length ? `<div class="card"><div class="card-head"><h2>Boss abilities</h2><span class="hint">from the Adventure Guide &middot; hover for details${officerKey ? ' &middot; add pictures in Strat Notes' : ''}</span></div>
-      <div class="ab-grid">${abilsOf(b).map(a => `<span class="ab chip${abilPic(b, a.n) ? ' has-pic' : ''}" data-tip="${esc(abilTip(b, a))}">${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${esc(a.n)}</span>`).join('')}</div></div>`
-      : ABIL ? '' : `<div class="card"><p class="empty">Loading boss abilities…</p></div>`}
-    ${b.status !== 'ready' ? `<div class="card"><p class="empty">${b.status === 'draft' ? 'This guide is a short draft.' : 'The full guide for this boss isn\'t written yet.'} ${(b.links || []).length ? 'In the meantime, the guides below cover it.' : ''}</p></div>` : ''}
-    ${(b.links || []).length ? `<p class="sg-links">Full guides: ${b.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(' &middot; ')}</p>` : ''}`;
+    ${abilCard}
+    ${b.status !== 'ready' ? `<div class="card"><p class="empty">${b.status === 'draft' ? 'This guide is a short draft.' : 'The full guide for this boss isn\'t written yet.'} ${((b.links || []).length || (b.sources || []).length) ? 'In the meantime, the guides below cover it.' : ''}</p></div>` : ''}
+    ${stratSourcesHtml(b)}`;
 }
 
 function stratsRender() {
@@ -240,7 +280,8 @@ function stratsRender() {
   const cur = stratCurrent(), season = STRATS.seasons.find(s => s.id === stratSeason), raid = season.raids.find(r => r.id === stratRaid);
   const notesN = id => stratNotes(id).length;
   el.innerHTML = `<div class="st-nav">
-      <div class="st-row">${STRATS.seasons.map(s => `<a class="st-chip big${s.id === stratSeason ? ' on' : ''}" data-stseason="${s.id}">${esc(s.name)}</a>`).join('')}</div>
+      <div class="st-row">${STRATS.seasons.map(s => `<a class="st-chip big${s.id === stratSeason ? ' on' : ''}${seasonComingSoon(s) ? ' soon' : ''}" data-stseason="${s.id}">${esc(s.name)}${seasonComingSoon(s) ? ' <span class="soon-lbl">Coming Soon</span>' : ''}</a>`).join('')}</div>
+      ${comingSoonHtml(season)}
       <div class="st-row">${season.raids.map(r => `<a class="st-chip${r.id === stratRaid ? ' on' : ''}" data-straid="${r.id}">${esc(r.name)} <span class="n">${r.bosses.length}</span></a>`).join('')}</div>
     </div>
     <div class="st-bosses">${raid.bosses.map((b, i) => { const art = stratArt(b);
