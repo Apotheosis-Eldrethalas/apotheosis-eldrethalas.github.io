@@ -337,7 +337,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.100.18', updated: '2027-01-01', build: 4, slash: '/timeline',
+    id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.100.18', updated: '2027-01-01', build: 5, slash: '/timeline',
     tagline: "Blizzard's boss timeline, easier to read: what's coming, when, and a big warning for the next ability.",
     who: 'Raids and dungeons, tanks most of all',
     images: [],
