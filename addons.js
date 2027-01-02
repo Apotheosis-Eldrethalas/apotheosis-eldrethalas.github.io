@@ -384,7 +384,6 @@ const ADDONS = [
         <li><b>Say "Dispel" before debuffs or enrages my spec can remove.</b> On. It follows your spec and talents.</li>
         <li><b>Say "Danger" before deadly abilities.</b> Off.</li>
         <li><b>Recommended callouts</b> puts these back to the defaults. <b>Hear them</b> plays the chosen voice.</li>
-        <li><b>Hear them</b> plays both calls.</li>
       </ul></details>
       <details class="ad-opt"><summary>Break</summary><ul>
         <li><b>Say a break in group chat too.</b> On.</li>
@@ -393,7 +392,7 @@ const ADDONS = [
         <li>It shows what Blizzard's own boss timeline shows. A fight without a Blizzard timeline stays empty.</li>
         <li>It can run next to DBM or BigWigs, but you will then see two sets of timers.</li>
       </ul>`],
-      ['Credits', `<p>The voice is made with <a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener">Piper</a>, trained on <a href="https://www.openslr.org/60/" target="_blank" rel="noopener">LibriTTS</a> (CC BY 4.0).</p>`],
+      ['Credits', `<p>The Heart, Bella and Michael voices are made with <a href="https://huggingface.co/hexgrad/Kokoro-82M" target="_blank" rel="noopener">Kokoro-82M</a> (Apache 2.0). The Classic voice is made with <a href="https://github.com/rhasspy/piper" target="_blank" rel="noopener">Piper</a>, trained on <a href="https://www.openslr.org/60/" target="_blank" rel="noopener">LibriTTS</a> (CC BY 4.0).</p>`],
     ],
   },
   {
