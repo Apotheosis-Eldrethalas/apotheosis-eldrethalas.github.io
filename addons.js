@@ -337,7 +337,7 @@ const ADDONS = [
     ],
   },
   {
-    id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.99.0', updated: '2026-12-31', build: 3, slash: '/timeline',
+    id: 'timeline', name: 'Boss Timeline', zip: 'addons/BossTimeline.zip', version: '0.100.18', updated: '2027-01-01', build: 4, slash: '/timeline',
     tagline: "Blizzard's boss timeline, easier to read: what's coming, when, and a big warning for the next ability.",
     who: 'Raids and dungeons, tanks most of all',
     images: [],
@@ -353,7 +353,7 @@ const ADDONS = [
         <li><b>Coming up.</b> An ability 5 seconds away also shows big with a countdown and a sound, and shows who the boss is targeting.</li>
         <li><b>Late casts.</b> If the time is up but the boss hasn't cast yet, the icon waits at the bottom and pulses until it goes off.</li>
         <li><b>Big warnings.</b> Blizzard's more serious boss warnings, large in the middle of the screen with a sound.</li>
-        <li><b>Spoken calls.</b> In a tank spec, a voice calls tank hits about 5 seconds early. You can also turn on a "Danger" call for deadly abilities.</li>
+        <li><b>Spoken calls.</b> A voice says what matters to your role: tank hits about 5 seconds early in a tank spec, "Healing needed" in a healer spec, and "Dispel" when your spec can remove the effect. You can also turn on a "Danger" call for deadly abilities. There are four voices to pick from.</li>
         <li><b>Break timer.</b> A countdown bar for the whole group.</li>
       </ul>
       <figure class="ad-inline ad-wide"><a href="addons/img/timeline-track.png?v=3" target="_blank" rel="noopener"><img src="addons/img/timeline-track.png?v=3" alt="Illustration of the boss timeline and the coming-up icon" loading="lazy"></a><figcaption class="hint">Illustration drawn from the addon, not an in-game screenshot. Tap the picture to open it larger.</figcaption></figure>`],
@@ -378,8 +378,12 @@ const ADDONS = [
         <li><b>Show what's about to happen big</b> and its <b>sound.</b> Both on, 5 seconds before.</li>
         <li><b>Big boss warnings.</b> On.</li>
         <li><b>Show who the boss is targeting.</b> On.</li>
+        <li><b>Callout voice.</b> Heart. Also Bella, Michael and Classic (the original voice).</li>
         <li><b>Say "Tank hit" before tank hits.</b> On, only in a tank spec.</li>
+        <li><b>Say "Healing needed" before healer abilities.</b> On, only in a healer spec.</li>
+        <li><b>Say "Dispel" before debuffs or enrages my spec can remove.</b> On. It follows your spec and talents.</li>
         <li><b>Say "Danger" before deadly abilities.</b> Off.</li>
+        <li><b>Recommended callouts</b> puts these back to the defaults. <b>Hear them</b> plays the chosen voice.</li>
         <li><b>Hear them</b> plays both calls.</li>
       </ul></details>
       <details class="ad-opt"><summary>Break</summary><ul>
