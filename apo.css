@@ -581,6 +581,44 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .map-key i { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; color: #fff; font-style: normal; font-size: 9px; font-weight: 700; }
 .map-key i.dots { border: 1px dashed #8b8b8b; background: rgba(139,139,139,.15); }
 
+.strat-pos { border-top: 3px solid #4fbf7f; }
+.pos-flags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.pos-flag { font-size: 11px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+.pos-flag.ptr { background: rgba(227,179,65,.16); color: #e3c272; }
+.pos-flag.untested { background: rgba(229,72,77,.16); color: #ffb4b4; }
+.pos-flag.disagree { background: rgba(121,192,255,.14); color: #9ecbff; }
+.pos-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.pos-tab { border: 1px solid #2a4a37; background: #0f1c15; color: #cfe2d5; border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.pos-tab.on { background: #1f6a43; border-color: #4fbf7f; color: #fff; }
+.pos-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.pos-nav b { font-size: 14.5px; color: #f3fbf5; text-align: center; flex: 1; }
+.pos-step { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #2a4a37; background: #102019; color: #e8f6ee; font-size: 22px; line-height: 1; cursor: pointer; }
+.pos-shot { display: flex; justify-content: center; width: 100%; padding: 0; border: 1px solid #22382c; border-radius: 10px; background: #0b120e; cursor: zoom-in; }
+.pos-svg { width: min(100%, 640px); height: auto; display: block; }
+.pos-big .pos-svg { width: 100%; }
+.pos-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; font-size: 12px; color: #b7cbbd; }
+.pos-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.pos-sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(255,255,255,.25); }
+.pos-sw.boss { background: #6b1d1d; } .pos-sw.tank { background: #2f6fdb; border-radius: 2px; }
+.pos-sw.melee { background: #e5484d; } .pos-sw.ranged { background: #f0a14a; } .pos-sw.healer { background: #46a758; }
+.pos-sw.raid { background: #d7e4db; } .pos-sw.add { background: #7a4ad6; } .pos-sw.crystal { background: #f0c24b; transform: rotate(45deg); border-radius: 2px; }
+.pos-sw.orb { background: #6b3ad6; } .pos-sw.cannon { background: #8a9098; border-radius: 2px; } .pos-sw.object { background: #2fb5a8; border-radius: 2px; }
+.pos-sw.spread { background: transparent; border: 1px dashed #3e8ef7; } .pos-sw.stack { background: transparent; border: 1px dashed #46a758; }
+.pos-sw.safe { background: #46a758; } .pos-sw.pool { background: #a26cf0; } .pos-sw.eclipse { background: #3a1848; }
+.pos-sw.danger { background: #e5484d; } .pos-sw.arrow { background: #f0c24b; border-radius: 2px; width: 14px; height: 4px; }
+.pos-sw.mark { border-radius: 2px; }
+.pos-note { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: #d5e6da; }
+.pos-warn { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: #e3c272; }
+.pos-big { position: fixed; inset: 0; z-index: 80; background: rgba(3,8,5,.86); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pos-big-in { position: relative; width: min(920px, 100%); max-height: 94vh; overflow: auto; background: #0b120e; border: 1px solid #2a4a37; border-radius: 12px; padding: 12px; }
+.pos-big-in p { margin: 8px 0 0; text-align: center; color: #dce8df; font-weight: 700; }
+.pos-x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 8px; border: 1px solid #2a4a37; background: #102019; color: #fff; cursor: pointer; }
+@media (max-width: 420px) {
+  .pos-tab { font-size: 12px; padding: 5px 8px; }
+  .pos-nav b { font-size: 13px; }
+  .pos-legend { font-size: 11.5px; }
+}
+
 .ge-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
 @media (max-width: 900px) { .ge-groups { grid-template-columns: 1fr; } }
 .ge-group { background: #17181c; border: 1px solid #2c2d33; border-top: 3px solid var(--ge); border-radius: 12px; padding: 12px; }
