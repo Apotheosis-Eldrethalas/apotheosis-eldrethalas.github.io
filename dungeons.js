@@ -20,20 +20,20 @@ const DG_NEED_LABEL = {
   'PTR Utility / Stops / Tuning': 'PTR notes'
 };
 
-let WH = {}; try { WH = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { WH = {}; }
-Object.keys(WH).forEach(k => { if (!WH[k] || !WH[k].i) delete WH[k]; });
+let whCache = {}; try { whCache = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { whCache = {}; }
+Object.keys(whCache).forEach(k => { if (!whCache[k] || !whCache[k].i) delete whCache[k]; });
 function saveWhCache() {
   let stored = {};
   try { stored = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { stored = {}; }
-  Object.keys(stored).forEach(k => { if (stored[k] && stored[k].i && !(WH[k] && WH[k].i)) WH[k] = stored[k]; });
-  Object.keys(WH).forEach(k => { if (WH[k] && WH[k].i) stored[k] = WH[k]; });
+  Object.keys(stored).forEach(k => { if (stored[k] && stored[k].i && !(whCache[k] && whCache[k].i)) whCache[k] = stored[k]; });
+  Object.keys(whCache).forEach(k => { if (whCache[k] && whCache[k].i) stored[k] = whCache[k]; });
   try { localStorage.setItem('apoWH', JSON.stringify(stored)); } catch (e) { /* full */ }
 }
 const whQueue = [], whQueued = new Set(), whTries = {}; let whActive = 0, whTimer = 0;
 const abIcon = n => n ? 'https://wow.zamimg.com/images/wow/icons/large/' + n + '.jpg' : '';
 const spellIdOf = u => { const m = String(u || '').match(/spell=(\d+)/); return m ? m[1] : ''; };
 function whFill(ids) {
-  ids.forEach(id => { if (id && !WH[id] && !whQueued.has(id) && (whTries[id] || 0) < 3) { whQueued.add(id); whQueue.push(id); } });
+  ids.forEach(id => { if (id && !whCache[id] && !whQueued.has(id) && (whTries[id] || 0) < 3) { whQueued.add(id); whQueue.push(id); } });
   whPump();
 }
 function whPump() {
@@ -41,10 +41,10 @@ function whPump() {
     const id = whQueue.shift(); whActive++;
     fetch('https://nether.wowhead.com/tooltip/spell/' + id + '?dataEnv=1&locale=0').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
       const div = document.createElement('div'); div.innerHTML = String(j.tooltip || '').replace(/<br\s*\/?>/gi, ' ');
-      const q = div.querySelector('.q'); WH[id] = { i: j.icon || '', d: ((q || div).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 420) };
+      const q = div.querySelector('.q'); whCache[id] = { i: j.icon || '', d: ((q || div).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 420) };
     }).catch(() => { whTries[id] = (whTries[id] || 0) + 1; }).finally(() => {
       whActive--; whQueued.delete(id);
-      if (!WH[id] && (whTries[id] || 0) < 3) setTimeout(() => { whQueued.add(id); whQueue.push(id); whPump(); }, 1500 * (whTries[id] || 1));
+      if (!whCache[id] && (whTries[id] || 0) < 3) setTimeout(() => { whQueued.add(id); whQueue.push(id); whPump(); }, 1500 * (whTries[id] || 1));
       clearTimeout(whTimer);
       whTimer = setTimeout(() => { saveWhCache(); dgPaintIcons(); }, 300);
       whPump();
@@ -53,7 +53,7 @@ function whPump() {
 }
 function dgPaintIcons() {
   document.querySelectorAll('[data-dgspell]').forEach(el => {
-    const id = el.dataset.dgspell, w = WH[id]; if (!w) return;
+    const id = el.dataset.dgspell, w = whCache[id]; if (!w) return;
     if (w.i && !el.querySelector('img')) {
       const img = document.createElement('img'); img.src = abIcon(w.i); img.alt = ''; el.insertBefore(img, el.firstChild);
     }
@@ -116,7 +116,7 @@ const clsFromWcl = raw => String(raw || '').replace(/([a-z])([A-Z])/g, '$1 $2');
 function dgSpell(name, url) {
   const id = spellIdOf(url), label = name || 'Spell';
   if (!id) return esc(label);
-  const w = WH[id] || {};
+  const w = whCache[id] || {};
   const tip = `<div class="abtip"><div class="abt-h">${w.i ? `<img src="${abIcon(esc(w.i))}" alt="">` : ''}<b>${esc(label)}</b></div>${w.d ? `<p>${esc(w.d)}</p>` : ''}</div>`;
   const inner = `${w.i ? `<img src="${abIcon(esc(w.i))}" alt="">` : ''}${esc(label)}`;
   return url

@@ -9874,57 +9874,61 @@
        "lust": "First damage amp (Phase 1)",
        "hero": "Pop Hero on the first Rage of the Shackled damage amp in Phase 1",
        "style": "Three phases · eggs and platforms",
-       "summary": "The Serpent Mother. Phase 1 loops coils, waves and eggs into a damage amp; Phase 2 splits the raid to clear the Doomscale corridors; an intermission shatters the platform; Phase 3 is spread across breaking platforms until the final burn.",
+       "summary": "The Serpent Mother fights from the venom around one octagonal platform. Phase 1 loops coils, wave bands and eggs into a Venomous Heart burn. Phase 2 sends each group across the venom to a side corridor. The intermission coils the intact platform, then it splits into four quarters for Phase 3.",
        "cliff": [
-        "[T] MELEE AND TAIL ALWAYS COVERED. Empty = Mother's Wrath / Rattler Slam.",
-        "[THD] Spectral Coils: your group's soak only.",
-        "[D] No uncontrolled egg hatches.",
-        "[H] Every Serpent's Bite fully soaked, then spread for Volatile Purge.",
-        "[THD] Off the platform before Circling Prey."
+        "[T] MELEE AND TAIL ALWAYS COVERED. Empty = Mother's Wrath / Rattler Slam. Tanks stand on the rim in front of each.",
+        "[THD] Spectral Coils: your group's soak only. Intermission casts alternate 1-3-5 and 2-4-6.",
+        "[D] No uncontrolled egg hatches. Small eggs go to the cauldron before the big egg.",
+        "[H] Every Serpent's Bite fully soaked, circles kept separate, then spread for Volatile Purge.",
+        "[THD] Caustic Waves are bands, not a cone. Off the platform before Circling Prey, then rotate counter-clockwise."
        ],
        "phases": [
         {
          "t": "Phase 1: Fury of the Serpent Mother",
          "items": [
-          "Grab the 3 starting eggs on pull (touching them pulls the boss).",
-          "Loop: Spectral Coils, then Caustic Waves (run opposite the wing she pulls back), a submerge at the bubble marks, then an egg wave.",
-          "HC: Soak Spectral Coils in two groups (Normal lets everyone soak each one). Soaking pops your eggs, which is intended.",
-          "The first damage amp follows: Hero and all cooldowns on the Venomous Heart while dodging Falling Debris."
+          "Ula'tek is in the venom off the north edge. Gore Rattle is in the venom off the west or east edge, about 90 degrees from her.",
+          "T1 holds the rim in front of Ula'tek and returns to the red frontal after Mother's Wrath. T2 holds the rim in front of the tail.",
+          "Grab the 3 starting eggs near the center. Touching them pulls the boss.",
+          "Spectral Coils: two soak circles on the edge, one on each side of the tail. Each group takes one.",
+          "Caustic Waves: parallel bands sweep from the wing she pulls back, then from the opposite side. Heroic adds waves from the back and sides.",
+          "She dives and resurfaces at bubbles beside another edge. Follow her 90 degrees around the platform.",
+          "The phase ends with a 20 second Venomous Heart burn. Dodge Falling Debris."
          ]
         },
         {
          "t": "Phase 2: Children of the Doomscale",
          "items": [
-          "Cross to your assigned side with grips and rescues; save the Warlock gate for the way back.",
-          "Kill the Doomscale Warden in the corridor and cleave the Blightscale Clutch eggs it spawns. Interrupt Malice.",
-          "Snap Grasping Fangs two at a time, letting the DoT fall off between pairs.",
-          "Feed eggs into the Doomscale Cauldron, small first, the big Doomscale Egg last.",
-          "Interrupt the Weakened Doomscale's Anguished Cry, then gate back and stack for the second damage amp."
+          "Ula'tek is submerged. Cross the open venom west and east. There are no bridges.",
+          "Each side, outward: venom gap, landing stairs, Doomscale Cauldron, walled corridor with eggs and the Doomscale Warden, big Doomscale Egg at the back.",
+          "Stack on your Warden. Interrupt Malice. Snap Grasping Fangs two at a time.",
+          "Carry small eggs to the cauldron first, and the big egg last.",
+          "Return to the center with a Warlock gateway and stack for the second burn."
          ]
         },
         {
          "t": "Intermission: The Shattering",
          "items": [
-          "Pick up all eggs. HC: Spectral Coils alternate: Group 1 takes casts 1, 3, 5; Group 2 takes 2, 4, 6.",
-          "The platform breaks into four: stand to the side, avoid the middle, and ride the knock-up into Phase 3."
+          "The octagon is still intact. Pick up eggs falling near the center.",
+          "Six Spectral Coils land one after another around the edge. Group 1 takes 1, 3 and 5. Group 2 takes 2, 4 and 6.",
+          "After the sixth coil, move to the outer edges of the four quarters. The platform splits."
          ]
         },
         {
          "t": "Phase 3: Ula'tek's Ascension",
          "items": [
-          "Melee on the boss platform; ranged and healers counter-clockwise.",
-          "Serpent's Bite hits one melee, one healer and one ranged: three soak groups, fully soak, then spread for Volatile Purge.",
-          "Move off the platform before Circling Prey breaks it.",
-          "Each Call of the Serpent spawns a Blightscale Shrieker: taunt and kill fast, interrupt Vicious Echoes, never let Acidic Expulsion pass 2 stacks.",
-          "The second platform break is the hardest moment: every defensive.",
-          "Last platform: final Bite, dodge the last wave, spread for the Purge, then burn her before the final break."
+          "Four quarter-octagons, split by venom channels, with a whirlpool at the old center.",
+          "Tanks and melee stay on her quarter. Ranged and healers start one quarter counter-clockwise, healers nearer her side.",
+          "Three Serpent's Bite circles: melee, healer and ranged. Keep them separate, soak fully, then spread.",
+          "Caustic Waves fire from Ula'tek. Orbs in front of her mark the bands. Stand in the gaps.",
+          "Leave the platform before Circling Prey. Rotate counter-clockwise: northwest, southwest, southeast, northeast.",
+          "On the last platform every soak group shares it: ranged left, healers center, melee right."
          ]
         }
        ],
        "tank": [
-        "Keep the boss's melee AND the tail covered at all times: an empty melee triggers Mother's Wrath, an empty tail triggers Rattler Slam.",
-        "Swap during casts or waves, never on open GCDs. Swap on high Stone Venom stacks.",
-        "Cooldowns for both damage amps, and big personals for the second Phase 3 platform break."
+        "Ula'tek and Gore Rattle both stay in the venom off the platform edge. T1 stands on the rim in front of her. T2 stands on the rim in front of the tail.",
+        "Mother's Wrath knocks the boss tank back. Return to the red frontal on the rim. An empty tail triggers Rattler Slam.",
+        "Swap during waves or casts, never on an open global. In Phase 3 the tanks stay on her quarter."
        ],
        "healer": [
         "Necrotic Vapors: constant, growing raid Nature DoT.",
@@ -9932,9 +9936,10 @@
         "Poison dispels needed. An untended Serpent's Bite becomes a Calcified Corpse that kills the raid."
        ],
        "raid": [
-        "Interrupts: Malice (Warden), Anguished Cry (Weakened Doomscale), Vicious Echoes (Shrieker).",
-        "Run opposite the Caustic Waves wing; dodge Falling Debris and Virulent Spit.",
-        "Snap Grasping Fangs in pairs to avoid Blight Vein."
+        "Interrupts: Malice on the Warden, Anguished Cry on the Weakened Doomscale, Vicious Echoes on the Shrieker.",
+        "Caustic Waves are parallel bands. Move out of the bands, and in Phase 3 stand in the gaps where there are no orbs.",
+        "Phase 2: cross the venom to your corridor, feed small eggs first, then the big egg, and gateway back.",
+        "Phase 3: rotate counter-clockwise when Circling Prey breaks the current quarter."
        ],
        "wipes": [
         "An untended Serpent's Bite (Calcified Corpse).",
@@ -9949,7 +9954,8 @@
          "The whole raid soaks each Spectral Coils together."
         ],
         "heroic": [
-         "Spectral Coils split into two groups; in the intermission they alternate 1-3-5 / 2-4-6."
+         "Spectral Coils split into two groups. In the intermission they alternate 1-3-5 and 2-4-6.",
+         "Caustic Waves also come from the back and sides."
         ],
         "mythic": [
          "Our sources haven't listed the Mythic changes yet: see the full guides."
@@ -9957,890 +9963,343 @@
        },
        "positions": [
         {
-         "title": "Phase 1: two coil groups, run off the wave",
+         "title": "Phase 1: boss and tail in the venom, coils on the edge",
          "phase": "Phase 1",
-         "note": "One tank stays in melee and the other covers the tail. Heroic soaks the coils in two groups. When she pulls a wing back, run to the other side. Grab eggs, and keep green waves off them.",
+         "note": "Ula'tek sits in the venom just off the north edge, and Gore Rattle sits in the venom off the west edge. T1 holds the north rim in front of her and steps back into the red frontal after Mother's Wrath. T2 holds the west rim in front of the tail. Three eggs sit near the center; touching one pulls her. Group 1 and Group 2 each take one Spectral Coils circle, one on each side of the tail. Caustic Waves are parallel bands that sweep across the platform from the wing she pulls back, then from the opposite side. Heroic also sends waves from the back and sides. She later dives and resurfaces at bubbles beside another edge; the raid follows her 90 degrees around the platform. The phase ends with a 20 second Venomous Heart burn while Falling Debris lands.",
          "room": {
           "shape": "areas",
-          "label": "Tomb of Ula'tek",
+          "label": "Ula'tek's platform",
           "areas": [
-           {
-            "k": "wall",
-            "pts": [
-             [
-              31.52,
-              6
-             ],
-             [
-              68.48,
-              6
-             ],
-             [
-              94,
-              28.04
-             ],
-             [
-              94,
-              59.96
-             ],
-             [
-              68.48,
-              82
-             ],
-             [
-              31.52,
-              82
-             ],
-             [
-              6,
-              59.96
-             ],
-             [
-              6,
-              28.04
-             ]
-            ]
-           },
            {
             "k": "venom",
             "pts": [
              [
-              33.2,
-              10
+              2,
+              4
              ],
              [
-              66.8,
-              10
+              98,
+              4
              ],
              [
-              90,
-              29.72
-             ],
-             [
-              90,
-              58.28
-             ],
-             [
-              66.8,
-              78
-             ],
-             [
-              33.2,
-              78
-             ],
-             [
-              10,
-              58.28
-             ],
-             [
-              10,
-              29.72
-             ]
-            ]
-           },
-           {
-            "k": "ledge",
-            "pts": [
-             [
-              8,
-              18
-             ],
-             [
-              22,
-              10
-             ],
-             [
-              28,
-              22
-             ],
-             [
-              16,
-              30
-             ]
-            ],
-            "l": "wing",
-            "lx": 16,
-            "ly": 20
-           },
-           {
-            "k": "ledge",
-            "pts": [
-             [
-              78,
-              10
-             ],
-             [
-              92,
-              18
-             ],
-             [
-              84,
-              30
-             ],
-             [
-              72,
-              22
-             ]
-            ],
-            "l": "wing",
-            "lx": 84,
-            "ly": 20
-           },
-           {
-            "k": "ledge",
-            "pts": [
-             [
-              8,
-              62
-             ],
-             [
-              20,
-              70
-             ],
-             [
-              28,
-              58
-             ],
-             [
-              16,
-              52
-             ]
-            ],
-            "l": "wing",
-            "lx": 16,
-            "ly": 62
-           },
-           {
-            "k": "ledge",
-            "pts": [
-             [
-              80,
-              70
-             ],
-             [
-              92,
-              62
-             ],
-             [
-              84,
-              52
-             ],
-             [
-              72,
-              58
-             ]
-            ],
-            "l": "wing",
-            "lx": 84,
-            "ly": 62
-           },
-           {
-            "k": "platform",
-            "pts": [
-             [
-              44.96,
-              32
-             ],
-             [
-              55.04,
-              32
-             ],
-             [
-              62,
-              37.8
-             ],
-             [
-              62,
-              46.2
-             ],
-             [
-              55.04,
-              52
-             ],
-             [
-              44.96,
-              52
-             ],
-             [
-              38,
-              46.2
-             ],
-             [
-              38,
-              37.8
-             ]
-            ],
-            "l": "dais",
-            "lx": 50,
-            "ly": 42
-           },
-           {
-            "k": "bridge",
-            "pts": [
-             [
-              44,
-              76
-             ],
-             [
-              56,
-              76
-             ],
-             [
-              56,
+              98,
               88
              ],
              [
-              44,
+              2,
               88
              ]
-            ],
-            "l": "to altar",
-            "lx": 50,
-            "ly": 84
-           }
-          ],
-          "marks": [
-           {
-            "k": "entrance",
-            "x": 50,
-            "y": 88,
-            "l": "in"
-           }
-          ]
-         },
-         "zones": [
-          {
-           "k": "stack",
-           "x": 28,
-           "y": 48,
-           "r": 8,
-           "l": "coil"
-          },
-          {
-           "k": "stack",
-           "x": 72,
-           "y": 48,
-           "r": 8,
-           "l": "coil"
-          },
-          {
-           "k": "cone",
-           "x": 50,
-           "y": 20,
-           "x2": 50,
-           "y2": 68,
-           "spread": 16,
-           "l": "wave"
-          }
-         ],
-         "units": [
-          {
-           "k": "boss",
-           "x": 50,
-           "y": 20,
-           "l": "Ula'tek"
-          },
-          {
-           "k": "T1",
-           "x": 50,
-           "y": 26
-          },
-          {
-           "k": "T2",
-           "x": 62,
-           "y": 58
-          },
-          {
-           "k": "raid",
-           "x": 28,
-           "y": 48,
-           "r": 4,
-           "l": "Group 1"
-          },
-          {
-           "k": "raid",
-           "x": 72,
-           "y": 48,
-           "r": 4,
-           "l": "Group 2"
-          },
-          {
-           "k": "healer",
-           "x": 74,
-           "y": 64
-          },
-          {
-           "k": "orb",
-           "x": 24,
-           "y": 64,
-           "l": "egg"
-          }
-         ],
-         "markers": [
-          {
-           "k": "star",
-           "x": 32,
-           "y": 30
-          },
-          {
-           "k": "circle",
-           "x": 68,
-           "y": 30
-          }
-         ],
-         "arrows": [
-          {
-           "x": 50,
-           "y": 58,
-           "x2": 28,
-           "y2": 58,
-           "l": "dodge"
-          }
-         ]
-        },
-        {
-         "title": "Phase 2: each group takes a side corridor",
-         "phase": "Phase 2",
-         "note": "Cross to your assigned side. Kill the warden, snap tethers two at a time, and feed eggs into the cauldron, small eggs first. Save the gate for the trip back.",
-         "room": {
-          "shape": "areas",
-          "label": "Side corridors",
-          "areas": [
-           {
-            "k": "wall",
-            "pts": [
-             [
-              4,
-              16
-             ],
-             [
-              96,
-              16
-             ],
-             [
-              96,
-              78
-             ],
-             [
-              4,
-              78
-             ]
-            ]
-           },
-           {
-            "k": "venom",
-            "pts": [
-             [
-              34,
-              20
-             ],
-             [
-              66,
-              20
-             ],
-             [
-              66,
-              74
-             ],
-             [
-              34,
-              74
-             ]
-            ],
-            "l": "venom",
-            "lx": 50,
-            "ly": 48
-           },
-           {
-            "k": "ledge",
-            "pts": [
-             [
-              6,
-              22
-             ],
-             [
-              32,
-              22
-             ],
-             [
-              32,
-              72
-             ],
-             [
-              6,
-              72
-             ]
-            ],
-            "l": "left",
-            "lx": 18,
-            "ly": 28
-           },
-           {
-            "k": "ledge",
-            "pts": [
-             [
-              68,
-              22
-             ],
-             [
-              94,
-              22
-             ],
-             [
-              94,
-              72
-             ],
-             [
-              68,
-              72
-             ]
-            ],
-            "l": "right",
-            "lx": 82,
-            "ly": 28
-           },
-           {
-            "k": "platform",
-            "pts": [
-             [
-              45.8,
-              38
-             ],
-             [
-              54.2,
-              38
-             ],
-             [
-              60,
-              42.64
-             ],
-             [
-              60,
-              49.36
-             ],
-             [
-              54.2,
-              54
-             ],
-             [
-              45.8,
-              54
-             ],
-             [
-              40,
-              49.36
-             ],
-             [
-              40,
-              42.64
-             ]
-            ],
-            "l": "dais",
-            "lx": 50,
-            "ly": 46
-           },
-           {
-            "k": "door",
-            "x": 28,
-            "y": 44,
-            "w": 8,
-            "h": 6,
-            "l": "gate",
-            "lx": 32,
-            "ly": 42
-           },
-           {
-            "k": "door",
-            "x": 64,
-            "y": 44,
-            "w": 8,
-            "h": 6,
-            "l": "gate",
-            "lx": 68,
-            "ly": 42
-           }
-          ]
-         },
-         "zones": [
-          {
-           "k": "safe",
-           "x": 8,
-           "y": 30,
-           "w": 28,
-           "h": 32,
-           "l": "left"
-          },
-          {
-           "k": "safe",
-           "x": 64,
-           "y": 30,
-           "w": 28,
-           "h": 32,
-           "l": "right"
-          }
-         ],
-         "units": [
-          {
-           "k": "raid",
-           "x": 22,
-           "y": 46,
-           "l": "Group 1"
-          },
-          {
-           "k": "raid",
-           "x": 78,
-           "y": 46,
-           "l": "Group 2"
-          },
-          {
-           "k": "add",
-           "x": 22,
-           "y": 36,
-           "l": "Warden"
-          },
-          {
-           "k": "add",
-           "x": 78,
-           "y": 36,
-           "l": "Warden"
-          },
-          {
-           "k": "object",
-           "x": 14,
-           "y": 56,
-           "l": "Cauldron"
-          },
-          {
-           "k": "object",
-           "x": 86,
-           "y": 56,
-           "l": "Cauldron"
-          },
-          {
-           "k": "T1",
-           "x": 22,
-           "y": 52
-          },
-          {
-           "k": "T2",
-           "x": 78,
-           "y": 52
-          },
-          {
-           "k": "healer",
-           "x": 30,
-           "y": 56
-          }
-         ],
-         "markers": [
-          {
-           "k": "moon",
-           "x": 14,
-           "y": 50
-          },
-          {
-           "k": "square",
-           "x": 86,
-           "y": 50
-          }
-         ]
-        },
-        {
-         "title": "Intermission: alternate coil soaks, stay off the middle",
-         "phase": "Shattering",
-         "note": "Pick up every egg. Group 1 soaks the odd coil casts, Group 2 soaks the even ones. When the platform breaks, stand to the side and stay out of the middle.",
-         "room": {
-          "shape": "areas",
-          "label": "Shattering floor",
-          "areas": [
-           {
-            "k": "wall",
-            "pts": [
-             [
-              31.52,
-              8
-             ],
-             [
-              68.48,
-              8
-             ],
-             [
-              94,
-              30.04
-             ],
-             [
-              94,
-              61.96
-             ],
-             [
-              68.48,
-              84
-             ],
-             [
-              31.52,
-              84
-             ],
-             [
-              6,
-              61.96
-             ],
-             [
-              6,
-              30.04
-             ]
-            ]
-           },
-           {
-            "k": "venom",
-            "pts": [
-             [
-              33.2,
-              12
-             ],
-             [
-              66.8,
-              12
-             ],
-             [
-              90,
-              31.72
-             ],
-             [
-              90,
-              60.28
-             ],
-             [
-              66.8,
-              80
-             ],
-             [
-              33.2,
-              80
-             ],
-             [
-              10,
-              60.28
-             ],
-             [
-              10,
-              31.72
-             ]
             ]
            },
            {
             "k": "platform",
             "pts": [
              [
-              38,
-              34
+              39.08,
+              22
              ],
              [
-              62,
-              34
+              60.92,
+              22
              ],
              [
-              62,
-              58
+              76,
+              37.08
              ],
              [
-              38,
-              58
+              76,
+              58.92
+             ],
+             [
+              60.92,
+              74
+             ],
+             [
+              39.08,
+              74
+             ],
+             [
+              24,
+              58.92
+             ],
+             [
+              24,
+              37.08
              ]
             ],
-            "l": "breaking",
+            "l": "platform",
             "lx": 50,
-            "ly": 46
+            "ly": 28
            },
            {
-            "k": "ledge",
+            "k": "floor",
             "pts": [
              [
-              10,
-              28
+              34,
+              32
              ],
              [
-              32,
-              24
+              48,
+              32
+             ],
+             [
+              48,
+              46
              ],
              [
               34,
-              48
-             ],
-             [
-              12,
-              52
+              46
              ]
             ],
-            "l": "odd",
-            "lx": 22,
-            "ly": 38
+            "fill": "#15241c",
+            "stroke": "#2f4a3a"
            },
            {
-            "k": "ledge",
+            "k": "floor",
             "pts": [
              [
-              68,
-              44
+              52,
+              32
              ],
              [
-              90,
-              40
+              66,
+              32
              ],
              [
-              88,
-              68
+              66,
+              46
+             ],
+             [
+              52,
+              46
+             ]
+            ],
+            "fill": "#15241c",
+            "stroke": "#2f4a3a"
+           },
+           {
+            "k": "floor",
+            "pts": [
+             [
+              34,
+              50
+             ],
+             [
+              48,
+              50
+             ],
+             [
+              48,
+              64
+             ],
+             [
+              34,
+              64
+             ]
+            ],
+            "fill": "#15241c",
+            "stroke": "#2f4a3a"
+           },
+           {
+            "k": "floor",
+            "pts": [
+             [
+              52,
+              50
+             ],
+             [
+              66,
+              50
              ],
              [
               66,
               64
+             ],
+             [
+              52,
+              64
              ]
             ],
-            "l": "even",
-            "lx": 78,
-            "ly": 54
+            "fill": "#15241c",
+            "stroke": "#2f4a3a"
+           },
+           {
+            "k": "floor",
+            "pts": [
+             [
+              44,
+              42
+             ],
+             [
+              56,
+              42
+             ],
+             [
+              56,
+              54
+             ],
+             [
+              44,
+              54
+             ]
+            ],
+            "fill": "#1a2c22",
+            "stroke": "#8fbf9c",
+            "l": "serpent",
+            "lx": 50,
+            "ly": 48
            }
           ]
          },
          "zones": [
           {
            "k": "danger",
-           "x": 50,
-           "y": 46,
-           "r": 10,
-           "l": "middle"
+           "x": 42,
+           "y": 18,
+           "w": 16,
+           "h": 7,
+           "l": "frontal"
           },
           {
            "k": "stack",
-           "x": 28,
-           "y": 36,
-           "r": 7,
-           "l": "odd"
+           "x": 30,
+           "y": 34,
+           "r": 5.5,
+           "l": "coil"
           },
           {
            "k": "stack",
-           "x": 72,
-           "y": 56,
-           "r": 7,
-           "l": "even"
+           "x": 30,
+           "y": 62,
+           "r": 5.5,
+           "l": "coil"
+          },
+          {
+           "k": "wave",
+           "x": 68,
+           "y": 44,
+           "x2": 34,
+           "y2": 44,
+           "spread": 10,
+           "n": 4,
+           "c": "#3dcc5a",
+           "l": "waves",
+           "ly": -7,
+           "lx": 16
+          },
+          {
+           "k": "wave",
+           "x": 34,
+           "y": 62,
+           "x2": 68,
+           "y2": 62,
+           "spread": 8,
+           "n": 3,
+           "c": "#7dcc4a",
+           "l": "then opposite",
+           "ly": 6,
+           "lx": -14
           }
          ],
          "units": [
           {
-           "k": "raid",
+           "k": "boss",
+           "x": 50,
+           "y": 11,
+           "l": "Ula'tek"
+          },
+          {
+           "k": "add",
+           "x": 11,
+           "y": 48,
+           "l": "Gore Rattle"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 24
+          },
+          {
+           "k": "T2",
            "x": 26,
+           "y": 48
+          },
+          {
+           "k": "raid",
+           "x": 30,
            "y": 34,
-           "r": 4,
+           "r": 3.2,
            "l": "Group 1"
           },
           {
            "k": "raid",
-           "x": 74,
-           "y": 58,
-           "r": 4,
+           "x": 30,
+           "y": 62,
+           "r": 3.2,
            "l": "Group 2"
           },
           {
-           "k": "healer",
-           "x": 26,
-           "y": 56
-          },
-          {
-           "k": "T1",
-           "x": 22,
-           "y": 68
-          },
-          {
-           "k": "T2",
-           "x": 78,
-           "y": 70
+           "k": "orb",
+           "x": 43,
+           "y": 38,
+           "l": "egg"
           },
           {
            "k": "orb",
-           "x": 30,
-           "y": 46,
+           "x": 57,
+           "y": 38,
            "l": "egg"
+          },
+          {
+           "k": "orb",
+           "x": 50,
+           "y": 56,
+           "l": "egg"
+          }
+         ],
+         "labels": [
+          {
+           "x": 80,
+           "y": 16,
+           "l": "bubbles"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 62,
+           "y": 28,
+           "x2": 74,
+           "y2": 20,
+           "l": "follow"
           }
          ]
         },
         {
-         "title": "Phase 3: melee on the boss, three bite soaks",
-         "phase": "Phase 3",
-         "note": "Tanks and melee stay on her platform. Ranged and healers start one platform over. Split into three soak groups for the bite, soak fully, then spread. Leave a platform before it breaks.",
+         "title": "Phase 2: cross the venom to each corridor",
+         "phase": "Phase 2",
+         "note": "Ula'tek is submerged. Each group crosses open venom, with no bridge, to the stairs on its side. Outward from the platform: venom gap, landing stairs, Doomscale Cauldron, then a walled corridor with eggs and the Doomscale Warden, and the big Doomscale Egg at the back. Stack on your Warden. Carry the small eggs to the cauldron first and the big egg last. Come back to the center with a Warlock gateway and stack for the second burn.",
          "room": {
           "shape": "areas",
-          "label": "Four platforms",
+          "label": "Side corridors",
           "areas": [
-           {
-            "k": "wall",
-            "pts": [
-             [
-              31.52,
-              8
-             ],
-             [
-              68.48,
-              8
-             ],
-             [
-              94,
-              30.04
-             ],
-             [
-              94,
-              61.96
-             ],
-             [
-              68.48,
-              84
-             ],
-             [
-              31.52,
-              84
-             ],
-             [
-              6,
-              61.96
-             ],
-             [
-              6,
-              30.04
-             ]
-            ]
-           },
            {
             "k": "venom",
             "pts": [
              [
-              32.78,
-              11
+              2,
+              4
              ],
              [
-              67.22,
-              11
+              98,
+              4
              ],
              [
-              91,
-              31.3
+              98,
+              88
              ],
              [
-              91,
-              60.7
-             ],
-             [
-              67.22,
-              81
-             ],
-             [
-              32.78,
-              81
-             ],
-             [
-              9,
-              60.7
-             ],
-             [
-              9,
-              31.3
+              2,
+              88
              ]
             ]
            },
@@ -10848,97 +10307,444 @@
             "k": "platform",
             "pts": [
              [
-              36,
-              10
+              43,
+              33
              ],
              [
-              64,
-              10
+              57,
+              33
              ],
              [
-              64,
-              32
+              65,
+              41
              ],
              [
-              36,
-              32
+              65,
+              55
+             ],
+             [
+              57,
+              63
+             ],
+             [
+              43,
+              63
+             ],
+             [
+              35,
+              55
+             ],
+             [
+              35,
+              41
              ]
             ],
-            "l": "boss",
+            "l": "platform",
             "lx": 50,
-            "ly": 16
+            "ly": 37
+           },
+           {
+            "k": "wall",
+            "pts": [
+             [
+              2,
+              26
+             ],
+             [
+              16,
+              26
+             ],
+             [
+              16,
+              70
+             ],
+             [
+              2,
+              70
+             ]
+            ],
+            "l": "corridor",
+            "lx": 9,
+            "ly": 29
+           },
+           {
+            "k": "wall",
+            "pts": [
+             [
+              84,
+              26
+             ],
+             [
+              98,
+              26
+             ],
+             [
+              98,
+              70
+             ],
+             [
+              84,
+              70
+             ]
+            ],
+            "l": "corridor",
+            "lx": 91,
+            "ly": 29
+           },
+           {
+            "k": "ledge",
+            "pts": [
+             [
+              22,
+              42
+             ],
+             [
+              28,
+              42
+             ],
+             [
+              28,
+              54
+             ],
+             [
+              22,
+              54
+             ]
+            ],
+            "l": "stairs",
+            "lx": 25,
+            "ly": 39
+           },
+           {
+            "k": "ledge",
+            "pts": [
+             [
+              72,
+              42
+             ],
+             [
+              78,
+              42
+             ],
+             [
+              78,
+              54
+             ],
+             [
+              72,
+              54
+             ]
+            ],
+            "l": "stairs",
+            "lx": 75,
+            "ly": 39
+           },
+           {
+            "k": "object",
+            "x": 17.2,
+            "y": 45.5,
+            "w": 4,
+            "h": 5,
+            "l": "cauldron",
+            "lx": 19.2,
+            "ly": 57,
+            "fill": "#4a3a22",
+            "stroke": "#e3c272"
+           },
+           {
+            "k": "object",
+            "x": 78.8,
+            "y": 45.5,
+            "w": 4,
+            "h": 5,
+            "l": "cauldron",
+            "lx": 80.8,
+            "ly": 57,
+            "fill": "#4a3a22",
+            "stroke": "#e3c272"
+           }
+          ]
+         },
+         "units": [
+          {
+           "k": "orb",
+           "x": 8,
+           "y": 34,
+           "l": "big egg"
+          },
+          {
+           "k": "add",
+           "x": 9,
+           "y": 46,
+           "l": "Warden"
+          },
+          {
+           "k": "raid",
+           "x": 9,
+           "y": 46,
+           "r": 3.2,
+           "l": "stack"
+          },
+          {
+           "k": "orb",
+           "x": 8,
+           "y": 60,
+           "l": "egg"
+          },
+          {
+           "k": "orb",
+           "x": 13,
+           "y": 62,
+           "l": "egg"
+          },
+          {
+           "k": "orb",
+           "x": 92,
+           "y": 34,
+           "l": "big egg"
+          },
+          {
+           "k": "add",
+           "x": 91,
+           "y": 46,
+           "l": "Warden"
+          },
+          {
+           "k": "raid",
+           "x": 91,
+           "y": 46,
+           "r": 3.2,
+           "l": "stack"
+          },
+          {
+           "k": "orb",
+           "x": 87,
+           "y": 62,
+           "l": "egg"
+          },
+          {
+           "k": "orb",
+           "x": 92,
+           "y": 60,
+           "l": "egg"
+          },
+          {
+           "k": "object",
+           "x": 50,
+           "y": 48,
+           "l": "gateway"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 35,
+           "y": 48,
+           "x2": 28,
+           "y2": 48,
+           "l": "cross"
+          },
+          {
+           "x": 65,
+           "y": 48,
+           "x2": 72,
+           "y2": 48,
+           "l": "cross"
+          }
+         ],
+         "labels": [
+          {
+           "x": 50,
+           "y": 14,
+           "l": "submerged"
+          }
+         ]
+        },
+        {
+         "title": "Intermission: six coils, then the outer edges",
+         "phase": "Shattering",
+         "note": "The octagon is still whole and Ula'tek is submerged. Eggs fall near the center. Six Spectral Coils land one after another around the edge, with spectral tails rising from the venom. Group 1 takes casts 1, 3 and 5. Group 2 takes 2, 4 and 6. The numbered spots are an example. After the sixth coil, everyone moves to the outer edges of the four quarters before the platform splits.",
+         "room": {
+          "shape": "areas",
+          "label": "Intact platform",
+          "areas": [
+           {
+            "k": "venom",
+            "pts": [
+             [
+              2,
+              4
+             ],
+             [
+              98,
+              4
+             ],
+             [
+              98,
+              88
+             ],
+             [
+              2,
+              88
+             ]
+            ]
            },
            {
             "k": "platform",
             "pts": [
              [
-              6,
-              32
+              39.08,
+              22
              ],
              [
-              30,
-              32
+              60.92,
+              22
              ],
              [
-              30,
-              58
+              76,
+              37.08
              ],
              [
-              6,
-              58
+              76,
+              58.92
+             ],
+             [
+              60.92,
+              74
+             ],
+             [
+              39.08,
+              74
+             ],
+             [
+              24,
+              58.92
+             ],
+             [
+              24,
+              37.08
              ]
             ],
-            "l": "next",
-            "lx": 18,
-            "ly": 36
-           },
-           {
-            "k": "platform",
-            "pts": [
-             [
-              70,
-              32
-             ],
-             [
-              94,
-              32
-             ],
-             [
-              94,
-              58
-             ],
-             [
-              70,
-              58
-             ]
-            ],
-            "l": "right",
-            "lx": 82,
-            "ly": 36
-           },
-           {
-            "k": "platform",
-            "pts": [
-             [
-              36,
-              60
-             ],
-             [
-              64,
-              60
-             ],
-             [
-              64,
-              82
-             ],
-             [
-              36,
-              82
-             ]
-            ],
-            "l": "back",
+            "l": "platform",
             "lx": 50,
-            "ly": 74
+            "ly": 28
+           },
+           {
+            "k": "floor",
+            "pts": [
+             [
+              34,
+              32
+             ],
+             [
+              48,
+              32
+             ],
+             [
+              48,
+              46
+             ],
+             [
+              34,
+              46
+             ]
+            ],
+            "fill": "#15241c",
+            "stroke": "#2f4a3a"
+           },
+           {
+            "k": "floor",
+            "pts": [
+             [
+              52,
+              32
+             ],
+             [
+              66,
+              32
+             ],
+             [
+              66,
+              46
+             ],
+             [
+              52,
+              46
+             ]
+            ],
+            "fill": "#15241c",
+            "stroke": "#2f4a3a"
+           },
+           {
+            "k": "floor",
+            "pts": [
+             [
+              34,
+              50
+             ],
+             [
+              48,
+              50
+             ],
+             [
+              48,
+              64
+             ],
+             [
+              34,
+              64
+             ]
+            ],
+            "fill": "#15241c",
+            "stroke": "#2f4a3a"
+           },
+           {
+            "k": "floor",
+            "pts": [
+             [
+              52,
+              50
+             ],
+             [
+              66,
+              50
+             ],
+             [
+              66,
+              64
+             ],
+             [
+              52,
+              64
+             ]
+            ],
+            "fill": "#15241c",
+            "stroke": "#2f4a3a"
+           },
+           {
+            "k": "floor",
+            "pts": [
+             [
+              44,
+              42
+             ],
+             [
+              56,
+              42
+             ],
+             [
+              56,
+              54
+             ],
+             [
+              44,
+              54
+             ]
+            ],
+            "fill": "#1a2c22",
+            "stroke": "#8fbf9c",
+            "l": "serpent",
+            "lx": 50,
+            "ly": 48
            }
           ]
          },
@@ -10946,69 +10752,398 @@
           {
            "k": "stack",
            "x": 50,
+           "y": 25,
+           "r": 4.2,
+           "l": "1"
+          },
+          {
+           "k": "stack",
+           "x": 70,
+           "y": 36,
+           "r": 4.2,
+           "l": "2"
+          },
+          {
+           "k": "stack",
+           "x": 70,
+           "y": 60,
+           "r": 4.2,
+           "l": "3"
+          },
+          {
+           "k": "stack",
+           "x": 50,
+           "y": 71,
+           "r": 4.2,
+           "l": "4"
+          },
+          {
+           "k": "stack",
+           "x": 30,
+           "y": 60,
+           "r": 4.2,
+           "l": "5"
+          },
+          {
+           "k": "stack",
+           "x": 30,
+           "y": 36,
+           "r": 4.2,
+           "l": "6"
+          }
+         ],
+         "units": [
+          {
+           "k": "orb",
+           "x": 40,
+           "y": 48,
+           "l": "egg"
+          },
+          {
+           "k": "orb",
+           "x": 60,
+           "y": 48,
+           "l": "egg"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 25,
+           "r": 2.4,
+           "l": "G1"
+          },
+          {
+           "k": "raid",
+           "x": 70,
+           "y": 60,
+           "r": 2.4,
+           "l": "G1"
+          },
+          {
+           "k": "raid",
+           "x": 30,
+           "y": 60,
+           "r": 2.4,
+           "l": "G1"
+          },
+          {
+           "k": "ranged",
+           "x": 70,
+           "y": 36,
+           "r": 2.4,
+           "l": "G2"
+          },
+          {
+           "k": "ranged",
+           "x": 50,
+           "y": 71,
+           "r": 2.4,
+           "l": "G2"
+          },
+          {
+           "k": "ranged",
+           "x": 30,
+           "y": 36,
+           "r": 2.4,
+           "l": "G2"
+          },
+          {
+           "k": "add",
+           "x": 50,
+           "y": 10,
+           "l": "tail"
+          },
+          {
+           "k": "add",
+           "x": 88,
+           "y": 48,
+           "l": "tail"
+          },
+          {
+           "k": "add",
+           "x": 50,
+           "y": 84,
+           "l": "tail"
+          },
+          {
+           "k": "add",
+           "x": 12,
+           "y": 48,
+           "l": "tail"
+          }
+         ],
+         "labels": [
+          {
+           "x": 78,
+           "y": 84,
+           "l": "then outer edges"
+          }
+         ]
+        },
+        {
+         "title": "Phase 3: four quarters, rotate counter-clockwise",
+         "phase": "Phase 3",
+         "note": "The platform is four quarter-octagons split by north-south and east-west venom channels, with a whirlpool where the center was. Example start: Ula'tek is in the venom outside the northwest quarter. Tanks and melee stay on northwest. Ranged and healers start on southwest, healers nearer her side. Three Serpent's Bite circles stay separate: melee on northwest, healer and ranged on southwest. Soak, then spread for Volatile Purge. Caustic Waves fire from her across the platforms; orbs in front of her mark the bands, and the gaps are where there are no orbs. Circling Prey destroys the current platform. Rotate counter-clockwise: northwest, southwest, southeast, northeast. On the last platform every soak group shares it: ranged left, healers center, melee right.",
+         "room": {
+          "shape": "areas",
+          "label": "Broken platform",
+          "areas": [
+           {
+            "k": "venom",
+            "pts": [
+             [
+              2,
+              4
+             ],
+             [
+              98,
+              4
+             ],
+             [
+              98,
+              88
+             ],
+             [
+              2,
+              88
+             ]
+            ]
+           },
+           {
+            "k": "platform",
+            "pts": [
+             [
+              39.08,
+              22
+             ],
+             [
+              47,
+              22
+             ],
+             [
+              47,
+              45
+             ],
+             [
+              24,
+              45
+             ],
+             [
+              24,
+              37.08
+             ]
+            ],
+            "l": "NW",
+            "lx": 34,
+            "ly": 26
+           },
+           {
+            "k": "platform",
+            "pts": [
+             [
+              53,
+              22
+             ],
+             [
+              60.92,
+              22
+             ],
+             [
+              76,
+              37.08
+             ],
+             [
+              76,
+              45
+             ],
+             [
+              53,
+              45
+             ]
+            ],
+            "l": "NE",
+            "lx": 66,
+            "ly": 26
+           },
+           {
+            "k": "platform",
+            "pts": [
+             [
+              24,
+              51
+             ],
+             [
+              47,
+              51
+             ],
+             [
+              47,
+              74
+             ],
+             [
+              39.08,
+              74
+             ],
+             [
+              24,
+              58.92
+             ]
+            ],
+            "l": "SW",
+            "lx": 32,
+            "ly": 70
+           },
+           {
+            "k": "platform",
+            "pts": [
+             [
+              53,
+              51
+             ],
+             [
+              76,
+              51
+             ],
+             [
+              76,
+              58.92
+             ],
+             [
+              60.92,
+              74
+             ],
+             [
+              53,
+              74
+             ]
+            ],
+            "l": "SE",
+            "lx": 66,
+            "ly": 70
+           },
+           {
+            "k": "pool",
+            "x": 50,
+            "y": 48,
+            "r": 4.2,
+            "l": "whirlpool",
+            "lx": 50,
+            "ly": 48,
+            "fill": "#1a4a28",
+            "stroke": "#7dcc4a"
+           }
+          ]
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 30,
            "y": 28,
-           "r": 6,
-           "l": "melee"
+           "r": 4.2,
+           "l": "prey"
           },
           {
            "k": "stack",
-           "x": 18,
-           "y": 42,
-           "r": 5.5,
-           "l": "ranged"
+           "x": 41,
+           "y": 36,
+           "r": 3.6,
+           "l": "bite"
           },
           {
            "k": "stack",
-           "x": 18,
-           "y": 52,
-           "r": 5.5,
-           "l": "healers"
+           "x": 30,
+           "y": 56,
+           "r": 3.6,
+           "l": "bite"
+          },
+          {
+           "k": "stack",
+           "x": 41,
+           "y": 67,
+           "r": 3.6,
+           "l": "bite"
+          },
+          {
+           "k": "wave",
+           "x": 24,
+           "y": 18,
+           "x2": 70,
+           "y2": 40,
+           "spread": 9,
+           "n": 5,
+           "gaps": [
+            2
+           ],
+           "c": "#3dcc5a",
+           "l": "waves",
+           "lx": 6,
+           "ly": 6
           }
          ],
          "units": [
           {
            "k": "boss",
-           "x": 50,
-           "y": 20,
+           "x": 13,
+           "y": 13,
            "l": "Ula'tek"
           },
           {
+           "k": "orb",
+           "x": 20,
+           "y": 17,
+           "l": "orb"
+          },
+          {
+           "k": "orb",
+           "x": 24,
+           "y": 15,
+           "l": "orb"
+          },
+          {
+           "k": "orb",
+           "x": 27,
+           "y": 19,
+           "l": "orb"
+          },
+          {
            "k": "T1",
-           "x": 46,
-           "y": 24
+           "x": 33,
+           "y": 32
           },
           {
            "k": "T2",
-           "x": 54,
-           "y": 24
+           "x": 39,
+           "y": 32
           },
           {
            "k": "melee",
-           "x": 50,
-           "y": 28,
-           "r": 3.2,
+           "x": 35,
+           "y": 41,
+           "r": 2.5,
            "l": "Melee"
           },
           {
-           "k": "ranged",
-           "x": 18,
-           "y": 42,
-           "r": 3.2,
-           "l": "Ranged"
+           "k": "healer",
+           "x": 30,
+           "y": 56,
+           "r": 2.4,
+           "l": "Healers"
           },
           {
-           "k": "healer",
-           "x": 18,
-           "y": 52,
-           "r": 3.2,
-           "l": "Healers"
+           "k": "ranged",
+           "x": 41,
+           "y": 67,
+           "r": 2.4,
+           "l": "Ranged"
           }
          ],
-         "markers": [
+         "arrows": [
           {
-           "k": "triangle",
-           "x": 50,
-           "y": 24
+           "x": 42,
+           "y": 46,
+           "x2": 42,
+           "y2": 53,
+           "l": "next"
           }
          ]
         }
@@ -11017,42 +11152,139 @@
         {
          "name": "Caustic Waves",
          "spell": 1292403,
+         "icon": "inv_ability_poison_wave",
          "kind": "wave",
          "color": "#3dcc5a",
-         "desc": "Green venom waves roll off the wing she pulls back. Run to the other side, and keep eggs out of the line.",
+         "desc": "Parallel venom bands sweep across the platform from the wing she pulls back, then from the opposite side. Heroic adds waves from the back and sides. In Phase 3, orbs in front of her mark the bands, and you stand in the gaps.",
          "image": "",
-         "icon": "inv_ability_poison_wave",
-         "video": "https://www.youtube.com/watch?v=2FNdgVbSYjI"
+         "clip": [
+          {
+           "youtube": "iAhwG2Duau8",
+           "start": 197,
+           "end": 212,
+           "credit": "Video: Squishei (YouTube)",
+           "label": "Watch Phase 1"
+          },
+          {
+           "youtube": "iAhwG2Duau8",
+           "start": 467,
+           "end": 480,
+           "credit": "Video: Squishei (YouTube)",
+           "label": "Watch Phase 3 gaps"
+          }
+         ]
         },
         {
          "name": "Spectral Coils",
          "spell": 1287265,
+         "icon": "spell_animamaldraxxus_nova",
          "kind": "soak",
          "color": "#7dcc4a",
-         "desc": "Two coil soaks, one per group. Heroic players stay with their own soak.",
+         "desc": "Coil circles land on the platform edge. In Phase 1 each group takes the circle on its side of the tail. In the intermission the six casts alternate, Group 1 on 1, 3 and 5, Group 2 on 2, 4 and 6.",
          "image": "",
-         "icon": "spell_animamaldraxxus_nova",
-         "video": "https://www.youtube.com/watch?v=2FNdgVbSYjI"
+         "clip": [
+          {
+           "youtube": "iAhwG2Duau8",
+           "start": 83,
+           "end": 122,
+           "credit": "Video: Squishei (YouTube)",
+           "label": "Watch Phase 1"
+          },
+          {
+           "youtube": "iAhwG2Duau8",
+           "start": 403,
+           "end": 448,
+           "credit": "Video: Squishei (YouTube)",
+           "label": "Watch intermission"
+          }
+         ]
         },
         {
          "name": "Serpent's Bite",
-         "spell": 1288879,
+         "spell": 1295905,
+         "icon": "inv_121_trinket_raid_ulatek_fang_red",
          "kind": "soak",
          "color": "#e07070",
-         "desc": "A red circle on a marked player. Soak it fully, then spread for Volatile Purge.",
+         "desc": "A 7-yard circle on a marked player. Soak it fully, keep the three circles separate, then spread for Volatile Purge.",
          "image": "",
-         "icon": "inv_121_trinket_raid_ulatek_fang_red",
-         "video": "https://www.youtube.com/watch?v=2FNdgVbSYjI"
+         "clip": {
+          "youtube": "iAhwG2Duau8",
+          "start": 483,
+          "end": 535,
+          "credit": "Video: Squishei (YouTube)",
+          "label": "Watch it"
+         }
+        },
+        {
+         "name": "Volatile Purge",
+         "spell": 1306086,
+         "icon": "spell_shadow_plaguecloud",
+         "kind": "spread",
+         "color": "#7dcc4a",
+         "desc": "After a Bite soak, the venom erupts a few seconds later. Spread so the purge does not hit anyone else.",
+         "image": ""
+        },
+        {
+         "name": "Call of the Serpent",
+         "spell": 1304012,
+         "icon": "8125100",
+         "kind": "circle",
+         "color": "#e0a050",
+         "desc": "Spawn fall onto the platforms. Step out of the impact circles, then kill the eggs before they hatch.",
+         "image": "",
+         "clip": {
+          "youtube": "iAhwG2Duau8",
+          "start": 477,
+          "end": 487,
+          "credit": "Video: Squishei (YouTube)",
+          "label": "Watch it"
+         }
         },
         {
          "name": "Circling Prey",
-         "spell": 1300771,
+         "spell": 1301510,
+         "icon": "inv_offhand_1h_ulatek_d_01",
          "kind": "circle",
          "color": "#e5484d",
-         "desc": "She smashes the platform under the melee. Leave that platform before it breaks.",
+         "desc": "She destroys the platform the melee are on. Leave it before it breaks, then rotate counter-clockwise to the next quarter.",
          "image": "",
-         "icon": "inv_offhand_1h_ulatek_d_01",
-         "video": "https://www.youtube.com/watch?v=2FNdgVbSYjI"
+         "clip": {
+          "youtube": "iAhwG2Duau8",
+          "start": 562,
+          "end": 585,
+          "credit": "Video: Squishei (YouTube)",
+          "label": "Watch it"
+         }
+        },
+        {
+         "name": "Grasping Fangs",
+         "spell": 1301117,
+         "icon": "inv_121_trinket_raid_ulatek_ulatekclaw",
+         "kind": "beam",
+         "color": "#c070e0",
+         "desc": "The Doomscale Warden tethers players. Snap the fangs two at a time and let Blight Vein fall off between pairs.",
+         "image": "",
+         "clip": {
+          "youtube": "iAhwG2Duau8",
+          "start": 250,
+          "end": 297,
+          "credit": "Video: Squishei (YouTube)",
+          "label": "Watch Phase 2"
+         }
+        },
+        {
+         "name": "Shattering",
+         "kind": "ring",
+         "color": "#e3c272",
+         "desc": "After the sixth intermission coil, move to the outer edges of the four quarters. The platform splits and the center becomes venom.",
+         "image": "",
+         "clip": {
+          "youtube": "iAhwG2Duau8",
+          "start": 447,
+          "end": 456,
+          "credit": "Video: Squishei (YouTube)",
+          "label": "Watch it"
+         }
         }
        ]
       }

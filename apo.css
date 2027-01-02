@@ -612,6 +612,7 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .pos-sw.void { background: #1a1224; border-color: #7a5a8a; border-radius: 2px; }
 .pos-sw.platform { background: #1c2c22; border-color: #8fbf9c; border-radius: 2px; }
 .pos-sw.bridge { background: #2a3a30; border-color: #d5e4da; border-radius: 2px; }
+.pos-sw.wave { background: #3dcc5a; border-radius: 2px; width: 14px; height: 4px; }
 .mech-strip { margin-top: 10px; }
 .mech-strip b { display: block; font-size: 12px; color: #9cb5a6; margin-bottom: 6px; }
 .mech-row, .mech-inline { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -627,6 +628,14 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .mech-links { gap: 14px !important; }
 .mech-links a { color: #9ecbff; }
 .mech-shot { max-width: 100%; max-height: 60vh; border-radius: 8px; }
+.mech-clips { display: grid; gap: 8px; margin-top: 10px; }
+.mech-clip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.mech-watch { border: 1px solid #2a4a37; background: #1f6a43; color: #fff; border-radius: 8px; padding: 6px 10px; font: inherit; font-weight: 700; cursor: pointer; }
+.mech-frame { width: min(640px, 100%); aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; }
+.mech-links a img, .mech-big-in a img, .wowhead-tooltip img { width: 16px; height: 16px; vertical-align: -3px; }
+a[href*="wowhead.com"] { white-space: nowrap; }
+a.icontinyl:has(img) { background-image: none !important; padding-left: 0 !important; }
+.wowhead-tooltip { z-index: 90; max-width: min(360px, calc(100vw - 16px)); }
 ol.cliff li { flex-wrap: wrap; }
 .ab.chip { flex-wrap: wrap; }
 .pos-note { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: #d5e6da; }
