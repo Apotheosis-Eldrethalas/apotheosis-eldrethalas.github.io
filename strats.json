@@ -4715,6 +4715,255 @@
         "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
         "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
         "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ],
+       "positions": [
+        {
+         "title": "Stage 1: aim crystals at empty walls",
+         "phase": "Stage 1",
+         "note": "Marked players stand so each crystal flies to its own empty wall. Keep the middle clear for the rebound. Drop spikes on the rim, away from those walls. Tanks hold the boss in the middle and step him off the stomp patch.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "crystal room"
+         },
+         "zones": [
+          {
+           "k": "lane",
+           "x": 14,
+           "y": 26,
+           "w": 18,
+           "h": 7
+          },
+          {
+           "k": "lane",
+           "x": 68,
+           "y": 26,
+           "w": 18,
+           "h": 7
+          },
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 46,
+           "r": 7,
+           "l": "stomp"
+          },
+          {
+           "k": "pool",
+           "x": 14,
+           "y": 70,
+           "w": 14,
+           "h": 8,
+           "l": "spikes"
+          },
+          {
+           "k": "pool",
+           "x": 72,
+           "y": 70,
+           "w": 14,
+           "h": 8,
+           "l": "spikes"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 44,
+           "l": "Azhemoth"
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 52
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 52
+          },
+          {
+           "k": "melee",
+           "x": 50,
+           "y": 58,
+           "r": 6
+          },
+          {
+           "k": "ranged",
+           "x": 28,
+           "y": 40,
+           "l": "Aim left"
+          },
+          {
+           "k": "ranged",
+           "x": 72,
+           "y": 40,
+           "l": "Aim right"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 68
+          },
+          {
+           "k": "crystal",
+           "x": 23,
+           "y": 30,
+           "l": "crystal"
+          },
+          {
+           "k": "crystal",
+           "x": 77,
+           "y": 30,
+           "l": "crystal"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 14,
+           "y": 18,
+           "l": "left wall"
+          },
+          {
+           "k": "circle",
+           "x": 86,
+           "y": 18,
+           "l": "right wall"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 32,
+           "y": 40,
+           "x2": 18,
+           "y2": 26
+          },
+          {
+           "x": 68,
+           "y": 40,
+           "x2": 82,
+           "y2": 26
+          }
+         ],
+         "labels": [
+          {
+           "x": 50,
+           "y": 18,
+           "l": "never cross crystals or the boss"
+          }
+         ]
+        },
+        {
+         "title": "Stage 2: split the Unbound Azerite",
+         "phase": "Stage 2",
+         "note": "Give each tank one Unbound Azerite and keep them more than 40 yards apart. Bring both low together on Heroic. Kite shardlings through the group. Leave the landing spot empty, then stand in the crumbled buff after he hits.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "air phase"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 46,
+           "r": 9,
+           "l": "landing"
+          },
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 46,
+           "r": 16,
+           "l": "deluge"
+          }
+         ],
+         "units": [
+          {
+           "k": "add",
+           "x": 20,
+           "y": 46,
+           "l": "Unbound",
+           "r": 3.4
+          },
+          {
+           "k": "add",
+           "x": 80,
+           "y": 46,
+           "l": "Unbound",
+           "r": 3.4
+          },
+          {
+           "k": "T1",
+           "x": 26,
+           "y": 52
+          },
+          {
+           "k": "T2",
+           "x": 74,
+           "y": 52
+          },
+          {
+           "k": "melee",
+           "x": 34,
+           "y": 62,
+           "l": "Left camp"
+          },
+          {
+           "k": "ranged",
+           "x": 66,
+           "y": 62,
+           "l": "Right camp"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 70
+          },
+          {
+           "k": "add",
+           "x": 40,
+           "y": 30,
+           "l": "Shardling"
+          },
+          {
+           "k": "add",
+           "x": 60,
+           "y": 30,
+           "l": "Shardling"
+          }
+         ],
+         "markers": [
+          {
+           "k": "square",
+           "x": 18,
+           "y": 58
+          },
+          {
+           "k": "diamond",
+           "x": 82,
+           "y": 58
+          }
+         ],
+         "arrows": [
+          {
+           "x": 40,
+           "y": 34,
+           "x2": 34,
+           "y2": 52,
+           "l": "kite",
+           "dash": true
+          }
+         ],
+         "labels": [
+          {
+           "x": 50,
+           "y": 14,
+           "l": "keep adds far apart"
+          }
+         ]
+        }
        ]
       },
       {
@@ -4877,6 +5126,270 @@
         "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
         "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
         "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ],
+       "positions": [
+        {
+         "title": "Orbs in, pools on one wall",
+         "phase": "Stage 1",
+         "note": "Catch every orb before it reaches the boss. Rotate soakers. When the debuff ends, drop the pool on the marked wall so the middle and the cage spots stay clear. Stay off the rim.",
+         "ptr": true,
+         "room": {
+          "shape": "octagon",
+          "label": "void room"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 6,
+           "y": 28,
+           "w": 8,
+           "h": 36,
+           "l": "rim"
+          },
+          {
+           "k": "pool",
+           "x": 78,
+           "y": 58,
+           "w": 14,
+           "h": 18,
+           "l": "pool wall"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 44,
+           "l": "Keth'rezar"
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 52
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 52
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 60,
+           "l": "Raid"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 72
+          },
+          {
+           "k": "orb",
+           "x": 22,
+           "y": 36,
+           "l": "orb"
+          },
+          {
+           "k": "orb",
+           "x": 24,
+           "y": 50,
+           "l": "orb"
+          }
+         ],
+         "markers": [
+          {
+           "k": "moon",
+           "x": 84,
+           "y": 68,
+           "l": "drop pools"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 26,
+           "y": 40,
+           "x2": 40,
+           "y2": 44,
+           "l": "soak"
+          },
+          {
+           "x": 58,
+           "y": 64,
+           "x2": 78,
+           "y2": 68,
+           "l": "drop"
+          }
+         ]
+        },
+        {
+         "title": "Cage: tank, group, fist soaker",
+         "phase": "Cage",
+         "note": "One tank takes a group inside 10 yards so the slam splits. Call the fist side and put one player in that center. Rotate the next cage to players who still need Void-Tempered.",
+         "ptr": true,
+         "room": {
+          "shape": "octagon",
+          "label": "cage"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 50,
+           "y": 50,
+           "r": 12,
+           "l": "cage"
+          },
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 34,
+           "r": 5,
+           "l": "fist"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 22,
+           "l": "Keth'rezar"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 50
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 54,
+           "r": 6,
+           "l": "Cage group"
+          },
+          {
+           "k": "melee",
+           "x": 50,
+           "y": 36,
+           "r": 3.4,
+           "l": "Fist"
+          },
+          {
+           "k": "ranged",
+           "x": 28,
+           "y": 64,
+           "l": "Next group"
+          },
+          {
+           "k": "healer",
+           "x": 70,
+           "y": 64
+          },
+          {
+           "k": "T2",
+           "x": 62,
+           "y": 70
+          }
+         ],
+         "markers": [
+          {
+           "k": "triangle",
+           "x": 50,
+           "y": 32,
+           "l": "fist"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 50,
+           "y": 26,
+           "x2": 50,
+           "y2": 34,
+           "l": "crush"
+          }
+         ]
+        },
+        {
+         "title": "Stage 2: swap on the slam, aim beams out",
+         "phase": "Stage 2",
+         "note": "The slam becomes a tank hit. Swap after each one and keep a body in the fist. Beam targets point the line off the raid, and through another echo when the line is clean. Orbs still need soaks.",
+         "ptr": true,
+         "room": {
+          "shape": "octagon",
+          "label": "stage 2"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 30,
+           "w": 18,
+           "h": 8,
+           "l": "slam side"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 42,
+           "l": "Keth'rezar"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 32
+          },
+          {
+           "k": "T2",
+           "x": 62,
+           "y": 50
+          },
+          {
+           "k": "raid",
+           "x": 42,
+           "y": 60
+          },
+          {
+           "k": "healer",
+           "x": 58,
+           "y": 68
+          },
+          {
+           "k": "add",
+           "x": 24,
+           "y": 40,
+           "l": "Echo"
+          },
+          {
+           "k": "add",
+           "x": 76,
+           "y": 40,
+           "l": "Echo"
+          },
+          {
+           "k": "orb",
+           "x": 20,
+           "y": 58,
+           "l": "orb"
+          }
+         ],
+         "markers": [
+          {
+           "k": "cross",
+           "x": 18,
+           "y": 28,
+           "l": "beam out"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 28,
+           "y": 40,
+           "x2": 16,
+           "y2": 28,
+           "l": "beam"
+          }
+         ]
+        }
        ]
       },
       {
@@ -5031,6 +5544,232 @@
         "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
         "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
         "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ],
+       "positions": [
+        {
+         "title": "Aim every weapon through a matrix",
+         "phase": "Matrices",
+         "note": "Hold a raid stack off the weapon lanes. The tank faces the hammer through a matrix, then the other tank takes over. Dispel the marked player only after they stand so the blade line cuts a matrix. Marked arrow players stand so the bounce crosses matrices.",
+         "ptr": true,
+         "room": {
+          "shape": "rect",
+          "label": "forge hall"
+         },
+         "zones": [
+          {
+           "k": "cone",
+           "x": 50,
+           "y": 58,
+           "x2": 50,
+           "y2": 28,
+           "spread": 8,
+           "l": "hammer"
+          },
+          {
+           "k": "lane",
+           "x": 22,
+           "y": 40,
+           "w": 56,
+           "h": 5,
+           "l": "blade line"
+          },
+          {
+           "k": "danger",
+           "x": 8,
+           "y": 18,
+           "w": 84,
+           "h": 8,
+           "l": "lens lane"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 62,
+           "l": "Eccutus"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 54
+          },
+          {
+           "k": "T2",
+           "x": 60,
+           "y": 68
+          },
+          {
+           "k": "raid",
+           "x": 28,
+           "y": 68,
+           "l": "Stack"
+          },
+          {
+           "k": "healer",
+           "x": 36,
+           "y": 74
+          },
+          {
+           "k": "crystal",
+           "x": 50,
+           "y": 36,
+           "l": "matrix"
+          },
+          {
+           "k": "crystal",
+           "x": 30,
+           "y": 42,
+           "l": "matrix"
+          },
+          {
+           "k": "crystal",
+           "x": 70,
+           "y": 42,
+           "l": "matrix"
+          },
+          {
+           "k": "ranged",
+           "x": 22,
+           "y": 50,
+           "l": "Arrow"
+          },
+          {
+           "k": "ranged",
+           "x": 78,
+           "y": 50,
+           "l": "Arrow"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 28,
+           "y": 68,
+           "l": "stack"
+          },
+          {
+           "k": "square",
+           "x": 50,
+           "y": 34
+          }
+         ],
+         "arrows": [
+          {
+           "x": 50,
+           "y": 54,
+           "x2": 50,
+           "y2": 38,
+           "l": "face matrix"
+          }
+         ]
+        },
+        {
+         "title": "Forge Order: stall beams, dodge the field",
+         "phase": "Forge",
+         "note": "He walks to the forge and takes extra damage. Assigned players stand in beams so they do not reach the forge, then rotate before the stacks climb. On Heroic, step out of the containment sweep without crossing an active weapon lane.",
+         "ptr": true,
+         "room": {
+          "shape": "rect",
+          "label": "forge"
+         },
+         "zones": [
+          {
+           "k": "safe",
+           "x": 40,
+           "y": 12,
+           "w": 20,
+           "h": 12,
+           "l": "forge"
+          },
+          {
+           "k": "beam",
+           "x": 18,
+           "y": 30,
+           "w": 8,
+           "h": 40,
+           "l": "beam"
+          },
+          {
+           "k": "beam",
+           "x": 74,
+           "y": 30,
+           "w": 8,
+           "h": 40,
+           "l": "beam"
+          },
+          {
+           "k": "danger",
+           "x": 10,
+           "y": 72,
+           "w": 80,
+           "h": 8,
+           "l": "containment"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Eccutus"
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 48
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 58
+          },
+          {
+           "k": "ranged",
+           "x": 22,
+           "y": 48,
+           "l": "Beam"
+          },
+          {
+           "k": "ranged",
+           "x": 78,
+           "y": 48,
+           "l": "Beam"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 66
+          }
+         ],
+         "markers": [
+          {
+           "k": "circle",
+           "x": 22,
+           "y": 36
+          },
+          {
+           "k": "diamond",
+           "x": 78,
+           "y": 36
+          }
+         ],
+         "arrows": [
+          {
+           "x": 22,
+           "y": 56,
+           "x2": 22,
+           "y2": 44,
+           "l": "soak"
+          }
+         ],
+         "disagree": "Containment Field is listed as Heroic in the encounter journal and in our guide. One tactics writeup says Heroic adds no extra mechanic. Treat the sweep as live until launch notes say otherwise."
+        }
        ]
       },
       {
@@ -5216,6 +5955,282 @@
         "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
         "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
         "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ],
+       "positions": [
+        {
+         "title": "Cannon run: caches, lane, load",
+         "phase": "Cannons",
+         "note": "When a cannon primes, a runner takes a shell from a cache and loads that cannon. Keep the run off the raid stack and off leftover formations. Heroic locks a runner out for five minutes, so name backups.",
+         "ptr": true,
+         "room": {
+          "shape": "bridge",
+          "label": "bridge"
+         },
+         "zones": [
+          {
+           "k": "lane",
+           "x": 10,
+           "y": 40,
+           "w": 80,
+           "h": 8,
+           "l": "run lane"
+          },
+          {
+           "k": "pool",
+           "x": 44,
+           "y": 54,
+           "w": 12,
+           "h": 8,
+           "l": "formation"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 34,
+           "l": "Vixilath"
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 40
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 40
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 58,
+           "l": "Stack"
+          },
+          {
+           "k": "healer",
+           "x": 62,
+           "y": 58
+          },
+          {
+           "k": "cannon",
+           "x": 16,
+           "y": 36,
+           "l": "Cannon"
+          },
+          {
+           "k": "cannon",
+           "x": 84,
+           "y": 36,
+           "l": "Cannon"
+          },
+          {
+           "k": "object",
+           "x": 16,
+           "y": 60,
+           "l": "Cache"
+          },
+          {
+           "k": "object",
+           "x": 84,
+           "y": 60,
+           "l": "Cache"
+          },
+          {
+           "k": "ranged",
+           "x": 28,
+           "y": 48,
+           "l": "Runner"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 50,
+           "y": 58
+          },
+          {
+           "k": "moon",
+           "x": 16,
+           "y": 60
+          }
+         ],
+         "arrows": [
+          {
+           "x": 20,
+           "y": 58,
+           "x2": 16,
+           "y2": 40,
+           "l": "load"
+          }
+         ]
+        },
+        {
+         "title": "Omega Beam: dome in, boss out",
+         "phase": "Beam",
+         "note": "Leave his front. On Heroic the dome also shields enemies, so park the boss outside it and bring the raid in. Save a defensive shell for this beam.",
+         "ptr": true,
+         "room": {
+          "shape": "bridge",
+          "label": "beam"
+         },
+         "zones": [
+          {
+           "k": "cone",
+           "x": 50,
+           "y": 34,
+           "x2": 50,
+           "y2": 68,
+           "spread": 14,
+           "l": "beam"
+          },
+          {
+           "k": "safe",
+           "x": 68,
+           "y": 48,
+           "r": 12,
+           "l": "dome"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 32,
+           "l": "Vixilath"
+          },
+          {
+           "k": "T1",
+           "x": 42,
+           "y": 36
+          },
+          {
+           "k": "T2",
+           "x": 58,
+           "y": 36
+          },
+          {
+           "k": "raid",
+           "x": 74,
+           "y": 54,
+           "l": "In dome"
+          },
+          {
+           "k": "healer",
+           "x": 78,
+           "y": 60
+          },
+          {
+           "k": "cannon",
+           "x": 84,
+           "y": 36
+          }
+         ],
+         "markers": [
+          {
+           "k": "circle",
+           "x": 74,
+           "y": 54,
+           "l": "dome"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 56,
+           "y": 56,
+           "x2": 70,
+           "y2": 54,
+           "l": "in"
+          }
+         ]
+        },
+        {
+         "title": "Cosmic Collision soak, formations off the lane",
+         "phase": "Soak",
+         "note": "Stack on the marked player. On Heroic a bigger soak leaves a smaller patch. After the hit, spread and keep new formations off the cannon lane. Tanks swap after the slam and drag the next formation aside.",
+         "ptr": true,
+         "room": {
+          "shape": "bridge",
+          "label": "soak"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 50,
+           "y": 52,
+           "r": 10,
+           "l": "soak"
+          },
+          {
+           "k": "pool",
+           "x": 22,
+           "y": 58,
+           "w": 12,
+           "h": 8,
+           "l": "drop"
+          },
+          {
+           "k": "lane",
+           "x": 12,
+           "y": 38,
+           "w": 76,
+           "h": 6,
+           "l": "keep clear"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 32,
+           "l": "Vixilath"
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 40
+          },
+          {
+           "k": "T2",
+           "x": 28,
+           "y": 62
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 52,
+           "l": "Soak"
+          },
+          {
+           "k": "healer",
+           "x": 58,
+           "y": 58
+          },
+          {
+           "k": "ranged",
+           "x": 70,
+           "y": 60,
+           "l": "Spread after"
+          }
+         ],
+         "markers": [
+          {
+           "k": "skull",
+           "x": 50,
+           "y": 52,
+           "l": "mark"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 44,
+           "y": 44,
+           "x2": 28,
+           "y2": 60,
+           "l": "drop"
+          }
+         ]
+        }
        ]
       },
       {
@@ -5399,6 +6414,364 @@
         "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
         "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
         "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ],
+       "positions": [
+        {
+         "title": "Between stars: spread, drop rips on the rim",
+         "phase": "Downtime",
+         "note": "Ranged fan out for the splash hits. Marked rip players leave the pack and drop the hole on the rim. Tanks keep room behind them for the knockback and swap after a few stacks.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "downtime"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 50,
+           "r": 22
+          },
+          {
+           "k": "pool",
+           "x": 10,
+           "y": 74,
+           "w": 14,
+           "h": 8,
+           "l": "null zone"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 38,
+           "l": "Gemellus"
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 46
+          },
+          {
+           "k": "T2",
+           "x": 64,
+           "y": 32
+          },
+          {
+           "k": "melee",
+           "x": 50,
+           "y": 56
+          },
+          {
+           "k": "ranged",
+           "x": 26,
+           "y": 46
+          },
+          {
+           "k": "ranged",
+           "x": 74,
+           "y": 46
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 66
+          },
+          {
+           "k": "raid",
+           "x": 28,
+           "y": 68,
+           "r": 3.2,
+           "l": "Rip"
+          }
+         ],
+         "markers": [
+          {
+           "k": "cross",
+           "x": 16,
+           "y": 70
+          }
+         ],
+         "arrows": [
+          {
+           "x": 42,
+           "y": 60,
+           "x2": 30,
+           "y2": 68,
+           "l": "rip out"
+          }
+         ]
+        },
+        {
+         "title": "Two From One: two big groups",
+         "phase": "Two From One",
+         "note": "Make two clumps on opposite markers. After the shatter, each teleport split needs space, so keep the two camps apart.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "two stars"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 30,
+           "y": 50,
+           "r": 12,
+           "l": "big star"
+          },
+          {
+           "k": "stack",
+           "x": 70,
+           "y": 50,
+           "r": 12,
+           "l": "big star"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 28,
+           "l": "Gemellus"
+          },
+          {
+           "k": "raid",
+           "x": 30,
+           "y": 50,
+           "l": "Group A"
+          },
+          {
+           "k": "raid",
+           "x": 70,
+           "y": 50,
+           "l": "Group B"
+          },
+          {
+           "k": "T1",
+           "x": 30,
+           "y": 42
+          },
+          {
+           "k": "T2",
+           "x": 70,
+           "y": 42
+          },
+          {
+           "k": "healer",
+           "x": 30,
+           "y": 58
+          },
+          {
+           "k": "healer",
+           "x": 70,
+           "y": 58,
+           "l": ""
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 30,
+           "y": 36
+          },
+          {
+           "k": "circle",
+           "x": 70,
+           "y": 36
+          }
+         ]
+        },
+        {
+         "title": "Leader of the Swarm: one clump, many solos",
+         "phase": "Swarm",
+         "note": "One big group makes the large star. Named players stand alone, apart from the clump and from each other, to make the small stars.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "swarm"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 50,
+           "y": 52,
+           "r": 12,
+           "l": "big star"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 28,
+           "l": "Gemellus"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 52,
+           "l": "Clump"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 44
+          },
+          {
+           "k": "ranged",
+           "x": 22,
+           "y": 36,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "ranged",
+           "x": 78,
+           "y": 36,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "ranged",
+           "x": 22,
+           "y": 68,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "ranged",
+           "x": 78,
+           "y": 68,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 64
+          },
+          {
+           "k": "T2",
+           "x": 62,
+           "y": 40
+          }
+         ],
+         "markers": [
+          {
+           "k": "diamond",
+           "x": 22,
+           "y": 36
+          },
+          {
+           "k": "triangle",
+           "x": 78,
+           "y": 36
+          },
+          {
+           "k": "moon",
+           "x": 22,
+           "y": 68
+          },
+          {
+           "k": "square",
+           "x": 78,
+           "y": 68
+          }
+         ]
+        },
+        {
+         "title": "Cosmic Invaders: everyone alone",
+         "phase": "Invaders",
+         "note": "Every player stands alone so the constellation is only small stars. Call who dispels, because the dispel leaves a heal absorb on that healer.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "invaders"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 48,
+           "r": 28
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 46,
+           "l": "Gemellus"
+          },
+          {
+           "k": "T1",
+           "x": 42,
+           "y": 52
+          },
+          {
+           "k": "T2",
+           "x": 58,
+           "y": 52
+          },
+          {
+           "k": "melee",
+           "x": 34,
+           "y": 40,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "melee",
+           "x": 66,
+           "y": 40,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "ranged",
+           "x": 24,
+           "y": 58,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "ranged",
+           "x": 76,
+           "y": 58,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 68,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "ranged",
+           "x": 36,
+           "y": 70,
+           "r": 3,
+           "l": "Solo"
+          },
+          {
+           "k": "ranged",
+           "x": 64,
+           "y": 70,
+           "r": 3,
+           "l": "Solo"
+          }
+         ],
+         "labels": [
+          {
+           "x": 50,
+           "y": 16,
+           "l": "no clumps"
+          }
+         ]
+        }
        ]
       },
       {
@@ -5617,6 +6990,377 @@
         "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
         "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
         "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ],
+       "positions": [
+        {
+         "title": "Stage 1: a soaker in every rift",
+         "phase": "Stage 1",
+         "note": "Name a soaker for each rift. The tank holds the boss with a melee body nearby and stands off the raid so the splash stays small. Kite shades away from rifts. Only the marked player kicks their own channel.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "rifts"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 24,
+           "y": 32,
+           "r": 6,
+           "l": "rift"
+          },
+          {
+           "k": "danger",
+           "x": 76,
+           "y": 32,
+           "r": 6,
+           "l": "rift"
+          },
+          {
+           "k": "danger",
+           "x": 24,
+           "y": 64,
+           "r": 6,
+           "l": "rift"
+          },
+          {
+           "k": "spread",
+           "x": 62,
+           "y": 50,
+           "r": 8,
+           "l": "splash"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 46,
+           "l": "Oracle"
+          },
+          {
+           "k": "T1",
+           "x": 56,
+           "y": 50
+          },
+          {
+           "k": "T2",
+           "x": 68,
+           "y": 62
+          },
+          {
+           "k": "melee",
+           "x": 50,
+           "y": 54,
+           "r": 4.5
+          },
+          {
+           "k": "ranged",
+           "x": 24,
+           "y": 32,
+           "r": 3,
+           "l": "Soak"
+          },
+          {
+           "k": "ranged",
+           "x": 76,
+           "y": 32,
+           "r": 3,
+           "l": "Soak"
+          },
+          {
+           "k": "healer",
+           "x": 24,
+           "y": 64,
+           "r": 3.2,
+           "l": "Soak"
+          },
+          {
+           "k": "add",
+           "x": 70,
+           "y": 28,
+           "l": "Shade"
+          },
+          {
+           "k": "raid",
+           "x": 40,
+           "y": 68,
+           "l": "Kite"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 24,
+           "y": 24
+          },
+          {
+           "k": "circle",
+           "x": 76,
+           "y": 24
+          },
+          {
+           "k": "diamond",
+           "x": 24,
+           "y": 74
+          }
+         ],
+         "arrows": [
+          {
+           "x": 70,
+           "y": 32,
+           "x2": 82,
+           "y2": 48,
+           "l": "kite",
+           "dash": true
+          }
+         ]
+        },
+        {
+         "title": "Turalyon: tank in front, raid behind",
+         "phase": "Turalyon",
+         "note": "Only the tank stands in the frontal. Face him off the raid. Kick the battlemage. Spread for leaps. On Heroic, leave the hammer as soon as it lands.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "future"
+         },
+         "zones": [
+          {
+           "k": "cone",
+           "x": 50,
+           "y": 40,
+           "x2": 50,
+           "y2": 62,
+           "spread": 10,
+           "l": "frontal"
+          },
+          {
+           "k": "danger",
+           "x": 70,
+           "y": 58,
+           "r": 7,
+           "l": "hammer"
+          }
+         ],
+         "units": [
+          {
+           "k": "add",
+           "x": 50,
+           "y": 38,
+           "l": "Turalyon",
+           "r": 3.6
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 50
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 68,
+           "l": "Behind"
+          },
+          {
+           "k": "healer",
+           "x": 38,
+           "y": 68
+          },
+          {
+           "k": "add",
+           "x": 28,
+           "y": 40,
+           "l": "Mage"
+          },
+          {
+           "k": "T2",
+           "x": 64,
+           "y": 44
+          },
+          {
+           "k": "ranged",
+           "x": 72,
+           "y": 40,
+           "l": "Kick"
+          }
+         ],
+         "markers": [
+          {
+           "k": "square",
+           "x": 50,
+           "y": 50
+          }
+         ],
+         "arrows": [
+          {
+           "x": 70,
+           "y": 58,
+           "x2": 82,
+           "y2": 70,
+           "l": "leave"
+          }
+         ]
+        },
+        {
+         "title": "Arator: stop the manifest before it reaches him",
+         "phase": "Arator",
+         "note": "Dodge the waves. Kill the loneliness add before it touches Arator. Healers cover the hymn.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "future"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 46,
+           "r": 14,
+           "l": "waves"
+          }
+         ],
+         "units": [
+          {
+           "k": "add",
+           "x": 50,
+           "y": 44,
+           "l": "Arator",
+           "r": 3.6
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 52
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 66
+          },
+          {
+           "k": "healer",
+           "x": 38,
+           "y": 66
+          },
+          {
+           "k": "add",
+           "x": 24,
+           "y": 30,
+           "l": "Manifest"
+          },
+          {
+           "k": "ranged",
+           "x": 30,
+           "y": 38,
+           "l": "Burn"
+          },
+          {
+           "k": "T2",
+           "x": 62,
+           "y": 52
+          }
+         ],
+         "markers": [
+          {
+           "k": "skull",
+           "x": 24,
+           "y": 30
+          }
+         ],
+         "arrows": [
+          {
+           "x": 26,
+           "y": 32,
+           "x2": 44,
+           "y2": 42,
+           "l": "stop it"
+          }
+         ]
+        },
+        {
+         "title": "Stage 2: stay out of his front, stack the mark",
+         "phase": "Stage 2",
+         "note": "Everyone except the tank leaves the beam in front of him. The marked player stacks with the raid, then everyone walks out of the mist.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "desolation"
+         },
+         "zones": [
+          {
+           "k": "cone",
+           "x": 50,
+           "y": 36,
+           "x2": 50,
+           "y2": 70,
+           "spread": 12,
+           "l": "beam"
+          },
+          {
+           "k": "stack",
+           "x": 72,
+           "y": 56,
+           "r": 9,
+           "l": "stack"
+          },
+          {
+           "k": "pool",
+           "x": 68,
+           "y": 52,
+           "w": 10,
+           "h": 8,
+           "l": "mist"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 34,
+           "l": "Oracle"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 42
+          },
+          {
+           "k": "T2",
+           "x": 64,
+           "y": 40
+          },
+          {
+           "k": "raid",
+           "x": 72,
+           "y": 56,
+           "l": "Stack"
+          },
+          {
+           "k": "healer",
+           "x": 78,
+           "y": 62
+          }
+         ],
+         "markers": [
+          {
+           "k": "triangle",
+           "x": 72,
+           "y": 56,
+           "l": "mark"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 72,
+           "y": 56,
+           "x2": 84,
+           "y2": 70,
+           "l": "leave mist"
+          }
+         ],
+         "disagree": "The journal marks a player for the split hit. One tactics writeup puts that mark on the tank. Stack whoever is marked."
+        }
        ]
       },
       {
@@ -5859,6 +7603,303 @@
         "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
         "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
         "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ],
+       "positions": [
+        {
+         "title": "Stage 1: untangle beams, then enter the eclipse",
+         "phase": "Stage 1",
+         "note": "Spread the marks, then move until no beam crosses another. Players who gain the buff step into the eclipse. The off-tank holds the warder off the boss and walks it in, then back out before it empties. On Heroic, every edge cross hits the raid, so cross on a call.",
+         "ptr": true,
+         "room": {
+          "shape": "rect",
+          "label": "seat"
+         },
+         "zones": [
+          {
+           "k": "eclipse",
+           "x": 8,
+           "y": 10,
+           "w": 40,
+           "h": 70,
+           "l": "eclipse"
+          },
+          {
+           "k": "safe",
+           "x": 52,
+           "y": 10,
+           "w": 40,
+           "h": 70
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 74,
+           "y": 36,
+           "l": "Archaedas"
+          },
+          {
+           "k": "T1",
+           "x": 74,
+           "y": 46
+          },
+          {
+           "k": "T2",
+           "x": 28,
+           "y": 62
+          },
+          {
+           "k": "add",
+           "x": 24,
+           "y": 54,
+           "l": "Warder",
+           "r": 3.2
+          },
+          {
+           "k": "raid",
+           "x": 70,
+           "y": 64,
+           "l": "Untangle"
+          },
+          {
+           "k": "healer",
+           "x": 82,
+           "y": 72
+          },
+          {
+           "k": "object",
+           "x": 58,
+           "y": 24,
+           "l": "Box"
+          },
+          {
+           "k": "ranged",
+           "x": 58,
+           "y": 34,
+           "r": 4,
+           "l": "Kick"
+          }
+         ],
+         "markers": [
+          {
+           "k": "moon",
+           "x": 28,
+           "y": 24,
+           "l": "go in"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 62,
+           "y": 50,
+           "x2": 40,
+           "y2": 50,
+           "l": "enter"
+          }
+         ]
+        },
+        {
+         "title": "Intermission: burn custodians, run components in",
+         "phase": "Intermission",
+         "note": "Kill the custodians, pick up each component, and carry it to the mainframe. Spread so each lightning strike hits one player. Leave the knockback spot after the turn-in.",
+         "ptr": true,
+         "room": {
+          "shape": "rect",
+          "label": "meltdown"
+         },
+         "zones": [
+          {
+           "k": "safe",
+           "x": 40,
+           "y": 12,
+           "w": 20,
+           "h": 12,
+           "l": "mainframe"
+          }
+         ],
+         "units": [
+          {
+           "k": "object",
+           "x": 50,
+           "y": 18,
+           "l": "Mainframe"
+          },
+          {
+           "k": "add",
+           "x": 24,
+           "y": 40,
+           "l": "Custodian"
+          },
+          {
+           "k": "add",
+           "x": 76,
+           "y": 40,
+           "l": "Custodian"
+          },
+          {
+           "k": "add",
+           "x": 30,
+           "y": 64,
+           "l": "Custodian"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 52,
+           "l": "Burn"
+          },
+          {
+           "k": "ranged",
+           "x": 36,
+           "y": 34,
+           "l": "Carry"
+          },
+          {
+           "k": "healer",
+           "x": 62,
+           "y": 60
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 46
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 46
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 50,
+           "y": 18
+          }
+         ],
+         "arrows": [
+          {
+           "x": 36,
+           "y": 36,
+           "x2": 48,
+           "y2": 22,
+           "l": "turn in"
+          }
+         ],
+         "labels": [
+          {
+           "x": 50,
+           "y": 78,
+           "l": "spread for lightning"
+          }
+         ]
+        },
+        {
+         "title": "Stage 2: stars on the rim, tank takes the slam aside",
+         "phase": "Stage 2",
+         "note": "Marked players drop stars on one rim so the beams stay off the raid. The tank takes the slam away from the group and swaps on the stacking hit. Players can stand under a falling mass to pull where it lands.",
+         "ptr": true,
+         "room": {
+          "shape": "rect",
+          "label": "totality"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 12,
+           "y": 12,
+           "w": 76,
+           "h": 10,
+           "l": "star rim"
+          },
+          {
+           "k": "danger",
+           "x": 70,
+           "y": 48,
+           "r": 8,
+           "l": "slam"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 44,
+           "l": "Archaedas"
+          },
+          {
+           "k": "T1",
+           "x": 72,
+           "y": 50
+          },
+          {
+           "k": "T2",
+           "x": 42,
+           "y": 52
+          },
+          {
+           "k": "raid",
+           "x": 40,
+           "y": 64
+          },
+          {
+           "k": "healer",
+           "x": 52,
+           "y": 70
+          },
+          {
+           "k": "crystal",
+           "x": 20,
+           "y": 18,
+           "l": "star"
+          },
+          {
+           "k": "crystal",
+           "x": 40,
+           "y": 16,
+           "l": "star"
+          },
+          {
+           "k": "crystal",
+           "x": 60,
+           "y": 16,
+           "l": "star"
+          },
+          {
+           "k": "crystal",
+           "x": 80,
+           "y": 18,
+           "l": "star"
+          },
+          {
+           "k": "orb",
+           "x": 28,
+           "y": 40,
+           "l": "mass"
+          }
+         ],
+         "markers": [
+          {
+           "k": "cross",
+           "x": 20,
+           "y": 18
+          },
+          {
+           "k": "skull",
+           "x": 80,
+           "y": 18
+          }
+         ],
+         "arrows": [
+          {
+           "x": 50,
+           "y": 48,
+           "x2": 70,
+           "y2": 50,
+           "l": "slam out"
+          }
+         ]
+        }
        ]
       },
       {
@@ -6068,6 +8109,262 @@
         "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
         "https://conquestcapped.com/guides/wow/worldcore-boss-tactics/",
         "https://gamingcy.com/blog/the-worldcore-raid-guide"
+       ],
+       "positions": [
+        {
+         "title": "Stage 1: journal sketch, untested",
+         "phase": "Stage 1",
+         "note": "Journal only. Keep whispered players from touching. Leave room around crash marks. Stay out of the cone in front of each projection. Tanks swap after the blade. No pull has confirmed these spots.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "untested"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 50,
+           "r": 20
+          },
+          {
+           "k": "cone",
+           "x": 30,
+           "y": 36,
+           "x2": 42,
+           "y2": 52,
+           "spread": 7,
+           "l": "cone"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Xal'atath"
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 48
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 62,
+           "l": "Spread"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 72
+          },
+          {
+           "k": "orb",
+           "x": 22,
+           "y": 24,
+           "l": "Eye"
+          },
+          {
+           "k": "orb",
+           "x": 78,
+           "y": 24,
+           "l": "Eye"
+          },
+          {
+           "k": "add",
+           "x": 30,
+           "y": 36,
+           "l": "Image"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 22,
+           "y": 60,
+           "l": "whisper"
+          },
+          {
+           "k": "skull",
+           "x": 78,
+           "y": 60,
+           "l": "whisper"
+          }
+         ],
+         "untested": true,
+         "labels": [
+          {
+           "x": 50,
+           "y": 16,
+           "l": "UNTESTED"
+          }
+         ]
+        },
+        {
+         "title": "Stage 2: memories share damage, untested",
+         "phase": "Stage 2",
+         "note": "Journal only. The memories share damage taken, so the journal points at cleaving them as a pack. Gate order and group count are not tested.",
+         "ptr": true,
+         "room": {
+          "shape": "ellipse",
+          "label": "untested"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 50,
+           "y": 48,
+           "r": 14,
+           "l": "cleave"
+          }
+         ],
+         "units": [
+          {
+           "k": "add",
+           "x": 42,
+           "y": 42,
+           "l": "Memory"
+          },
+          {
+           "k": "add",
+           "x": 50,
+           "y": 38,
+           "l": "Memory"
+          },
+          {
+           "k": "add",
+           "x": 58,
+           "y": 42,
+           "l": "Memory"
+          },
+          {
+           "k": "add",
+           "x": 44,
+           "y": 52,
+           "l": "Memory"
+          },
+          {
+           "k": "add",
+           "x": 56,
+           "y": 52,
+           "l": "Memory"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 64
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 56
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 56
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 72
+          }
+         ],
+         "untested": true,
+         "labels": [
+          {
+           "x": 50,
+           "y": 16,
+           "l": "UNTESTED"
+          }
+         ]
+        },
+        {
+         "title": "Stage 3: stay in the crescent, untested",
+         "phase": "Stage 3",
+         "note": "Journal only. The eclipse covers the room. Survivors stand in the crescent of light. Do not cross the black-hole edge. The tank takes the sky hit away from the raid. Armageddon is listed as a tank barrage, not a confirmed raid soak.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "untested"
+         },
+         "zones": [
+          {
+           "k": "eclipse",
+           "x": 50,
+           "y": 46,
+           "r": 34,
+           "o": 0.35
+          },
+          {
+           "k": "safe",
+           "x": 50,
+           "y": 62,
+           "r": 12,
+           "l": "crescent"
+          },
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 36,
+           "r": 8,
+           "l": "maw"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 34,
+           "l": "Xal'atath"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 62,
+           "l": "Crescent"
+          },
+          {
+           "k": "healer",
+           "x": 42,
+           "y": 66
+          },
+          {
+           "k": "T1",
+           "x": 68,
+           "y": 58
+          },
+          {
+           "k": "T2",
+           "x": 32,
+           "y": 58
+          }
+         ],
+         "markers": [
+          {
+           "k": "moon",
+           "x": 50,
+           "y": 62,
+           "l": "light"
+          }
+         ],
+         "untested": true,
+         "disagree": "One writeup says Armageddon meteors must be soaked. The journal says the barrage hits her current target. Left unmarked until a live pull.",
+         "labels": [
+          {
+           "x": 50,
+           "y": 14,
+           "l": "UNTESTED"
+          }
+         ]
+        }
        ]
       }
      ]
@@ -6185,6 +8482,261 @@
        "sources": [
         "https://www.wowhead.com/news/patch-12-2-dungeon-journal-for-the-worldcore-raid-and-the-gearhold-lair-384106",
         "https://conquestcapped.com/guides/wow/the-worldcore-raid-overview/"
+       ],
+       "positions": [
+        {
+         "title": "Divebomb: stack on the crystal",
+         "phase": "Divebomb",
+         "note": "The marked player stands next to a crystal. At least six players join so the crystal turns brittle. Move off the landing spots before crystals hit.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "lair"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 68,
+           "y": 50,
+           "r": 10,
+           "l": "soak"
+          },
+          {
+           "k": "danger",
+           "x": 28,
+           "y": 30,
+           "r": 5,
+           "l": "impact"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Noctinaxx"
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 48
+          },
+          {
+           "k": "crystal",
+           "x": 72,
+           "y": 46,
+           "l": "crystal"
+          },
+          {
+           "k": "raid",
+           "x": 68,
+           "y": 52,
+           "l": "Soak"
+          },
+          {
+           "k": "healer",
+           "x": 60,
+           "y": 60
+          },
+          {
+           "k": "crystal",
+           "x": 28,
+           "y": 58,
+           "l": "crystal"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 72,
+           "y": 46
+          }
+         ],
+         "arrows": [
+          {
+           "x": 52,
+           "y": 56,
+           "x2": 66,
+           "y2": 52,
+           "l": "stack"
+          }
+         ]
+        },
+        {
+         "title": "Sonic Blast: line through crystals, not the raid",
+         "phase": "Sonic Blast",
+         "note": "The tank turns the boss so the line crosses crystals and no other players. The other tank taunts during the cast. Keep the soak group off that line.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "lair"
+         },
+         "zones": [
+          {
+           "k": "cone",
+           "x": 50,
+           "y": 42,
+           "x2": 78,
+           "y2": 28,
+           "spread": 6,
+           "l": "blast"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 44,
+           "l": "Noctinaxx"
+          },
+          {
+           "k": "T1",
+           "x": 58,
+           "y": 40
+          },
+          {
+           "k": "T2",
+           "x": 40,
+           "y": 52
+          },
+          {
+           "k": "crystal",
+           "x": 70,
+           "y": 32,
+           "l": "crystal"
+          },
+          {
+           "k": "crystal",
+           "x": 80,
+           "y": 26,
+           "l": "crystal"
+          },
+          {
+           "k": "raid",
+           "x": 36,
+           "y": 64,
+           "l": "Clear"
+          },
+          {
+           "k": "healer",
+           "x": 44,
+           "y": 70
+          }
+         ],
+         "markers": [
+          {
+           "k": "triangle",
+           "x": 58,
+           "y": 40
+          }
+         ],
+         "arrows": [
+          {
+           "x": 54,
+           "y": 42,
+           "x2": 74,
+           "y2": 30,
+           "l": "aim"
+          }
+         ]
+        },
+        {
+         "title": "Echo Assault: spread, then leave your echo",
+         "phase": "Echo",
+         "note": "Fan out about 6 yards before the wave returns. On Heroic, note where your echo landed and leave that spot before the collapse.",
+         "ptr": true,
+         "room": {
+          "shape": "circle",
+          "label": "lair"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 48,
+           "r": 26
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Noctinaxx"
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 48
+          },
+          {
+           "k": "melee",
+           "x": 34,
+           "y": 56,
+           "r": 3,
+           "l": ""
+          },
+          {
+           "k": "ranged",
+           "x": 66,
+           "y": 56,
+           "r": 3,
+           "l": ""
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 66,
+           "r": 3,
+           "l": ""
+          },
+          {
+           "k": "ranged",
+           "x": 28,
+           "y": 40,
+           "r": 3,
+           "l": ""
+          },
+          {
+           "k": "ranged",
+           "x": 72,
+           "y": 40,
+           "r": 3,
+           "l": ""
+          },
+          {
+           "k": "melee",
+           "x": 40,
+           "y": 70,
+           "r": 3,
+           "l": ""
+          },
+          {
+           "k": "melee",
+           "x": 60,
+           "y": 70,
+           "r": 3,
+           "l": ""
+          }
+         ],
+         "labels": [
+          {
+           "x": 50,
+           "y": 16,
+           "l": "6 yards apart"
+          }
+         ]
+        }
        ]
       }
      ]
