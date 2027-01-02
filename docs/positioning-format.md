@@ -66,15 +66,14 @@ A single outline can also be `shape: "polygon"` with `pts`, or `shape: "path"` w
   "shape": "areas",
   "label": "Tomb of Ula'tek",
   "areas": [
-    { "k": "wall", "pts": [[22, 8], [78, 8], [94, 28], [94, 64], [78, 84], [22, 84], [6, 64], [6, 28]] },
-    { "k": "venom", "pts": [[26, 14], [74, 14], [86, 30], [86, 60], [74, 76], [26, 76], [14, 60], [14, 30]] },
-    { "k": "platform", "pts": [[42, 34], [58, 34], [62, 42], [58, 52], [42, 52], [38, 42]], "l": "dais", "lx": 50, "ly": 42 }
-  ],
-  "marks": [{ "k": "entrance", "x": 50, "y": 88, "l": "in" }]
+    { "k": "venom", "pts": [[2, 4], [98, 4], [98, 88], [2, 88]] },
+    { "k": "platform", "pts": [[39, 22], [61, 22], [76, 37], [76, 59], [61, 74], [39, 74], [24, 59], [24, 37]], "l": "platform", "lx": 50, "ly": 26 },
+    { "k": "floor", "pts": [[44, 42], [56, 42], [56, 54], [44, 54]], "l": "serpent", "lx": 50, "ly": 48 }
+  ]
 }
 ```
 
-Put the raid on the floor the fight actually uses. On Ula'tek that is the venom floor and the side ledges around the small dais, then the four broken platforms in the last phase.
+Put the raid on the floor the fight actually uses. On Ula'tek that is one octagonal platform in a venom pool. The boss and her tail stand in the venom. Phase 2 uses the west and east corridors across the venom. The last phase splits the platform into four quarters.
 
 ## Units
 
@@ -110,6 +109,7 @@ Circles use `x`, `y`, `r`. Boxes use `x`, `y`, `w`, `h` (top-left corner). Cones
 | `beam` | Beam or lane of damage. |
 | `lane` | Suggested path. |
 | `cone` | Frontal or breath. |
+| `wave` | Parallel bands sweeping from `x,y` to `x2,y2`. `spread` is half the band length, `n` is the band count, `gaps` skips band indexes. |
 
 Optional: `l` label, `c` color, `o` opacity, `dash` true.
 
@@ -154,9 +154,14 @@ Each boss can have a `mechanics` array. The page draws a small ground picture fo
     "kind": "wave",
     "color": "#3dcc5a",
     "desc": "Green venom waves roll off the wing she pulls back.",
-    "video": "https://www.youtube.com/watch?v=2FNdgVbSYjI",
-    "t": "",
-    "image": ""
+    "image": "",
+    "clip": {
+      "youtube": "iAhwG2Duau8",
+      "start": 197,
+      "end": 212,
+      "credit": "Video: Squishei (YouTube)",
+      "label": "Watch it"
+    }
   }
 ]
 ```
@@ -172,6 +177,11 @@ Each boss can have a `mechanics` array. The page draws a small ground picture fo
 | `video` | Optional public video URL. |
 | `t` | Optional timestamp shown on the See it link, such as `2:10`. The URL should already include the time, for example `&t=130`. |
 | `image` | Optional path to our own screenshot. Leave it empty to use the drawing. |
+| `clip` | Optional YouTube clip, or a list of clips. The lightbox shows a Watch it button. The embed loads only after that click. |
+
+A clip uses `youtube` (the video id), `start` and `end` in seconds, `credit`, and an optional `label`. The page embeds `https://www.youtube-nocookie.com/embed/<id>?start=<start>&end=<end>`. The thumbnail stays our own drawing and the spell icon. Do not use a YouTube thumbnail or a video frame. Only add a timestamp you have checked in the video.
+
+Wowhead spell links on the strats pages use Wowhead's tooltip script, so hovering a spell link shows the icon and spell text.
 
 To drop in an in-game screenshot later:
 
@@ -179,7 +189,7 @@ To drop in an in-game screenshot later:
 2. Set `"image": "strats/img/ulatek-caustic-waves.jpg"` on that mechanic.
 3. Bump `strats.json?v=` in `strats.js`.
 
-Use only screenshots we took. Do not paste Wowhead, guide-site, or YouTube images.
+Use only screenshots we took. Blizzard allows noncommercial use of our own in-game screenshots. Do not paste or hotlink Wowhead, Method, Icy Veins, or YouTube images.
 
 ## Rules for new diagrams
 

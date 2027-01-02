@@ -15,19 +15,19 @@ function loadAbil() {
     .catch(() => { ABIL = {}; abilLoading = false; });
 }
 // Icons + descriptions for boss spells come from Wowhead's public tooltip feed (Blizzard's API has none for boss spells), kept in this browser
-let WH = {}; try { WH = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { WH = {}; }
-Object.keys(WH).forEach(k => { if (!WH[k] || !WH[k].i) delete WH[k]; });            // drop blanks saved by the first version
+let whCache = {}; try { whCache = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { whCache = {}; }
+Object.keys(whCache).forEach(k => { if (!whCache[k] || !whCache[k].i) delete whCache[k]; });            // drop blanks saved by the first version
 function saveWhCache() {
   let stored = {};
   try { stored = JSON.parse(localStorage.getItem('apoWH') || '{}'); } catch (e) { stored = {}; }
-  Object.keys(stored).forEach(k => { if (stored[k] && stored[k].i && !(WH[k] && WH[k].i)) WH[k] = stored[k]; });
-  Object.keys(WH).forEach(k => { if (WH[k] && WH[k].i) stored[k] = WH[k]; });
+  Object.keys(stored).forEach(k => { if (stored[k] && stored[k].i && !(whCache[k] && whCache[k].i)) whCache[k] = stored[k]; });
+  Object.keys(whCache).forEach(k => { if (whCache[k] && whCache[k].i) stored[k] = whCache[k]; });
   try { localStorage.setItem('apoWH', JSON.stringify(stored)); } catch (e) { /* full */ }
 }
 const whQueue = [], whQueued = new Set(), whTries = {}; let whActive = 0, whTimer = 0;
 const abIcon = n => n ? 'https://wow.zamimg.com/images/wow/icons/large/' + n + '.jpg' : '';  // Wowhead's icon server has the newest icons
 function whFill(list) {
-  list.forEach(a => { if (a.s && !WH[a.s] && !whQueued.has(a.s) && (whTries[a.s] || 0) < 3) { whQueued.add(a.s); whQueue.push(a.s); } });
+  list.forEach(a => { if (a.s && !whCache[a.s] && !whQueued.has(a.s) && (whTries[a.s] || 0) < 3) { whQueued.add(a.s); whQueue.push(a.s); } });
   whPump();
 }
 function whPump() {
@@ -35,10 +35,10 @@ function whPump() {
     const id = whQueue.shift(); whActive++;
     fetch('https://nether.wowhead.com/tooltip/spell/' + id + '?dataEnv=1&locale=0').then(r => r.ok ? r.json() : fetch('https://nether.wowhead.com/tooltip/spell/' + id + '?dataEnv=10&locale=0').then(r2 => { if (!r2.ok) throw new Error(r2.status); return r2.json(); })).then(j => {
       const div = document.createElement('div'); div.innerHTML = String(j.tooltip || '').replace(/<br\s*\/?>/gi, ' ');
-      const q = div.querySelector('.q'); WH[id] = { i: j.icon || '', d: ((q || div).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 420) };
+      const q = div.querySelector('.q'); whCache[id] = { i: j.icon || '', d: ((q || div).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 420) };
     }).catch(() => { whTries[id] = (whTries[id] || 0) + 1; }).finally(() => {
       whActive--; whQueued.delete(id);
-      if (!WH[id] && (whTries[id] || 0) < 3) setTimeout(() => { whQueued.add(id); whQueue.push(id); whPump(); }, 1500 * (whTries[id] || 1));
+      if (!whCache[id] && (whTries[id] || 0) < 3) setTimeout(() => { whQueued.add(id); whQueue.push(id); whPump(); }, 1500 * (whTries[id] || 1));
       clearTimeout(whTimer);
       whTimer = setTimeout(() => { saveWhCache(); abRxBoss = ''; stratsRender(); }, 300);
       whPump();
@@ -49,7 +49,7 @@ const abilsOf = b => {
   if (!ABIL) return [];
   const raw = (ABIL[b.journal || b.name] || ABIL[b.name] || []).filter(a => a.s);
   whFill(raw);
-  return raw.map(a => { const w = WH[a.s] || {}; return { n: a.n, s: a.s, i: a.i || w.i || '', d: a.d || w.d || '' }; });
+  return raw.map(a => { const w = whCache[a.s] || {}; return { n: a.n, s: a.s, i: a.i || w.i || '', d: a.d || w.d || '' }; });
 };
 const abilPic = (b, n) => (((STATE && STATE.strat && STATE.strat.pics) || {})[b.id] || {})[n] || '';
 const abilTip = (b, a) => `<div class="abtip"><div class="abt-h">${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}<b>${esc(a.n)}</b></div>${a.d ? `<p>${esc(a.d)}</p>` : ''}${abilPic(b, a.n) ? `<img class="abt-pic" src="${esc(abilPic(b, a.n))}" alt="">` : ''}</div>`;
@@ -64,13 +64,17 @@ function abilLink(b, html) {
   }
   if (!abRx) return html;
   return html.replace(abRx, (m, pre, name) => { const a = abMap[name.toLowerCase()]; if (!a) return m;
-    return pre + `<span class="ab${abilPic(b, a.n) ? ' has-pic' : ''}" data-tip="${esc(abilTip(b, a))}">${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${name}</span>`; });
+    const icon = a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : '';
+    const tip = ` data-tip="${esc(abilTip(b, a))}"`;
+    const cls = `ab${abilPic(b, a.n) ? ' has-pic' : ''}`;
+    if (a.s) return pre + `<a class="${cls}" href="https://www.wowhead.com/spell=${esc(a.s)}" target="_blank" rel="noopener"${tip}>${icon}${name}</a>`;
+    return pre + `<span class="${cls}"${tip}>${icon}${name}</span>`; });
 }
 
 // Newest season first. Coming Soon seasons stay listed, but the tab still opens on the newest live season.
 const seasonNum = s => { const m = (String(s.id || '') + ' ' + String(s.name || '')).match(/\d+/); return m ? Number(m[0]) : 0; };
 const seasonComingSoon = s => !!(s && s.comingSoon);
-fetch('strats.json?v=14', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
+fetch('strats.json?v=16', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
   .catch(e => { stratErr = e.message; stratsRender(); });
 
 const stratAll = () => (STRATS ? STRATS.seasons : []).flatMap(s => s.raids.flatMap(r => r.bosses.map(b => ({ s, r, b }))));
@@ -184,7 +188,7 @@ function stratMapHtml(b) {
 /* ---------- Positioning diagrams (shape language, see docs/positioning-format.md) ----------
    b.positions = [{ title, phase, note, ptr, untested, disagree, room, zones, units, markers, arrows, labels }]
    Coordinates are 0–100 on both axes. The renderer draws our own top-down SVG; officers never hand-write SVG. */
-let posIdx = {}, posBoss = '', posBig = false, mechBig = null;
+let posIdx = {}, posBoss = '', posBig = false, mechBig = null, mechClip = -1;
 const POS_MARK = {
   star: '#ffe14a', circle: '#ff9a2e', diamond: '#c45cff', triangle: '#3dcc5a',
   moon: '#7ec8ff', square: '#3d7dff', cross: '#ff4d4d', skull: '#f2f2f2'
@@ -315,9 +319,22 @@ function posMarker(m) {
   else g = `<polygon points="${x},${y - s * 1.2} ${x + s * .38},${y - s * .28} ${x + s * 1.15},${y - s * .22} ${x + s * .52},${y + s * .28} ${x + s * .72},${y + s * 1.15} ${x},${y + s * .55} ${x - s * .72},${y + s * 1.15} ${x - s * .52},${y + s * .28} ${x - s * 1.15},${y - s * .22} ${x - s * .38},${y - s * .28}" fill="${c}" stroke="#111" stroke-width=".3"/>`;
   return g + posTxt(x, y + s + 3.3, m.l, { fs: 2.6, fill: c });
 }
-function posZone(z) {
+function posZone(z, uid) {
   const spec = POS_ZONE[z.k] || POS_ZONE.danger, c = z.c || spec[0], o = z.o == null ? spec[1] : z.o;
   const x = posN(z.x, 50), y = posN(z.y, 46);
+  if (z.k === 'wave') {
+    const x2 = posN(z.x2, x + 20), y2 = posN(z.y2, y), dx = x2 - x, dy = y2 - y, len = Math.hypot(dx, dy) || 1;
+    const px = -dy / len, py = dx / len, half = posN(z.spread, 16), n = Math.max(2, Math.round(posN(z.n, 4)));
+    const gaps = new Set(z.gaps || []);
+    let g = '';
+    for (let i = 0; i < n; i++) {
+      if (gaps.has(i)) continue;
+      const t = (i + 0.5) / n, cx = x + dx * t, cy = y + dy * t;
+      g += `<line x1="${cx - px * half}" y1="${cy - py * half}" x2="${cx + px * half}" y2="${cy + py * half}" stroke="${c}" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>`;
+    }
+    g += `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width=".45" marker-end="url(#pos-ah-wave-${uid || 'a'})" opacity=".8"/>`;
+    return g + posTxt((x + x2) / 2 + posN(z.lx, 0), (y + y2) / 2 + posN(z.ly, -2.2), z.l, { fs: 2.6, fill: c });
+  }
   if (z.k === 'cone' || (z.x2 != null && z.k === 'beam' && z.w == null && z.r == null)) {
     const x2 = posN(z.x2, x), y2 = posN(z.y2, y), dx = x2 - x, dy = y2 - y, len = Math.hypot(dx, dy) || 1;
     const px = -dy / len, py = dx / len, w = posN(z.spread, z.k === 'cone' ? 10 : 3.2);
@@ -397,6 +414,7 @@ function posLegend(p) {
     else if (z.k === 'safe') add('safe', '<span><i class="pos-sw safe"></i>Safe ground</span>');
     else if (z.k === 'pool') add('pool', '<span><i class="pos-sw pool"></i>Pool</span>');
     else if (z.k === 'eclipse') add('eclipse', '<span><i class="pos-sw eclipse"></i>Eclipse</span>');
+    else if (z.k === 'wave') add('wave', '<span><i class="pos-sw wave"></i>Wave</span>');
     else add('danger', '<span><i class="pos-sw danger"></i>Danger</span>');
   });
   const room = typeof p.room === 'string' ? {} : (p.room || {});
@@ -416,7 +434,7 @@ function posSvg(p, uid) {
   const room = typeof p.room === 'string' ? { shape: p.room } : (p.room || {});
   if (room.label) posTxt(50, 5.2, room.label, { fs: 3, fill: '#9cb5a6', fw: 600 });
   const body = `${posRoom(Object.assign({}, room, { label: '' }))}
-    ${(p.zones || []).map(posZone).join('')}
+    ${(p.zones || []).map(z => posZone(z, uid)).join('')}
     ${(p.arrows || []).map(a => posArrow(a, uid)).join('')}
     ${(p.units || []).map(posUnit).join('')}
     ${(p.markers || []).map(posMarker).join('')}
@@ -424,7 +442,7 @@ function posSvg(p, uid) {
   const labels = posPlaceLabels(posLabelQ, posObs);
   posLabelQ = null; posObs = null;
   return `<svg class="pos-svg" viewBox="0 0 100 92" role="img" aria-label="${esc(p.title || 'Positioning')}">
-    <defs><marker id="pos-ah-${uid}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#f0c24b"/></marker></defs>
+    <defs><marker id="pos-ah-${uid}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#f0c24b"/></marker><marker id="pos-ah-wave-${uid}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L6 3L0 6z" fill="#3dcc5a"/></marker></defs>
     <rect x="0" y="0" width="100" height="92" fill="#0b120e"/>
     ${body}${labels}
   </svg>`;
@@ -460,7 +478,7 @@ function mechMatch(b, text) {
 }
 function mechThumb(b, i, compact) {
   const m = mechOf(b)[i]; if (!m) return '';
-  const iconName = m.icon || (m.spell && WH[m.spell] && WH[m.spell].i) || '';
+  const iconName = m.icon || (m.spell && whCache[m.spell] && whCache[m.spell].i) || '';
   const icon = iconName ? `<img src="${abIcon(esc(iconName))}" alt="">` : '';
   return `<button type="button" class="mech-thumb${compact ? ' compact' : ''}" data-mech="${esc(b.id)}|${i}" aria-label="Open ${esc(m.name)}">${icon}${mechArt(m, compact ? 36 : 52)}<span>${esc(m.name)}</span></button>`;
 }
@@ -487,6 +505,21 @@ function mechArt(m, size) {
   else g += `<circle cx="32" cy="32" r="14" fill="${c}" opacity=".28" stroke="${c}" stroke-width="2"/><path d="M22 22 l20 20 M42 22 l-20 20" stroke="${c}" stroke-width="1.6"/>`;
   return `<svg class="mech-art" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${g}</svg>`;
 }
+function mechClips(m) {
+  const raw = !m ? [] : Array.isArray(m.clip) ? m.clip : (m.clip ? [m.clip] : []);
+  return raw.filter(c => c && c.youtube);
+}
+function mechClipHtml(m) {
+  const clips = mechClips(m); if (!clips.length) return '';
+  return `<div class="mech-clips">${clips.map((c, n) => {
+    const watch = `https://www.youtube.com/watch?v=${encodeURIComponent(c.youtube)}&t=${Number(c.start) || 0}`;
+    const credit = c.credit ? `<a href="${esc(watch)}" target="_blank" rel="noopener">${esc(c.credit)}</a>` : '';
+    const label = c.label || 'Watch it';
+    if (mechClip !== n) return `<div class="mech-clip"><button type="button" class="mech-watch" data-mechclip="${n}">${esc(label)}</button>${credit}</div>`;
+    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.youtube)}?start=${Number(c.start) || 0}&end=${Number(c.end) || 0}&autoplay=1`;
+    return `<div class="mech-clip"><iframe class="mech-frame" src="${esc(src)}" title="${esc(m.name)} clip" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>${credit}</div>`;
+  }).join('')}</div>`;
+}
 function mechLightbox(b, i) {
   const m = mechOf(b)[i]; if (!m) return '';
   const wh = m.spell ? `https://www.wowhead.com/spell=${m.spell}` : '';
@@ -495,9 +528,10 @@ function mechLightbox(b, i) {
   return `<div class="pos-big mech-big" data-mechclose="1"><div class="pos-big-in mech-big-in" data-mechkeep="1">
     <button type="button" class="pos-x" data-mechclose="1" aria-label="Close">&#10005;</button>
     <div class="mech-big-art">${pic}</div>
-    <p>${(m.icon || (m.spell && WH[m.spell] && WH[m.spell].i)) ? `<img src="${abIcon(esc(m.icon || WH[m.spell].i))}" alt="">` : ''}${esc(m.name)}</p>
+    <p>${(m.icon || (m.spell && whCache[m.spell] && whCache[m.spell].i)) ? `<img src="${abIcon(esc(m.icon || whCache[m.spell].i))}" alt="">` : ''}${wh ? `<a href="${wh}" target="_blank" rel="noopener">${esc(m.name)}</a>` : esc(m.name)}</p>
     <p class="mech-desc">${esc(m.desc || '')}</p>
     <p class="mech-links">${wh ? `<a href="${wh}" target="_blank" rel="noopener">Wowhead</a>` : ''}${see}</p>
+    ${mechClipHtml(m)}
   </div></div>`;
 }
 /* ---------- Ground effects: every soak / dodge / line / pool / spread / stack the guide mentions ----------
@@ -540,7 +574,7 @@ function groundHtml(b) {
   const g = groundOf(b); if (!g.length) return '';
   const tile = x => { const pic = abilPic(b, x.a.n);
     return `<div class="ge"><div class="ge-top"><span class="ge-type">${({ soak: 'Soak', line: 'Line', pool: 'Pool', spread: 'Spread', stack: 'Stack', dodge: 'Dodge' })[x.k]}</span>${x.hc ? HC_TAG : ''}</div>
-      <div class="ge-name"><span class="ab" data-tip="${esc(abilTip(b, x.a))}">${x.a.i ? `<img src="${abIcon(esc(x.a.i))}" alt="">` : ''}${esc(x.a.n)}</span></div>
+      <div class="ge-name">${x.a.s ? `<a class="ab" href="https://www.wowhead.com/spell=${esc(x.a.s)}" target="_blank" rel="noopener" data-tip="${esc(abilTip(b, x.a))}">` : `<span class="ab" data-tip="${esc(abilTip(b, x.a))}">`}${x.a.i ? `<img src="${abIcon(esc(x.a.i))}" alt="">` : ''}${esc(x.a.n)}${x.a.s ? '</a>' : '</span>'}</div>
       <div class="ge-look">${pic ? `<img src="${esc(pic)}" alt="${esc(x.a.n)}" loading="lazy">` : `<svg viewBox="0 0 40 40">${GE_GLYPH[x.k]}</svg><span>${officerKey ? 'No screenshot yet' : 'Screenshot coming'}</span>`}</div>
       <p class="ge-do">${esc(x.do)}</p></div>`; };
   const groups = GE_TYPES.map(t => ({ t, items: g.filter(x => x.k === t[0]) })).filter(x => x.items.length);
@@ -567,7 +601,7 @@ function stratBossHtml(cur) {
   const abs = abilsOf(b);
   const ptrBoss = !!(b.ptr || seasonComingSoon(cur.s));
   const abilCard = abs.length ? `<div class="card"><div class="card-head"><h2>Boss abilities</h2><span class="hint">from the Adventure Guide &middot; hover for details${officerKey ? ' &middot; add pictures in Strat Notes' : ''}</span></div>
-      <div class="ab-grid">${abs.map(a => `<span class="ab chip${abilPic(b, a.n) ? ' has-pic' : ''}" data-tip="${esc(abilTip(b, a))}">${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${esc(a.n)}${mechInline(b, a.n)}</span>`).join('')}</div></div>`
+      <div class="ab-grid">${abs.map(a => { const inner = `${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${esc(a.n)}${mechInline(b, a.n)}`; const tip = ` data-tip="${esc(abilTip(b, a))}"`; const cls = `ab chip${abilPic(b, a.n) ? ' has-pic' : ''}`; return a.s ? `<a class="${cls}" href="https://www.wowhead.com/spell=${esc(a.s)}" target="_blank" rel="noopener"${tip}>${inner}</a>` : `<span class="${cls}"${tip}>${inner}</span>`; }).join('')}</div></div>`
     : ptrBoss ? `<div class="card"><div class="card-head"><h2>Boss abilities</h2></div><p class="empty">Ability list arrives with the patch.</p></div>`
     : ABIL ? '' : `<div class="card"><p class="empty">Loading boss abilities…</p></div>`;
   return `<div class="sb-head${art ? ' has-art' : ''}"${art ? ` style="--art:url('${esc(art)}')"` : ''}>
@@ -716,6 +750,7 @@ function stratsRender() {
         <span class="num">${i + 1}</span><span class="nm">${esc(b.name)}</span>${b.status !== 'ready' ? '<span class="dot" title="Guide coming"></span>' : ''}${notesN(b.id) ? `<span class="nn" title="Officer notes">&#128221; ${notesN(b.id)}</span>` : ''}</a>`; }).join('')}</div>
     ${stratBossHtml(cur)}`;
   if (typeof tidyHeads === 'function') tidyHeads();
+  if (window.$WowheadPower && typeof $WowheadPower.refreshLinks === 'function') $WowheadPower.refreshLinks();
 }
 
 /* ---------------- Officer tab: Strat Notes ---------------- */
@@ -807,9 +842,10 @@ document.addEventListener('click', e => {
   if (t.closest('[data-posbig]')) { e.preventDefault(); posBig = true; stratsRender(); return; }
   if (t.closest('[data-posclose]') && !t.closest('[data-poskeep]')) { e.preventDefault(); posBig = false; stratsRender(); return; }
   if (t.closest('.pos-x') && !t.closest('[data-mechclose]')) { e.preventDefault(); posBig = false; stratsRender(); return; }
-  const mech = t.closest('[data-mech]'); if (mech) { e.preventDefault(); e.stopPropagation(); const [id, n] = mech.dataset.mech.split('|'); mechBig = { boss: id, i: Number(n) || 0 }; stratsRender(); return; }
-  if (t.closest('[data-mechclose]') && !t.closest('[data-mechkeep]')) { e.preventDefault(); mechBig = null; stratsRender(); return; }
-  if (t.closest('[data-mechclose]') && t.closest('.pos-x')) { e.preventDefault(); mechBig = null; stratsRender(); return; }
+  const mech = t.closest('[data-mech]'); if (mech) { e.preventDefault(); e.stopPropagation(); const [id, n] = mech.dataset.mech.split('|'); mechBig = { boss: id, i: Number(n) || 0 }; mechClip = -1; stratsRender(); return; }
+  const clipBtn = t.closest('[data-mechclip]'); if (clipBtn) { e.preventDefault(); e.stopPropagation(); mechClip = Number(clipBtn.dataset.mechclip) || 0; stratsRender(); return; }
+  if (t.closest('[data-mechclose]') && !t.closest('[data-mechkeep]')) { e.preventDefault(); mechBig = null; mechClip = -1; stratsRender(); return; }
+  if (t.closest('[data-mechclose]') && t.closest('.pos-x')) { e.preventDefault(); mechBig = null; mechClip = -1; stratsRender(); return; }
   const s = t.closest('[data-stseason]'); if (s) { e.preventDefault(); stratSeason = s.dataset.stseason; stratRaid = ''; stratPick = ''; stratCurrent(); history.replaceState(null, '', '#strats/' + stratPick); stratsRender(); return; }
   const r = t.closest('[data-straid]'); if (r) { e.preventDefault(); stratRaid = r.dataset.straid; stratPick = ''; stratCurrent(); history.replaceState(null, '', '#strats/' + stratPick); stratsRender(); return; }
   if (t.closest('[data-sxopen]')) { e.preventDefault(); sxOpen = !sxOpen; sxCopied = false; stratsRender(); return; }
