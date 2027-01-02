@@ -449,7 +449,7 @@ function posSvg(p, uid) {
 }
 function stratPosHtml(b, season) {
   const list = b.positions; if (!list || !list.length) return '';
-  if (posBoss !== b.id) { posBoss = b.id; posBig = false; }
+  if (posBoss !== b.id) { posBoss = b.id; posBig = false; if (mechBig && mechBig.boss !== b.id) { mechBig = null; mechClip = -1; } }
   let i = posIdx[b.id] || 0; if (i >= list.length) i = 0; posIdx[b.id] = i;
   const p = list[i], ptr = !!(p.ptr || (season && season.id === 's3'));
   const untested = !!(p.untested || (b.ptr && b.ptr.tested === false));
@@ -891,6 +891,10 @@ document.addEventListener('paste', e => {
   const f = [...(e.clipboardData && e.clipboardData.files || [])].find(x => /^image\//.test(x.type));
   if (f) { e.preventDefault(); snReadImage(f, document.activeElement && document.activeElement.closest && document.activeElement.closest('#ap-form') ? 'ap' : ''); }
 });
+// an enlarged diagram or mechanic picture: Escape closes it, and so does going to another tab
+const posShut = () => { if (!posBig && !mechBig) return; posBig = false; mechBig = null; mechClip = -1; stratsRender(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') posShut(); });
+window.addEventListener('hashchange', posShut);
 document.addEventListener('dragover', e => { if (e.target.closest && e.target.closest('#sn-drop, #ap-drop')) e.preventDefault(); });
 document.addEventListener('drop', e => { const z = e.target.closest && e.target.closest('#sn-drop, #ap-drop'); if (!z) return; e.preventDefault(); snReadImage(e.dataTransfer.files[0], z.id === 'ap-drop' ? 'ap' : ''); });
 document.addEventListener('submit', e => {
