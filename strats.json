@@ -2407,6 +2407,273 @@
           }
          ]
         }
+       ],
+       "positions": [
+        {
+         "title": "Phase 1: tank far, adds off the well",
+         "phase": "Phase 1",
+         "note": "Pull her toward the entrance and face her away. The tank stands well out for the barrage, and nobody stands in that line. Adds walk in from the sides; kill them before they reach the well. Drop dispel puddles on the side.",
+         "room": {
+          "shape": "rect",
+          "label": "well room"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 46,
+           "r": 8,
+           "l": "well"
+          },
+          {
+           "k": "pool",
+           "x": 10,
+           "y": 62,
+           "w": 14,
+           "h": 10,
+           "l": "puddles"
+          },
+          {
+           "k": "lane",
+           "x": 46,
+           "y": 50,
+           "w": 8,
+           "h": 16
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Nek'zali"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 78
+          },
+          {
+           "k": "T2",
+           "x": 64,
+           "y": 34
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 62,
+           "l": "Raid"
+          },
+          {
+           "k": "healer",
+           "x": 34,
+           "y": 62
+          },
+          {
+           "k": "add",
+           "x": 18,
+           "y": 36,
+           "l": "Amani"
+          },
+          {
+           "k": "add",
+           "x": 82,
+           "y": 36,
+           "l": "Amani"
+          }
+         ],
+         "markers": [
+          {
+           "k": "square",
+           "x": 16,
+           "y": 68,
+           "l": "side"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 22,
+           "y": 38,
+           "x2": 40,
+           "y2": 44,
+           "l": "stop adds"
+          }
+         ]
+        },
+        {
+         "title": "Intermission: melee soak, flames over corpses",
+         "phase": "Intermission",
+         "note": "Stay out of the transfer beam. Melee soak the pyre on a corpse pile. Everyone else walks their flame over leftover corpses. Kill both echoes to end it.",
+         "room": {
+          "shape": "rect",
+          "label": "intermission"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 36,
+           "y": 50,
+           "r": 9,
+           "l": "pyre"
+          },
+          {
+           "k": "danger",
+           "x": 68,
+           "y": 28,
+           "w": 18,
+           "h": 8,
+           "l": "beam"
+          },
+          {
+           "k": "pool",
+           "x": 58,
+           "y": 62,
+           "w": 12,
+           "h": 8,
+           "l": "corpses"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 42,
+           "l": "Nek'zali"
+          },
+          {
+           "k": "add",
+           "x": 28,
+           "y": 32,
+           "l": "Echo"
+          },
+          {
+           "k": "add",
+           "x": 72,
+           "y": 48,
+           "l": "Echo"
+          },
+          {
+           "k": "melee",
+           "x": 36,
+           "y": 50,
+           "l": "Soak"
+          },
+          {
+           "k": "ranged",
+           "x": 64,
+           "y": 64,
+           "l": "Flames"
+          },
+          {
+           "k": "healer",
+           "x": 48,
+           "y": 68
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 36
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 36
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 36,
+           "y": 50
+          }
+         ],
+         "arrows": [
+          {
+           "x": 64,
+           "y": 64,
+           "x2": 58,
+           "y2": 58,
+           "l": "burn"
+          }
+         ]
+        },
+        {
+         "title": "Phase 2: dodge the moving puddles",
+         "phase": "Phase 2",
+         "note": "The side puddles start walking around the well. Dodge them and keep the same Phase 1 jobs. This is a burn: kill her before the energy bar fills.",
+         "room": {
+          "shape": "rect",
+          "label": "phase 2"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 44,
+           "r": 8,
+           "l": "well"
+          },
+          {
+           "k": "pool",
+           "x": 22,
+           "y": 30,
+           "w": 10,
+           "h": 8
+          },
+          {
+           "k": "pool",
+           "x": 68,
+           "y": 34,
+           "w": 10,
+           "h": 8
+          },
+          {
+           "k": "pool",
+           "x": 30,
+           "y": 64,
+           "w": 10,
+           "h": 8
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 42,
+           "l": "Nek'zali"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 72
+          },
+          {
+           "k": "T2",
+           "x": 64,
+           "y": 52
+          },
+          {
+           "k": "raid",
+           "x": 42,
+           "y": 58
+          },
+          {
+           "k": "healer",
+           "x": 58,
+           "y": 64
+          }
+         ],
+         "arrows": [
+          {
+           "x": 26,
+           "y": 34,
+           "x2": 40,
+           "y2": 42,
+           "l": "moving",
+           "dash": true
+          }
+         ]
+        }
        ]
       },
       {
@@ -2701,6 +2968,259 @@
           }
          ]
         }
+       ],
+       "positions": [
+        {
+         "title": "Two teams, golems far apart",
+         "phase": "Council",
+         "note": "Split the raid. Tank the green golem and the red golem on opposite sides, more than 40 yards apart. Keep their health close. Green side pops droplets and kills the slime first.",
+         "room": {
+          "shape": "rect",
+          "label": "vault"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 46,
+           "r": 16,
+           "l": "keep apart"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 22,
+           "y": 40,
+           "l": "Green"
+          },
+          {
+           "k": "boss",
+           "x": 78,
+           "y": 40,
+           "l": "Red"
+          },
+          {
+           "k": "T1",
+           "x": 22,
+           "y": 50
+          },
+          {
+           "k": "T2",
+           "x": 78,
+           "y": 50
+          },
+          {
+           "k": "raid",
+           "x": 24,
+           "y": 62,
+           "l": "Green team"
+          },
+          {
+           "k": "raid",
+           "x": 76,
+           "y": 62,
+           "l": "Red team"
+          },
+          {
+           "k": "healer",
+           "x": 24,
+           "y": 72
+          },
+          {
+           "k": "healer",
+           "x": 76,
+           "y": 72,
+           "l": ""
+          },
+          {
+           "k": "add",
+           "x": 34,
+           "y": 34,
+           "l": "Slime"
+          },
+          {
+           "k": "orb",
+           "x": 16,
+           "y": 32,
+           "l": "droplet"
+          }
+         ],
+         "markers": [
+          {
+           "k": "triangle",
+           "x": 22,
+           "y": 28
+          },
+          {
+           "k": "cross",
+           "x": 78,
+           "y": 28
+          }
+         ]
+        },
+        {
+         "title": "Red side: soak, then drop puddles on the wall",
+         "phase": "Red side",
+         "note": "Start the red group in a corner. Stack for the miasma soak, then walk out and leave the venom puddles along the wall. The tank who just swapped off red walks the big puddle somewhere safe.",
+         "room": {
+          "shape": "rect",
+          "label": "red side"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 70,
+           "y": 48,
+           "r": 9,
+           "l": "soak"
+          },
+          {
+           "k": "pool",
+           "x": 78,
+           "y": 16,
+           "w": 12,
+           "h": 10,
+           "l": "wall"
+          },
+          {
+           "k": "pool",
+           "x": 78,
+           "y": 68,
+           "w": 12,
+           "h": 10,
+           "l": "wall"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 72,
+           "y": 40,
+           "l": "Red"
+          },
+          {
+           "k": "T2",
+           "x": 72,
+           "y": 50
+          },
+          {
+           "k": "raid",
+           "x": 68,
+           "y": 52,
+           "l": "Red team"
+          },
+          {
+           "k": "healer",
+           "x": 60,
+           "y": 60
+          },
+          {
+           "k": "T1",
+           "x": 84,
+           "y": 28
+          }
+         ],
+         "markers": [
+          {
+           "k": "moon",
+           "x": 84,
+           "y": 20
+          }
+         ],
+         "arrows": [
+          {
+           "x": 68,
+           "y": 52,
+           "x2": 82,
+           "y2": 24,
+           "l": "drop"
+          }
+         ]
+        },
+        {
+         "title": "Stasis: pair so green orbs add to 4",
+         "phase": "Stasis",
+         "note": "Both golems meet in the middle and barely take damage. Pair with one partner so your green orbs add to exactly 4. Wrong pairs go to the corner.",
+         "room": {
+          "shape": "rect",
+          "label": "stasis"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 40,
+           "r": 10,
+           "l": "golems"
+          },
+          {
+           "k": "pool",
+           "x": 10,
+           "y": 68,
+           "w": 14,
+           "h": 10,
+           "l": "mistakes"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 44,
+           "y": 38,
+           "l": "Green"
+          },
+          {
+           "k": "boss",
+           "x": 56,
+           "y": 38,
+           "l": "Red"
+          },
+          {
+           "k": "raid",
+           "x": 32,
+           "y": 58,
+           "r": 4,
+           "l": "Pair"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 62,
+           "r": 4,
+           "l": "Pair"
+          },
+          {
+           "k": "raid",
+           "x": 68,
+           "y": 58,
+           "r": 4,
+           "l": "Pair"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 74
+          },
+          {
+           "k": "T1",
+           "x": 40,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 60,
+           "y": 48
+          }
+         ],
+         "labels": [
+          {
+           "x": 50,
+           "y": 16,
+           "l": "green orbs = 4"
+          }
+         ]
+        }
        ]
       },
       {
@@ -2961,6 +3481,351 @@
           }
          ]
         }
+       ],
+       "positions": [
+        {
+         "title": "Two turtles in cleave, the third kept away",
+         "phase": "Loop",
+         "note": "Never let all three turtles sit within 30 yards. Keep two close enough to cleave and the third farther out. A cleanup crew pops crates before they rupture.",
+         "room": {
+          "shape": "rect",
+          "label": "camp"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 40,
+           "y": 46,
+           "r": 14
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 32,
+           "y": 40,
+           "l": "Nama"
+          },
+          {
+           "k": "boss",
+           "x": 48,
+           "y": 42,
+           "l": "Iku"
+          },
+          {
+           "k": "boss",
+           "x": 78,
+           "y": 36,
+           "l": "Gebbo"
+          },
+          {
+           "k": "T1",
+           "x": 32,
+           "y": 50
+          },
+          {
+           "k": "T2",
+           "x": 48,
+           "y": 52
+          },
+          {
+           "k": "raid",
+           "x": 40,
+           "y": 62
+          },
+          {
+           "k": "healer",
+           "x": 52,
+           "y": 70
+          },
+          {
+           "k": "object",
+           "x": 70,
+           "y": 64,
+           "l": "Crate"
+          },
+          {
+           "k": "ranged",
+           "x": 66,
+           "y": 56,
+           "l": "Crates"
+          },
+          {
+           "k": "add",
+           "x": 50,
+           "y": 22,
+           "l": "Mor'zahi"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 40,
+           "y": 28
+          }
+         ],
+         "disagree": "Our notes still use Nama and Iku. Method's later guide renames them Nema and Epu. The stands are the same."
+        },
+        {
+         "title": "Mighty Thud: three soak groups",
+         "phase": "Thud",
+         "note": "Three players are marked. Each mark needs bodies within a short range. An empty mark hits the whole raid. Leave the craters after the leaps.",
+         "room": {
+          "shape": "rect",
+          "label": "thud"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 28,
+           "y": 40,
+           "r": 8,
+           "l": "soak"
+          },
+          {
+           "k": "stack",
+           "x": 50,
+           "y": 58,
+           "r": 8,
+           "l": "soak"
+          },
+          {
+           "k": "stack",
+           "x": 72,
+           "y": 40,
+           "r": 8,
+           "l": "soak"
+          },
+          {
+           "k": "danger",
+           "x": 28,
+           "y": 40,
+           "r": 4
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 28,
+           "l": "Nama"
+          },
+          {
+           "k": "raid",
+           "x": 28,
+           "y": 40,
+           "r": 4,
+           "l": "Group"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 58,
+           "r": 4,
+           "l": "Group"
+          },
+          {
+           "k": "raid",
+           "x": 72,
+           "y": 40,
+           "r": 4,
+           "l": "Group"
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 34
+          },
+          {
+           "k": "T2",
+           "x": 58,
+           "y": 34
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 72
+          }
+         ],
+         "markers": [
+          {
+           "k": "skull",
+           "x": 28,
+           "y": 32
+          },
+          {
+           "k": "skull",
+           "x": 50,
+           "y": 50
+          },
+          {
+           "k": "skull",
+           "x": 72,
+           "y": 32
+          }
+         ]
+        },
+        {
+         "title": "Frostfire: clear in the other element's patch",
+         "phase": "Frostfire",
+         "note": "Frost prefers melee and fire prefers ranged. Clear a fire debuff in a frost patch, and a frost debuff in a fire patch, before the next set.",
+         "room": {
+          "shape": "rect",
+          "label": "volley"
+         },
+         "zones": [
+          {
+           "k": "pool",
+           "x": 18,
+           "y": 28,
+           "w": 16,
+           "h": 12,
+           "l": "frost"
+          },
+          {
+           "k": "danger",
+           "x": 66,
+           "y": 28,
+           "w": 16,
+           "h": 12,
+           "l": "fire"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 36,
+           "l": "Iku"
+          },
+          {
+           "k": "melee",
+           "x": 36,
+           "y": 56,
+           "l": "Frost"
+          },
+          {
+           "k": "ranged",
+           "x": 64,
+           "y": 56,
+           "l": "Fire"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 70
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 44
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 44
+          }
+         ],
+         "arrows": [
+          {
+           "x": 36,
+           "y": 56,
+           "x2": 26,
+           "y2": 36,
+           "l": "clear fire"
+          },
+          {
+           "x": 64,
+           "y": 56,
+           "x2": 74,
+           "y2": 36,
+           "l": "clear frost"
+          }
+         ]
+        },
+        {
+         "title": "Bomb at the edge, jump the wave",
+         "phase": "Bomb",
+         "note": "Drop the bomb at the rim. When the wave rolls out, jump a mushroom, or blink, teleport, or leap over it. Step off the mushroom before it bursts.",
+         "room": {
+          "shape": "rect",
+          "label": "bomb"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 78,
+           "y": 22,
+           "r": 7,
+           "l": "bomb"
+          },
+          {
+           "k": "cone",
+           "x": 78,
+           "y": 28,
+           "x2": 40,
+           "y2": 60,
+           "spread": 12,
+           "l": "wave"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 40,
+           "y": 36,
+           "l": "Gebbo"
+          },
+          {
+           "k": "object",
+           "x": 30,
+           "y": 58,
+           "l": "Mushroom"
+          },
+          {
+           "k": "object",
+           "x": 58,
+           "y": 64,
+           "l": "Mushroom"
+          },
+          {
+           "k": "raid",
+           "x": 42,
+           "y": 52
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 70
+          },
+          {
+           "k": "T1",
+           "x": 36,
+           "y": 44
+          },
+          {
+           "k": "T2",
+           "x": 48,
+           "y": 44
+          }
+         ],
+         "markers": [
+          {
+           "k": "circle",
+           "x": 82,
+           "y": 18
+          }
+         ],
+         "arrows": [
+          {
+           "x": 42,
+           "y": 52,
+           "x2": 32,
+           "y2": 58,
+           "l": "jump"
+          }
+         ]
+        }
        ]
       },
       {
@@ -3153,6 +4018,187 @@
            "y2": 31,
            "c": "red",
            "dash": 1
+          }
+         ]
+        }
+       ],
+       "positions": [
+        {
+         "title": "Park him between Shadow and Fire",
+         "phase": "Fountains",
+         "note": "The simple Heroic plan holds him between the Shadow and Fire fountains. Adds walk toward the center pool and must die first. The older plan walks him through Blood and Shadow, then Shadow and Fire, then Fire and Blood.",
+         "room": {
+          "shape": "circle",
+          "label": "chamber"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 46,
+           "r": 8,
+           "l": "pool"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Vashnik"
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 48
+          },
+          {
+           "k": "object",
+           "x": 22,
+           "y": 28,
+           "l": "Blood"
+          },
+          {
+           "k": "object",
+           "x": 78,
+           "y": 28,
+           "l": "Shadow"
+          },
+          {
+           "k": "object",
+           "x": 50,
+           "y": 74,
+           "l": "Fire"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 58
+          },
+          {
+           "k": "healer",
+           "x": 38,
+           "y": 62
+          },
+          {
+           "k": "add",
+           "x": 70,
+           "y": 36,
+           "l": "Venom"
+          }
+         ],
+         "markers": [
+          {
+           "k": "diamond",
+           "x": 78,
+           "y": 22
+          },
+          {
+           "k": "circle",
+           "x": 50,
+           "y": 80
+          }
+         ],
+         "disagree": "Method lists a newer park between Shadow and Fire, and an older three-step fountain order. Our notes keep both. This diagram shows the park."
+        },
+        {
+         "title": "Bile soaks spread, froth players leave the cross",
+         "phase": "Adds",
+         "note": "Someone stands near every bile impact without stacking the whole raid on one. Froth players spread out, then everyone steps off the plus-shaped waves. Burning adds die one at a time.",
+         "room": {
+          "shape": "circle",
+          "label": "soaks"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 28,
+           "y": 36,
+           "r": 6,
+           "l": "bile"
+          },
+          {
+           "k": "stack",
+           "x": 72,
+           "y": 36,
+           "r": 6,
+           "l": "bile"
+          },
+          {
+           "k": "stack",
+           "x": 50,
+           "y": 70,
+           "r": 6,
+           "l": "bile"
+          },
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 46,
+           "w": 4,
+           "h": 28,
+           "l": "wave"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Vashnik"
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 48
+          },
+          {
+           "k": "ranged",
+           "x": 28,
+           "y": 36,
+           "r": 3,
+           "l": "Soak"
+          },
+          {
+           "k": "ranged",
+           "x": 72,
+           "y": 36,
+           "r": 3,
+           "l": "Soak"
+          },
+          {
+           "k": "melee",
+           "x": 50,
+           "y": 70,
+           "r": 3,
+           "l": "Soak"
+          },
+          {
+           "k": "raid",
+           "x": 34,
+           "y": 58,
+           "l": "Froth"
+          },
+          {
+           "k": "healer",
+           "x": 66,
+           "y": 58
+          },
+          {
+           "k": "add",
+           "x": 78,
+           "y": 52,
+           "l": "Fire"
           }
          ]
         }
@@ -3445,6 +4491,329 @@
           }
          ]
         }
+       ],
+       "positions": [
+        {
+         "title": "Mutilate: two soak groups, tank at the edge",
+         "phase": "Apex",
+         "note": "Tank him near the edge and keep the raid behind him. One group of five or more soaks the first raid frontal, the other group soaks the next. Nobody soaks twice in a row. Stay out of the tank cone and the tornadoes.",
+         "room": {
+          "shape": "circle",
+          "label": "altar"
+         },
+         "zones": [
+          {
+           "k": "cone",
+           "x": 50,
+           "y": 28,
+           "x2": 50,
+           "y2": 52,
+           "spread": 12,
+           "l": "frontal"
+          },
+          {
+           "k": "danger",
+           "x": 24,
+           "y": 60,
+           "r": 5,
+           "l": "twister"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 26,
+           "l": "Sszorak"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 34
+          },
+          {
+           "k": "T2",
+           "x": 60,
+           "y": 30
+          },
+          {
+           "k": "melee",
+           "x": 42,
+           "y": 48,
+           "l": "Group 1"
+          },
+          {
+           "k": "ranged",
+           "x": 60,
+           "y": 56,
+           "l": "Group 2"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 66
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 42,
+           "y": 48
+          },
+          {
+           "k": "circle",
+           "x": 60,
+           "y": 56
+          }
+         ]
+        },
+        {
+         "title": "Drop cysts opposite the glowing tunnels",
+         "phase": "Surge",
+         "note": "Marked players run out and drop each cyst at the marker opposite the tunnel that will fire. Orb count is the order. Four cysts cover three winds, so one spare is fine.",
+         "room": {
+          "shape": "circle",
+          "label": "cysts"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 14,
+           "w": 10,
+           "h": 8,
+           "l": "tunnel"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 44,
+           "l": "Sszorak"
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 50
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 50
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 58
+          },
+          {
+           "k": "orb",
+           "x": 50,
+           "y": 76,
+           "l": "cyst"
+          },
+          {
+           "k": "orb",
+           "x": 22,
+           "y": 46,
+           "l": "cyst"
+          },
+          {
+           "k": "orb",
+           "x": 78,
+           "y": 46,
+           "l": "cyst"
+          },
+          {
+           "k": "ranged",
+           "x": 50,
+           "y": 70,
+           "l": "Drop"
+          }
+         ],
+         "markers": [
+          {
+           "k": "moon",
+           "x": 50,
+           "y": 80
+          },
+          {
+           "k": "square",
+           "x": 18,
+           "y": 46
+          },
+          {
+           "k": "diamond",
+           "x": 82,
+           "y": 46
+          }
+         ],
+         "arrows": [
+          {
+           "x": 50,
+           "y": 58,
+           "x2": 50,
+           "y2": 74,
+           "l": "drop"
+          }
+         ]
+        },
+        {
+         "title": "Crosswinds: point your arrow at a partner",
+         "phase": "Crosswinds",
+         "note": "Marked players spread, then aim the arrow at another marked player. Circles only need to touch in the air. A knockback immunity can strand the partner.",
+         "room": {
+          "shape": "circle",
+          "label": "winds"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 46,
+           "r": 24
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Sszorak"
+          },
+          {
+           "k": "ranged",
+           "x": 28,
+           "y": 36,
+           "r": 3,
+           "l": "Arrow"
+          },
+          {
+           "k": "ranged",
+           "x": 72,
+           "y": 36,
+           "r": 3,
+           "l": "Arrow"
+          },
+          {
+           "k": "melee",
+           "x": 32,
+           "y": 62,
+           "r": 3,
+           "l": "Arrow"
+          },
+          {
+           "k": "healer",
+           "x": 68,
+           "y": 62,
+           "r": 3,
+           "l": "Arrow"
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 48
+          }
+         ],
+         "arrows": [
+          {
+           "x": 32,
+           "y": 38,
+           "x2": 66,
+           "y2": 38,
+           "l": "meet"
+          },
+          {
+           "x": 36,
+           "y": 62,
+           "x2": 64,
+           "y2": 62,
+           "l": "meet"
+          }
+         ]
+        },
+        {
+         "title": "Intermission: pixel stack in the middle",
+         "phase": "Intermission",
+         "note": "Stack tightly in the center. The wind pushes the raid into the cyst opposite the active tunnel, and the cyst knocks everyone back. After the third wind, pop the spare cyst as a group.",
+         "room": {
+          "shape": "circle",
+          "label": "maelstrom"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 14,
+           "w": 12,
+           "h": 8,
+           "l": "wind"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Sszorak"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 52,
+           "l": "Stack"
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 62
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 48
+          },
+          {
+           "k": "orb",
+           "x": 50,
+           "y": 76,
+           "l": "cyst"
+          },
+          {
+           "k": "orb",
+           "x": 22,
+           "y": 70,
+           "l": "spare"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 50,
+           "y": 52
+          }
+         ],
+         "arrows": [
+          {
+           "x": 50,
+           "y": 22,
+           "x2": 50,
+           "y2": 70,
+           "l": "push"
+          }
+         ]
+        }
        ]
       },
       {
@@ -3682,6 +5051,257 @@
            "c": "green",
            "l": "cross early",
            "lx": -9
+          }
+         ]
+        }
+       ],
+       "positions": [
+        {
+         "title": "Spread loosely, soak every globule",
+         "phase": "Phase 1",
+         "note": "The serpents cannot be moved. Spread around them and kill both together. One low-stack player soaks each globule. Drop slowing pools on the edge.",
+         "room": {
+          "shape": "circle",
+          "label": "den"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 48,
+           "r": 26
+          },
+          {
+           "k": "pool",
+           "x": 12,
+           "y": 68,
+           "w": 12,
+           "h": 8,
+           "l": "edge"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 36,
+           "y": 40,
+           "l": "Vexhul"
+          },
+          {
+           "k": "boss",
+           "x": 64,
+           "y": 40,
+           "l": "Ithraz"
+          },
+          {
+           "k": "T1",
+           "x": 36,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 64,
+           "y": 48
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 60
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 72
+          },
+          {
+           "k": "orb",
+           "x": 24,
+           "y": 32,
+           "l": "globule"
+          },
+          {
+           "k": "orb",
+           "x": 76,
+           "y": 56,
+           "l": "globule"
+          },
+          {
+           "k": "add",
+           "x": 50,
+           "y": 34,
+           "l": "Spawn"
+          }
+         ],
+         "markers": [
+          {
+           "k": "triangle",
+           "x": 24,
+           "y": 26
+          }
+         ]
+        },
+        {
+         "title": "Ravenous Feast: three soak teams",
+         "phase": "Feast",
+         "note": "Three explosions, three teams. Nobody soaks twice. Each soaker loses one venom stack. Method also allows two teams plus immunities for the third hit.",
+         "room": {
+          "shape": "circle",
+          "label": "feast"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 30,
+           "y": 40,
+           "r": 9,
+           "l": "team 1"
+          },
+          {
+           "k": "stack",
+           "x": 70,
+           "y": 40,
+           "r": 9,
+           "l": "team 2"
+          },
+          {
+           "k": "stack",
+           "x": 50,
+           "y": 64,
+           "r": 9,
+           "l": "team 3"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 28,
+           "l": "Ithraz"
+          },
+          {
+           "k": "raid",
+           "x": 30,
+           "y": 40,
+           "r": 4.5,
+           "l": "Team 1"
+          },
+          {
+           "k": "raid",
+           "x": 70,
+           "y": 40,
+           "r": 4.5,
+           "l": "Team 2"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 64,
+           "r": 4.5,
+           "l": "Team 3"
+          },
+          {
+           "k": "T1",
+           "x": 44,
+           "y": 34
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 34
+          },
+          {
+           "k": "healer",
+           "x": 50,
+           "y": 76
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 30,
+           "y": 30
+          },
+          {
+           "k": "circle",
+           "x": 70,
+           "y": 30
+          },
+          {
+           "k": "diamond",
+           "x": 50,
+           "y": 54
+          }
+         ],
+         "disagree": "Method says three soak groups, or two groups plus immunities for the third explosion. Our notes use three groups."
+        },
+        {
+         "title": "Vile Flood: move against the sweep",
+         "phase": "Submerge",
+         "note": "The laser turns with the orbs. Run against that turn and cross early, because the floor behind the beam is safe. Dodge the gore circles while you rotate.",
+         "room": {
+          "shape": "circle",
+          "label": "flood"
+         },
+         "zones": [
+          {
+           "k": "cone",
+           "x": 50,
+           "y": 40,
+           "x2": 78,
+           "y2": 28,
+           "spread": 8,
+           "l": "laser"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Vexhul"
+          },
+          {
+           "k": "boss",
+           "x": 28,
+           "y": 58,
+           "l": "Ithraz"
+          },
+          {
+           "k": "raid",
+           "x": 36,
+           "y": 36,
+           "l": "Cross"
+          },
+          {
+           "k": "healer",
+           "x": 42,
+           "y": 64
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 32,
+           "y": 64
+          }
+         ],
+         "arrows": [
+          {
+           "x": 40,
+           "y": 34,
+           "x2": 28,
+           "y2": 48,
+           "l": "against"
+          }
+         ],
+         "labels": [
+          {
+           "x": 50,
+           "y": 16,
+           "l": "cross early"
           }
          ]
         }
@@ -3945,6 +5565,336 @@
           }
          ]
         }
+       ],
+       "positions": [
+        {
+         "title": "Stack behind the boss, pile orbs in the middle",
+         "phase": "Phase 1",
+         "note": "Stay stacked behind Zul'jan. Orb carriers spread while carrying, then drop the pile in the middle. The tank faces the cone through that pile and swaps after each cast.",
+         "room": {
+          "shape": "rect",
+          "label": "altar"
+         },
+         "zones": [
+          {
+           "k": "cone",
+           "x": 50,
+           "y": 36,
+           "x2": 50,
+           "y2": 58,
+           "spread": 8,
+           "l": "sever"
+          },
+          {
+           "k": "pool",
+           "x": 44,
+           "y": 54,
+           "w": 12,
+           "h": 8,
+           "l": "orbs"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 32,
+           "l": "Zul'jan"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 40
+          },
+          {
+           "k": "T2",
+           "x": 62,
+           "y": 36
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 64,
+           "l": "Stack"
+          },
+          {
+           "k": "healer",
+           "x": 38,
+           "y": 68
+          },
+          {
+           "k": "ranged",
+           "x": 24,
+           "y": 48,
+           "l": "Carry"
+          },
+          {
+           "k": "orb",
+           "x": 22,
+           "y": 40,
+           "l": "orb"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 50,
+           "y": 70
+          }
+         ],
+         "arrows": [
+          {
+           "x": 26,
+           "y": 46,
+           "x2": 46,
+           "y2": 56,
+           "l": "pile"
+          }
+         ]
+        },
+        {
+         "title": "Guillotine: soak group to the corner, then leave",
+         "phase": "Guillotine",
+         "note": "The marked player takes a soak group of five or more to the corner marker. Groups alternate. Leave as soon as it lands, because the axe leaves a zone.",
+         "room": {
+          "shape": "rect",
+          "label": "guillotine"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 22,
+           "y": 24,
+           "r": 9,
+           "l": "soak"
+          },
+          {
+           "k": "danger",
+           "x": 16,
+           "y": 16,
+           "w": 16,
+           "h": 12,
+           "l": "zone"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 56,
+           "y": 48,
+           "l": "Zul'jan"
+          },
+          {
+           "k": "T1",
+           "x": 56,
+           "y": 56
+          },
+          {
+           "k": "T2",
+           "x": 66,
+           "y": 50
+          },
+          {
+           "k": "raid",
+           "x": 22,
+           "y": 26,
+           "l": "Soak"
+          },
+          {
+           "k": "raid",
+           "x": 70,
+           "y": 64,
+           "l": "Next"
+          },
+          {
+           "k": "healer",
+           "x": 60,
+           "y": 68
+          }
+         ],
+         "markers": [
+          {
+           "k": "diamond",
+           "x": 18,
+           "y": 18,
+           "l": "corner"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 40,
+           "y": 50,
+           "x2": 24,
+           "y2": 28,
+           "l": "soak"
+          }
+         ]
+        },
+        {
+         "title": "Gloombomb out, then pick up your fragments",
+         "phase": "Phase 2",
+         "note": "Marked players spread and detonate away from the group, then step on their soul fragments within 15 seconds. Park ghosts in the middle and face them. Move the raid to the fear add and kick late.",
+         "room": {
+          "shape": "rect",
+          "label": "phase 2"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 48,
+           "r": 24
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Malacrass"
+          },
+          {
+           "k": "add",
+           "x": 78,
+           "y": 28,
+           "l": "Add"
+          },
+          {
+           "k": "add",
+           "x": 50,
+           "y": 58,
+           "l": "Ghost"
+          },
+          {
+           "k": "raid",
+           "x": 58,
+           "y": 48,
+           "l": "Stack"
+          },
+          {
+           "k": "ranged",
+           "x": 20,
+           "y": 28,
+           "r": 3,
+           "l": "Bomb"
+          },
+          {
+           "k": "ranged",
+           "x": 80,
+           "y": 68,
+           "r": 3,
+           "l": "Bomb"
+          },
+          {
+           "k": "healer",
+           "x": 36,
+           "y": 68
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 46
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 36
+          }
+         ],
+         "markers": [
+          {
+           "k": "skull",
+           "x": 78,
+           "y": 22
+          }
+         ],
+         "arrows": [
+          {
+           "x": 58,
+           "y": 48,
+           "x2": 74,
+           "y2": 32,
+           "l": "to add"
+          }
+         ]
+        },
+        {
+         "title": "Intermission: burn Zul'jan, block fragments one at a time",
+         "phase": "Intermission",
+         "note": "Malacrass is immune. Put everything on Zul'jan. Stand in a fragment's path to stop the heal, but stagger the blocks so the raid hits do not stack.",
+         "room": {
+          "shape": "rect",
+          "label": "vessel"
+         },
+         "zones": [
+          {
+           "k": "safe",
+           "x": 40,
+           "y": 30,
+           "r": 12
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Zul'jan"
+          },
+          {
+           "k": "boss",
+           "x": 72,
+           "y": 28,
+           "l": "Malacrass"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 56
+          },
+          {
+           "k": "healer",
+           "x": 38,
+           "y": 62
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 48
+          },
+          {
+           "k": "orb",
+           "x": 24,
+           "y": 32,
+           "l": "fragment"
+          },
+          {
+           "k": "orb",
+           "x": 28,
+           "y": 64,
+           "l": "fragment"
+          },
+          {
+           "k": "ranged",
+           "x": 30,
+           "y": 40,
+           "l": "Block"
+          }
+         ],
+         "arrows": [
+          {
+           "x": 26,
+           "y": 34,
+           "x2": 42,
+           "y2": 40
+          }
+         ]
+        }
        ]
       },
       {
@@ -4062,7 +6012,352 @@
         "mythic": [
          "Our sources haven't listed the Mythic changes yet: see the full guides."
         ]
-       }
+       },
+       "positions": [
+        {
+         "title": "Phase 1: two coil groups, run off the wave",
+         "phase": "Phase 1",
+         "note": "One tank stays in melee and the other covers the tail. Heroic soaks the coils in two groups. When she pulls a wing back, run to the other side. Grab eggs, and keep green waves off them.",
+         "room": {
+          "shape": "circle",
+          "label": "platform"
+         },
+         "zones": [
+          {
+           "k": "stack",
+           "x": 32,
+           "y": 40,
+           "r": 8,
+           "l": "coil"
+          },
+          {
+           "k": "stack",
+           "x": 68,
+           "y": 40,
+           "r": 8,
+           "l": "coil"
+          },
+          {
+           "k": "cone",
+           "x": 50,
+           "y": 28,
+           "x2": 50,
+           "y2": 62,
+           "spread": 14,
+           "l": "wave"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 30,
+           "l": "Ula'tek"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 38
+          },
+          {
+           "k": "T2",
+           "x": 50,
+           "y": 52
+          },
+          {
+           "k": "raid",
+           "x": 32,
+           "y": 40,
+           "r": 4,
+           "l": "Group 1"
+          },
+          {
+           "k": "raid",
+           "x": 68,
+           "y": 40,
+           "r": 4,
+           "l": "Group 2"
+          },
+          {
+           "k": "healer",
+           "x": 68,
+           "y": 58
+          },
+          {
+           "k": "orb",
+           "x": 22,
+           "y": 62,
+           "l": "egg"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 32,
+           "y": 30
+          },
+          {
+           "k": "circle",
+           "x": 68,
+           "y": 30
+          }
+         ],
+         "arrows": [
+          {
+           "x": 50,
+           "y": 58,
+           "x2": 28,
+           "y2": 58,
+           "l": "dodge"
+          }
+         ]
+        },
+        {
+         "title": "Phase 2: each group takes a side corridor",
+         "phase": "Phase 2",
+         "note": "Cross to your assigned side. Kill the warden, snap tethers two at a time, and feed eggs into the cauldron, small eggs first. Save the gate for the trip back.",
+         "room": {
+          "shape": "bridge",
+          "label": "split"
+         },
+         "zones": [
+          {
+           "k": "safe",
+           "x": 8,
+           "y": 30,
+           "w": 28,
+           "h": 32,
+           "l": "left"
+          },
+          {
+           "k": "safe",
+           "x": 64,
+           "y": 30,
+           "w": 28,
+           "h": 32,
+           "l": "right"
+          }
+         ],
+         "units": [
+          {
+           "k": "raid",
+           "x": 22,
+           "y": 46,
+           "l": "Group 1"
+          },
+          {
+           "k": "raid",
+           "x": 78,
+           "y": 46,
+           "l": "Group 2"
+          },
+          {
+           "k": "add",
+           "x": 22,
+           "y": 36,
+           "l": "Warden"
+          },
+          {
+           "k": "add",
+           "x": 78,
+           "y": 36,
+           "l": "Warden"
+          },
+          {
+           "k": "object",
+           "x": 14,
+           "y": 56,
+           "l": "Cauldron"
+          },
+          {
+           "k": "object",
+           "x": 86,
+           "y": 56,
+           "l": "Cauldron"
+          },
+          {
+           "k": "T1",
+           "x": 22,
+           "y": 52
+          },
+          {
+           "k": "T2",
+           "x": 78,
+           "y": 52
+          },
+          {
+           "k": "healer",
+           "x": 30,
+           "y": 56
+          }
+         ],
+         "markers": [
+          {
+           "k": "moon",
+           "x": 14,
+           "y": 50
+          },
+          {
+           "k": "square",
+           "x": 86,
+           "y": 50
+          }
+         ]
+        },
+        {
+         "title": "Intermission: alternate coil soaks, stay off the middle",
+         "phase": "Shattering",
+         "note": "Pick up every egg. Group 1 soaks the odd coil casts, Group 2 soaks the even ones. When the platform breaks, stand to the side and stay out of the middle.",
+         "room": {
+          "shape": "circle",
+          "label": "shatter"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 50,
+           "y": 46,
+           "r": 10,
+           "l": "middle"
+          },
+          {
+           "k": "stack",
+           "x": 28,
+           "y": 36,
+           "r": 7,
+           "l": "odd"
+          },
+          {
+           "k": "stack",
+           "x": 72,
+           "y": 56,
+           "r": 7,
+           "l": "even"
+          }
+         ],
+         "units": [
+          {
+           "k": "raid",
+           "x": 28,
+           "y": 36,
+           "r": 4,
+           "l": "Group 1"
+          },
+          {
+           "k": "raid",
+           "x": 72,
+           "y": 56,
+           "r": 4,
+           "l": "Group 2"
+          },
+          {
+           "k": "healer",
+           "x": 28,
+           "y": 58
+          },
+          {
+           "k": "T1",
+           "x": 40,
+           "y": 64
+          },
+          {
+           "k": "T2",
+           "x": 60,
+           "y": 64
+          },
+          {
+           "k": "orb",
+           "x": 50,
+           "y": 70,
+           "l": "egg"
+          }
+         ]
+        },
+        {
+         "title": "Phase 3: melee on the boss, three bite soaks",
+         "phase": "Phase 3",
+         "note": "Tanks and melee stay on her platform. Ranged and healers start one platform over. Split into three soak groups for the bite, soak fully, then spread. Leave a platform before it breaks.",
+         "room": {
+          "shape": "rect",
+          "label": "platforms"
+         },
+         "zones": [
+          {
+           "k": "safe",
+           "x": 38,
+           "y": 28,
+           "w": 24,
+           "h": 22,
+           "l": "boss"
+          },
+          {
+           "k": "safe",
+           "x": 12,
+           "y": 40,
+           "w": 22,
+           "h": 22,
+           "l": "ranged"
+          },
+          {
+           "k": "stack",
+           "x": 50,
+           "y": 64,
+           "r": 7,
+           "l": "bite"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 36,
+           "l": "Ula'tek"
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 42
+          },
+          {
+           "k": "T2",
+           "x": 54,
+           "y": 42
+          },
+          {
+           "k": "melee",
+           "x": 50,
+           "y": 46,
+           "r": 4,
+           "l": "Melee"
+          },
+          {
+           "k": "ranged",
+           "x": 22,
+           "y": 50,
+           "l": "Ranged"
+          },
+          {
+           "k": "healer",
+           "x": 30,
+           "y": 58
+          },
+          {
+           "k": "raid",
+           "x": 70,
+           "y": 64,
+           "r": 4,
+           "l": "Soak"
+          }
+         ],
+         "markers": [
+          {
+           "k": "triangle",
+           "x": 50,
+           "y": 24
+          }
+         ]
+        }
+       ]
       }
      ]
     },
@@ -4246,6 +6541,193 @@
            "x": 50,
            "y": 52,
            "l": "knocked into water"
+          }
+         ]
+        }
+       ],
+       "positions": [
+        {
+         "title": "Stop runners before the bubble",
+         "phase": "Adds",
+         "note": "Bring the boss to the spawn with the most runners. Ranged take the single spawns. Kill berserkers on sight. Soak frost orbs, and leave the icy patch off the paths and away from the bubble.",
+         "room": {
+          "shape": "circle",
+          "label": "grotto"
+         },
+         "zones": [
+          {
+           "k": "safe",
+           "x": 50,
+           "y": 46,
+           "r": 8,
+           "l": "bubble"
+          },
+          {
+           "k": "pool",
+           "x": 16,
+           "y": 64,
+           "w": 12,
+           "h": 8,
+           "l": "frost"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 36,
+           "y": 36,
+           "l": "Nymrissa"
+          },
+          {
+           "k": "T1",
+           "x": 36,
+           "y": 44
+          },
+          {
+           "k": "T2",
+           "x": 46,
+           "y": 32
+          },
+          {
+           "k": "add",
+           "x": 22,
+           "y": 28,
+           "l": "Runners"
+          },
+          {
+           "k": "add",
+           "x": 74,
+           "y": 30,
+           "l": "Runner"
+          },
+          {
+           "k": "raid",
+           "x": 40,
+           "y": 56
+          },
+          {
+           "k": "ranged",
+           "x": 70,
+           "y": 48,
+           "l": "Single"
+          },
+          {
+           "k": "healer",
+           "x": 52,
+           "y": 64
+          },
+          {
+           "k": "orb",
+           "x": 24,
+           "y": 58,
+           "l": "orb"
+          }
+         ],
+         "markers": [
+          {
+           "k": "star",
+           "x": 50,
+           "y": 46
+          }
+         ],
+         "arrows": [
+          {
+           "x": 26,
+           "y": 30,
+           "x2": 42,
+           "y2": 42,
+           "l": "stop"
+          }
+         ]
+        },
+        {
+         "title": "Whirlpools: stack in the gap, stay near the bubble",
+         "phase": "Pop",
+         "note": "Run to the one gap and stack. When the bubble pops, stand close so the knockback does not throw you into the water.",
+         "room": {
+          "shape": "circle",
+          "label": "whirlpools"
+         },
+         "zones": [
+          {
+           "k": "danger",
+           "x": 28,
+           "y": 28,
+           "r": 7,
+           "l": "pool"
+          },
+          {
+           "k": "danger",
+           "x": 72,
+           "y": 28,
+           "r": 7,
+           "l": "pool"
+          },
+          {
+           "k": "danger",
+           "x": 28,
+           "y": 64,
+           "r": 7,
+           "l": "pool"
+          },
+          {
+           "k": "safe",
+           "x": 50,
+           "y": 46,
+           "r": 7,
+           "l": "bubble"
+          },
+          {
+           "k": "stack",
+           "x": 68,
+           "y": 58,
+           "r": 8,
+           "l": "gap"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 42,
+           "y": 36,
+           "l": "Nymrissa"
+          },
+          {
+           "k": "raid",
+           "x": 68,
+           "y": 58,
+           "l": "Stack"
+          },
+          {
+           "k": "healer",
+           "x": 60,
+           "y": 66
+          },
+          {
+           "k": "T1",
+           "x": 40,
+           "y": 44
+          },
+          {
+           "k": "T2",
+           "x": 50,
+           "y": 34
+          }
+         ],
+         "markers": [
+          {
+           "k": "circle",
+           "x": 72,
+           "y": 52
+          }
+         ],
+         "arrows": [
+          {
+           "x": 50,
+           "y": 70,
+           "x2": 64,
+           "y2": 60,
+           "l": "gap"
           }
          ]
         }
@@ -4512,6 +6994,289 @@
            "c": "red"
           }
          ]
+        }
+       ],
+       "positions": [
+        {
+         "title": "Adds stay 25 yards off the boss",
+         "phase": "Phase 1",
+         "note": "Keep adds well away from Kith'ix. Voidweavers die first. The off-tank parks the hulk on a weaver. Crowd-control beetles and set them off one at a time. The tank takes the blast away from the raid.",
+         "room": {
+          "shape": "circle",
+          "label": "phase 1"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 46,
+           "r": 16,
+           "l": "25 yards"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 40,
+           "l": "Kith'ix"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 48
+          },
+          {
+           "k": "T2",
+           "x": 24,
+           "y": 32
+          },
+          {
+           "k": "add",
+           "x": 20,
+           "y": 28,
+           "l": "Hulk"
+          },
+          {
+           "k": "add",
+           "x": 18,
+           "y": 40,
+           "l": "Weaver"
+          },
+          {
+           "k": "add",
+           "x": 80,
+           "y": 30,
+           "l": "Beetle"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 62
+          },
+          {
+           "k": "healer",
+           "x": 38,
+           "y": 68
+          },
+          {
+           "k": "orb",
+           "x": 70,
+           "y": 58,
+           "l": "light"
+          }
+         ],
+         "markers": [
+          {
+           "k": "skull",
+           "x": 18,
+           "y": 22
+          }
+         ],
+         "arrows": [
+          {
+           "x": 50,
+           "y": 56,
+           "x2": 68,
+           "y2": 58,
+           "l": "orb"
+          }
+         ]
+        },
+        {
+         "title": "Intermission: stay in the light, soak fragments",
+         "phase": "Intermission",
+         "note": "Kill every add before this starts. Stay inside the bulwark. On Heroic, soak fragments before they reach Liadrin, and do not stack the soakers on top of each other.",
+         "room": {
+          "shape": "circle",
+          "label": "bulwark"
+         },
+         "zones": [
+          {
+           "k": "eclipse",
+           "x": 50,
+           "y": 46,
+           "r": 34,
+           "o": 0.4
+          },
+          {
+           "k": "safe",
+           "x": 50,
+           "y": 46,
+           "r": 16,
+           "l": "light"
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 36,
+           "l": "Kith'ix"
+          },
+          {
+           "k": "add",
+           "x": 50,
+           "y": 52,
+           "l": "Liadrin"
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 46,
+           "r": 6,
+           "l": "Inside"
+          },
+          {
+           "k": "healer",
+           "x": 42,
+           "y": 54
+          },
+          {
+           "k": "T1",
+           "x": 46,
+           "y": 40
+          },
+          {
+           "k": "T2",
+           "x": 56,
+           "y": 40
+          },
+          {
+           "k": "orb",
+           "x": 28,
+           "y": 28,
+           "l": "fragment"
+          },
+          {
+           "k": "ranged",
+           "x": 34,
+           "y": 34,
+           "l": "Soak"
+          }
+         ],
+         "markers": [
+          {
+           "k": "moon",
+           "x": 50,
+           "y": 58
+          }
+         ],
+         "arrows": [
+          {
+           "x": 30,
+           "y": 30,
+           "x2": 44,
+           "y2": 48,
+           "l": "soak"
+          }
+         ]
+        },
+        {
+         "title": "Phase 2: drop gates by role, tank clears one",
+         "phase": "Phase 2",
+         "note": "A melee, a ranged, and a healer each drop a gate at an assigned spot, away from the raid. The negation tank runs into a gate within 8 seconds. Icy Veins also allows dragging the boss to the edge and placing gates counterclockwise.",
+         "room": {
+          "shape": "circle",
+          "label": "eclipse"
+         },
+         "zones": [
+          {
+           "k": "spread",
+           "x": 50,
+           "y": 46,
+           "r": 22
+          }
+         ],
+         "units": [
+          {
+           "k": "boss",
+           "x": 50,
+           "y": 42,
+           "l": "Kith'ix"
+          },
+          {
+           "k": "T1",
+           "x": 50,
+           "y": 50
+          },
+          {
+           "k": "T2",
+           "x": 28,
+           "y": 62
+          },
+          {
+           "k": "raid",
+           "x": 50,
+           "y": 60
+          },
+          {
+           "k": "healer",
+           "x": 22,
+           "y": 36,
+           "r": 3.2,
+           "l": "Healer"
+          },
+          {
+           "k": "melee",
+           "x": 50,
+           "y": 24,
+           "r": 3.2,
+           "l": "Melee"
+          },
+          {
+           "k": "ranged",
+           "x": 78,
+           "y": 36,
+           "r": 3.2,
+           "l": "Ranged"
+          },
+          {
+           "k": "object",
+           "x": 22,
+           "y": 28,
+           "l": "Gate"
+          },
+          {
+           "k": "object",
+           "x": 50,
+           "y": 16,
+           "l": "Gate"
+          },
+          {
+           "k": "object",
+           "x": 80,
+           "y": 28,
+           "l": "Gate"
+          }
+         ],
+         "markers": [
+          {
+           "k": "square",
+           "x": 22,
+           "y": 22
+          },
+          {
+           "k": "triangle",
+           "x": 50,
+           "y": 12
+          },
+          {
+           "k": "diamond",
+           "x": 80,
+           "y": 22
+          }
+         ],
+         "arrows": [
+          {
+           "x": 50,
+           "y": 52,
+           "x2": 50,
+           "y2": 20,
+           "l": "clear"
+          }
+         ],
+         "disagree": "Icy Veins lists two gate plans: assigned spots by role with the boss in the middle, or boss on the edge with gates placed counterclockwise. This diagram uses the role spots."
         }
        ]
       }

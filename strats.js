@@ -70,7 +70,7 @@ function abilLink(b, html) {
 // Newest season first. Coming Soon seasons stay listed, but the tab still opens on the newest live season.
 const seasonNum = s => { const m = (String(s.id || '') + ' ' + String(s.name || '')).match(/\d+/); return m ? Number(m[0]) : 0; };
 const seasonComingSoon = s => !!(s && s.comingSoon);
-fetch('strats.json?v=11', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
+fetch('strats.json?v=12', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
   .catch(e => { stratErr = e.message; stratsRender(); });
 
 const stratAll = () => (STRATS ? STRATS.seasons : []).flatMap(s => s.raids.flatMap(r => r.bosses.map(b => ({ s, r, b }))));
@@ -195,11 +195,67 @@ const POS_ZONE = {
   beam: ['#e5484d', .34], lane: ['#f0c24b', .16], cone: ['#e5484d', .28]
 };
 const posN = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
-const posTxt = (x, y, l, o) => {
-  if (!l) return '';
+let posLabelQ = null, posObs = null;
+const posTxtDraw = (x, y, l, o) => {
   const a = (o && o.a) || 'middle', fs = (o && o.fs) || 3.1, fill = (o && o.fill) || '#e8f2eb';
   return `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${fs}" font-weight="${(o && o.fw) || 700}" fill="${fill}" paint-order="stroke" stroke="#07110c" stroke-width=".85">${esc(l)}</text>`;
 };
+const posTxt = (x, y, l, o) => {
+  if (!l) return '';
+  if (posLabelQ) { posLabelQ.push({ x: posN(x, 50), y: posN(y, 46), l: String(l), o: o || {} }); return ''; }
+  return posTxtDraw(x, y, l, o);
+};
+const posBox = (x, y, l, fs, anchor) => {
+  const w = Math.max(2.4, String(l).length * fs * 0.56), h = fs * 1.2;
+  const left = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+  return { x: left, y: y - h + 0.35, w, h };
+};
+const posOverlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+const posHitsCircle = (box, c) => {
+  const nx = Math.max(box.x, Math.min(c.x, box.x + box.w)), ny = Math.max(box.y, Math.min(c.y, box.y + box.h));
+  const dx = c.x - nx, dy = c.y - ny;
+  return dx * dx + dy * dy < (c.r + 0.35) * (c.r + 0.35);
+};
+function posPlaceLabels(labels, circles) {
+  const placed = [];
+    const steps = [[0, 0], [0, 2.4], [0, -2.4], [3.2, 0], [-3.2, 0], [0, 4.6], [0, -4.6], [4.4, 2.2], [-4.4, 2.2], [4.4, -2.2], [-4.4, -2.2], [0, 6.8], [0, -6.8], [6.5, 0], [-6.5, 0], [0, 9], [6.5, 4], [-6.5, 4], [0, 12], [9, 0], [-9, 0], [9, 6], [-9, 6], [0, -10]];
+  labels.forEach(lb => {
+    const fs = (lb.o && lb.o.fs) || 3.1, anchor = (lb.o && lb.o.a) || 'middle';
+    let chosen = null;
+    for (const [dx, dy] of steps) {
+      const x = Math.max(3, Math.min(97, lb.x + dx)), y = Math.max(4, Math.min(90, lb.y + dy));
+      const box = posBox(x, y, lb.l, fs, anchor);
+      if (box.x < 1 || box.x + box.w > 99 || box.y < 1 || box.y + box.h > 91) continue;
+      if (placed.some(p => posOverlap(box, p))) continue;
+      if (circles.some(c => posHitsCircle(box, c))) continue;
+      chosen = { x, y, box }; break;
+    }
+    if (!chosen) {
+      let best = null;
+      for (let dy = -16; dy <= 16; dy += 2) for (let dx = -18; dx <= 18; dx += 3) {
+        const x = Math.max(4, Math.min(96, lb.x + dx)), y = Math.max(5, Math.min(89, lb.y + dy));
+        const box = posBox(x, y, lb.l, fs, anchor);
+        const hits = placed.filter(p => posOverlap(box, p)).length + circles.filter(c => posHitsCircle(box, c)).length;
+        if (!best || hits < best.hits) best = { x, y, box, hits };
+        if (!hits) break;
+      }
+      chosen = best;
+    }
+    placed.push(chosen.box);
+    lb.px = chosen.x; lb.py = chosen.y;
+  });
+  return labels.map(lb => posTxtDraw(lb.px, lb.py, lb.l, lb.o)).join('');
+}
+function posGroupCircle(u) {
+  const k = u.k, x = posN(u.x, 50), y = posN(u.y, 46);
+  if (k === 'melee') return { x, y, r: posN(u.r, 6.2) };
+  if (k === 'ranged') return { x, y, r: posN(u.r, 6.4) };
+  if (k === 'healer' || k === 'H') return { x, y, r: posN(u.r, 5.2) };
+  if (k === 'raid') return { x, y, r: posN(u.r, 7) };
+  if (k === 'boss') return { x, y, r: posN(u.r, 4.6) + 0.8 };
+  if (k === 'T1' || k === 'T2' || k === 'T') return { x, y, r: 3.2 };
+  return null;
+}
 function posRoom(room) {
   const r = typeof room === 'string' ? { shape: room } : (room || { shape: 'circle' });
   const shape = r.shape || 'circle', fill = '#101814', stroke = '#3d6a4e';
@@ -210,7 +266,7 @@ function posRoom(room) {
   else if (shape === 'bridge') body = `<rect x="4" y="22" width="92" height="48" rx="2" fill="${fill}" stroke="${stroke}" stroke-width=".7"/><rect x="4" y="22" width="92" height="4" fill="#1a2c22"/><rect x="4" y="66" width="92" height="4" fill="#1a2c22"/>`;
   else if (shape === 'octagon') body = `<polygon points="28,6 72,6 94,28 94,64 72,86 28,86 6,64 6,28" fill="${fill}" stroke="${stroke}" stroke-width=".7"/>`;
   else body = `<circle cx="50" cy="46" r="38" fill="${fill}" stroke="${stroke}" stroke-width=".7"/>`;
-  return body + (r.label ? posTxt(50, 5.2, r.label, { fs: 3, fill: '#9cb5a6', fw: 600 }) : '');
+  return body;
 }
 function posMarker(m) {
   const k = m.k || 'star', c = POS_MARK[k] || POS_MARK.star, x = posN(m.x, 50), y = posN(m.y, 46), s = posN(m.s, 2.4);
@@ -244,7 +300,7 @@ function posGroup(x, y, r, col, label) {
   const dots = [[0, 0], [-.48, -.38], [.48, -.38], [-.5, .36], [.5, .36], [0, -.78], [0, .72]];
   return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" fill-opacity=".14" stroke="${col}" stroke-width=".5" stroke-dasharray="1.2 1"/>` +
     dots.map(d => `<circle cx="${x + d[0] * r * .72}" cy="${y + d[1] * r * .72}" r=".85" fill="${col}"/>`).join('') +
-    posTxt(x, y + r + 3.4, label, { fs: 2.7, fill: col });
+    posTxt(x, y + r + 4.6, label, { fs: 2.7, fill: col });
 }
 function posUnit(u) {
   const k = u.k || 'object', x = posN(u.x, 50), y = posN(u.y, 46), l = u.l;
@@ -315,22 +371,28 @@ function posLegend(p) {
 }
 function posSvg(p, uid) {
   uid = uid || 'a';
-  return `<svg class="pos-svg" viewBox="0 0 100 92" role="img" aria-label="${esc(p.title || 'Positioning')}">
-    <defs><marker id="pos-ah-${uid}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#f0c24b"/></marker></defs>
-    <rect x="0" y="0" width="100" height="92" fill="#0b120e"/>
-    ${posRoom(p.room)}
+  posLabelQ = []; posObs = (p.units || []).map(posGroupCircle).filter(Boolean);
+  const room = typeof p.room === 'string' ? { shape: p.room } : (p.room || {});
+  if (room.label) posTxt(50, 5.2, room.label, { fs: 3, fill: '#9cb5a6', fw: 600 });
+  const body = `${posRoom(Object.assign({}, room, { label: '' }))}
     ${(p.zones || []).map(posZone).join('')}
     ${(p.arrows || []).map(a => posArrow(a, uid)).join('')}
     ${(p.units || []).map(posUnit).join('')}
     ${(p.markers || []).map(posMarker).join('')}
-    ${(p.labels || []).map(lb => posTxt(posN(lb.x, 50), posN(lb.y, 10), lb.l, { fs: lb.fs || 2.8, a: lb.a, fill: lb.fill || '#c5d7cb', fw: 600 })).join('')}
+    ${(p.labels || []).map(lb => posTxt(posN(lb.x, 50), posN(lb.y, 10), lb.l, { fs: lb.fs || 2.8, a: lb.a, fill: lb.fill || '#c5d7cb', fw: 600 })).join('')}`;
+  const labels = posPlaceLabels(posLabelQ, posObs);
+  posLabelQ = null; posObs = null;
+  return `<svg class="pos-svg" viewBox="0 0 100 92" role="img" aria-label="${esc(p.title || 'Positioning')}">
+    <defs><marker id="pos-ah-${uid}" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#f0c24b"/></marker></defs>
+    <rect x="0" y="0" width="100" height="92" fill="#0b120e"/>
+    ${body}${labels}
   </svg>`;
 }
 function stratPosHtml(b, season) {
   const list = b.positions; if (!list || !list.length) return '';
   if (posBoss !== b.id) { posBoss = b.id; posBig = false; }
   let i = posIdx[b.id] || 0; if (i >= list.length) i = 0; posIdx[b.id] = i;
-  const p = list[i], ptr = !!(p.ptr || (season && season.id === 's3') || b.ptr);
+  const p = list[i], ptr = !!(p.ptr || (season && season.id === 's3'));
   const untested = !!(p.untested || (b.ptr && b.ptr.tested === false));
   const tabs = list.map((d, n) => `<button type="button" class="pos-tab${n === i ? ' on' : ''}" data-pos="${n}">${esc(d.phase || d.title)}</button>`).join('');
   const flags = `${ptr ? '<span class="pos-flag ptr">PTR, may change</span>' : ''}${untested ? '<span class="pos-flag untested">untested</span>' : ''}${p.disagree ? '<span class="pos-flag disagree">sources disagree</span>' : ''}`;
