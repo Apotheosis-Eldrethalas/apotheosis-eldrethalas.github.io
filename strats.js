@@ -67,7 +67,7 @@ function abilLink(b, html) {
     const icon = a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : '';
     const tip = ` data-tip="${esc(abilTip(b, a))}"`;
     const cls = `ab${abilPic(b, a.n) ? ' has-pic' : ''}`;
-    if (a.s) return pre + `<a class="${cls}" href="https://www.wowhead.com/spell=${esc(a.s)}" target="_blank" rel="noopener"${tip}>${icon}${name}</a>`;
+    if (a.s) return pre + `<a class="${cls}" href="https://www.wowhead.com/spell=${esc(a.s)}" target="_blank" rel="noopener"${a.i ? ' data-wh-iconize-link="false"' : ''}${tip}>${icon}${name}</a>`;
     return pre + `<span class="${cls}"${tip}>${icon}${name}</span>`; });
 }
 
@@ -523,12 +523,15 @@ function mechClipHtml(m) {
 function mechLightbox(b, i) {
   const m = mechOf(b)[i]; if (!m) return '';
   const wh = m.spell ? `https://www.wowhead.com/spell=${m.spell}` : '';
+  const iconName = m.icon || (m.spell && whCache[m.spell] && whCache[m.spell].i) || '';
+  const icon = iconName ? `<img src="${abIcon(esc(iconName))}" alt="">` : '';
+  const title = wh ? `<a href="${wh}" target="_blank" rel="noopener"${iconName ? ' data-wh-iconize-link="false"' : ''}>${icon}${esc(m.name)}</a>` : `${icon}${esc(m.name)}`;
   const pic = m.image ? `<img class="mech-shot" src="${esc(m.image)}" alt="${esc(m.name)}">` : mechArt(m, 220);
   const see = m.video ? `<a href="${esc(m.video)}" target="_blank" rel="noopener">See it${m.t ? ' at ' + esc(m.t) : ''}</a>` : '';
   return `<div class="pos-big mech-big" data-mechclose="1"><div class="pos-big-in mech-big-in" data-mechkeep="1">
     <button type="button" class="pos-x" data-mechclose="1" aria-label="Close">&#10005;</button>
     <div class="mech-big-art">${pic}</div>
-    <p>${(m.icon || (m.spell && whCache[m.spell] && whCache[m.spell].i)) ? `<img src="${abIcon(esc(m.icon || whCache[m.spell].i))}" alt="">` : ''}${wh ? `<a href="${wh}" target="_blank" rel="noopener">${esc(m.name)}</a>` : esc(m.name)}</p>
+    <p>${title}</p>
     <p class="mech-desc">${esc(m.desc || '')}</p>
     <p class="mech-links">${wh ? `<a href="${wh}" target="_blank" rel="noopener">Wowhead</a>` : ''}${see}</p>
     ${mechClipHtml(m)}
@@ -574,7 +577,7 @@ function groundHtml(b) {
   const g = groundOf(b); if (!g.length) return '';
   const tile = x => { const pic = abilPic(b, x.a.n);
     return `<div class="ge"><div class="ge-top"><span class="ge-type">${({ soak: 'Soak', line: 'Line', pool: 'Pool', spread: 'Spread', stack: 'Stack', dodge: 'Dodge' })[x.k]}</span>${x.hc ? HC_TAG : ''}</div>
-      <div class="ge-name">${x.a.s ? `<a class="ab" href="https://www.wowhead.com/spell=${esc(x.a.s)}" target="_blank" rel="noopener" data-tip="${esc(abilTip(b, x.a))}">` : `<span class="ab" data-tip="${esc(abilTip(b, x.a))}">`}${x.a.i ? `<img src="${abIcon(esc(x.a.i))}" alt="">` : ''}${esc(x.a.n)}${x.a.s ? '</a>' : '</span>'}</div>
+      <div class="ge-name">${x.a.s ? `<a class="ab" href="https://www.wowhead.com/spell=${esc(x.a.s)}" target="_blank" rel="noopener"${x.a.i ? ' data-wh-iconize-link="false"' : ''} data-tip="${esc(abilTip(b, x.a))}">` : `<span class="ab" data-tip="${esc(abilTip(b, x.a))}">`}${x.a.i ? `<img src="${abIcon(esc(x.a.i))}" alt="">` : ''}${esc(x.a.n)}${x.a.s ? '</a>' : '</span>'}</div>
       <div class="ge-look">${pic ? `<img src="${esc(pic)}" alt="${esc(x.a.n)}" loading="lazy">` : `<svg viewBox="0 0 40 40">${GE_GLYPH[x.k]}</svg><span>${officerKey ? 'No screenshot yet' : 'Screenshot coming'}</span>`}</div>
       <p class="ge-do">${esc(x.do)}</p></div>`; };
   const groups = GE_TYPES.map(t => ({ t, items: g.filter(x => x.k === t[0]) })).filter(x => x.items.length);
@@ -601,7 +604,7 @@ function stratBossHtml(cur) {
   const abs = abilsOf(b);
   const ptrBoss = !!(b.ptr || seasonComingSoon(cur.s));
   const abilCard = abs.length ? `<div class="card"><div class="card-head"><h2>Boss abilities</h2><span class="hint">from the Adventure Guide &middot; hover for details${officerKey ? ' &middot; add pictures in Strat Notes' : ''}</span></div>
-      <div class="ab-grid">${abs.map(a => { const inner = `${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${esc(a.n)}${mechInline(b, a.n)}`; const tip = ` data-tip="${esc(abilTip(b, a))}"`; const cls = `ab chip${abilPic(b, a.n) ? ' has-pic' : ''}`; return a.s ? `<a class="${cls}" href="https://www.wowhead.com/spell=${esc(a.s)}" target="_blank" rel="noopener"${tip}>${inner}</a>` : `<span class="${cls}"${tip}>${inner}</span>`; }).join('')}</div></div>`
+      <div class="ab-grid">${abs.map(a => { const inner = `${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${esc(a.n)}${mechInline(b, a.n)}`; const tip = ` data-tip="${esc(abilTip(b, a))}"`; const cls = `ab chip${abilPic(b, a.n) ? ' has-pic' : ''}`; return a.s ? `<a class="${cls}" href="https://www.wowhead.com/spell=${esc(a.s)}" target="_blank" rel="noopener"${a.i ? ' data-wh-iconize-link="false"' : ''}${tip}>${inner}</a>` : `<span class="${cls}"${tip}>${inner}</span>`; }).join('')}</div></div>`
     : ptrBoss ? `<div class="card"><div class="card-head"><h2>Boss abilities</h2></div><p class="empty">Ability list arrives with the patch.</p></div>`
     : ABIL ? '' : `<div class="card"><p class="empty">Loading boss abilities…</p></div>`;
   return `<div class="sb-head${art ? ' has-art' : ''}"${art ? ` style="--art:url('${esc(art)}')"` : ''}>

@@ -632,7 +632,8 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .mech-clip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 .mech-watch { border: 1px solid #2a4a37; background: #1f6a43; color: #fff; border-radius: 8px; padding: 6px 10px; font: inherit; font-weight: 700; cursor: pointer; }
 .mech-frame { width: min(640px, 100%); aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; }
-.mech-links a img, .mech-big-in a img, .wowhead-tooltip img { width: 16px; height: 16px; vertical-align: -3px; }
+.mech-links a img, .wowhead-tooltip img { width: 16px; height: 16px; vertical-align: -3px; }
+.mech-big-in a img { width: 28px; height: 28px; border-radius: 4px; vertical-align: middle; }
 a[href*="wowhead.com"] { white-space: nowrap; }
 a.icontinyl:has(img) { background-image: none !important; padding-left: 0 !important; }
 .wowhead-tooltip { z-index: 90; max-width: min(360px, calc(100vw - 16px)); }

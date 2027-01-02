@@ -57,6 +57,12 @@ function dgPaintIcons() {
     if (w.i && !el.querySelector('img')) {
       const img = document.createElement('img'); img.src = abIcon(w.i); img.alt = ''; el.insertBefore(img, el.firstChild);
     }
+    if (w.i && el.tagName === 'A') {
+      el.dataset.whIconizeLink = 'false';
+      el.classList.remove('icontinyl', 'iconsmall', 'iconmedium', 'iconlarge');
+      el.style.backgroundImage = '';
+      el.style.paddingLeft = '';
+    }
     const name = el.dataset.dgname || el.textContent;
     const tip = `<div class="abtip"><div class="abt-h">${w.i ? `<img src="${abIcon(esc(w.i))}" alt="">` : ''}<b>${esc(name)}</b></div>${w.d ? `<p>${esc(w.d)}</p>` : ''}</div>`;
     el.setAttribute('data-tip', tip);
@@ -120,7 +126,7 @@ function dgSpell(name, url) {
   const tip = `<div class="abtip"><div class="abt-h">${w.i ? `<img src="${abIcon(esc(w.i))}" alt="">` : ''}<b>${esc(label)}</b></div>${w.d ? `<p>${esc(w.d)}</p>` : ''}</div>`;
   const inner = `${w.i ? `<img src="${abIcon(esc(w.i))}" alt="">` : ''}${esc(label)}`;
   return url
-    ? `<a class="ab" href="${esc(url)}" target="_blank" rel="noopener" data-dgspell="${esc(id)}" data-dgname="${esc(label)}" data-tip="${esc(tip)}">${inner}</a>`
+    ? `<a class="ab" href="${esc(url)}" target="_blank" rel="noopener"${w.i ? ' data-wh-iconize-link="false"' : ''} data-dgspell="${esc(id)}" data-dgname="${esc(label)}" data-tip="${esc(tip)}">${inner}</a>`
     : `<span class="ab" data-dgspell="${esc(id)}" data-dgname="${esc(label)}" data-tip="${esc(tip)}">${inner}</span>`;
 }
 function dgBadges(summary, tipMap) {
