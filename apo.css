@@ -607,6 +607,28 @@ li.hc { list-style: none; margin-left: -18px; display: flex; gap: 0; align-items
 .pos-sw.safe { background: #46a758; } .pos-sw.pool { background: #a26cf0; } .pos-sw.eclipse { background: #3a1848; }
 .pos-sw.danger { background: #e5484d; } .pos-sw.arrow { background: #f0c24b; border-radius: 2px; width: 14px; height: 4px; }
 .pos-sw.mark { border-radius: 2px; }
+.pos-sw.venom { background: #1a4a28; border-color: #3d8a4a; border-radius: 2px; }
+.pos-sw.water { background: #16344a; border-color: #4a8aaa; border-radius: 2px; }
+.pos-sw.void { background: #1a1224; border-color: #7a5a8a; border-radius: 2px; }
+.pos-sw.platform { background: #1c2c22; border-color: #8fbf9c; border-radius: 2px; }
+.pos-sw.bridge { background: #2a3a30; border-color: #d5e4da; border-radius: 2px; }
+.mech-strip { margin-top: 10px; }
+.mech-strip b { display: block; font-size: 12px; color: #9cb5a6; margin-bottom: 6px; }
+.mech-row, .mech-inline { display: flex; flex-wrap: wrap; gap: 6px; }
+.mech-inline { margin-top: 6px; }
+.mech-thumb { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #2a4a37; background: #102019; color: #e8f6ee; border-radius: 8px; padding: 4px 7px; cursor: zoom-in; font: inherit; font-size: 12px; font-weight: 700; }
+.mech-thumb img { width: 18px; height: 18px; border-radius: 3px; }
+.mech-thumb.compact { padding: 2px 5px; font-size: 11px; }
+.mech-art { display: block; }
+.mech-big-art { display: flex; justify-content: center; padding: 8px 0; }
+.mech-big-in p { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.mech-big-in p img { width: 28px; height: 28px; border-radius: 4px; }
+.mech-desc { font-weight: 500 !important; color: #d5e6da !important; }
+.mech-links { gap: 14px !important; }
+.mech-links a { color: #9ecbff; }
+.mech-shot { max-width: 100%; max-height: 60vh; border-radius: 8px; }
+ol.cliff li { flex-wrap: wrap; }
+.ab.chip { flex-wrap: wrap; }
 .pos-note { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: #d5e6da; }
 .pos-warn { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: #e3c272; }
 .pos-big { position: fixed; inset: 0; z-index: 80; background: rgba(3,8,5,.86); display: flex; align-items: center; justify-content: center; padding: 16px; }
