@@ -33,7 +33,7 @@ function whFill(list) {
 function whPump() {
   while (whActive < 6 && whQueue.length) {
     const id = whQueue.shift(); whActive++;
-    fetch('https://nether.wowhead.com/tooltip/spell/' + id + '?dataEnv=1&locale=0').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => {
+    fetch('https://nether.wowhead.com/tooltip/spell/' + id + '?dataEnv=1&locale=0').then(r => r.ok ? r.json() : fetch('https://nether.wowhead.com/tooltip/spell/' + id + '?dataEnv=10&locale=0').then(r2 => { if (!r2.ok) throw new Error(r2.status); return r2.json(); })).then(j => {
       const div = document.createElement('div'); div.innerHTML = String(j.tooltip || '').replace(/<br\s*\/?>/gi, ' ');
       const q = div.querySelector('.q'); WH[id] = { i: j.icon || '', d: ((q || div).textContent || '').replace(/\s+/g, ' ').trim().slice(0, 420) };
     }).catch(() => { whTries[id] = (whTries[id] || 0) + 1; }).finally(() => {
@@ -70,7 +70,7 @@ function abilLink(b, html) {
 // Newest season first. Coming Soon seasons stay listed, but the tab still opens on the newest live season.
 const seasonNum = s => { const m = (String(s.id || '') + ' ' + String(s.name || '')).match(/\d+/); return m ? Number(m[0]) : 0; };
 const seasonComingSoon = s => !!(s && s.comingSoon);
-fetch('strats.json?v=12', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
+fetch('strats.json?v=14', { cache: 'no-cache' }).then(r => r.json()).then(j => { (j.seasons || []).sort((a, b) => seasonNum(b) - seasonNum(a)); STRATS = j; if (typeof render === 'function' && STATE) render(); else stratsRender(); })
   .catch(e => { stratErr = e.message; stratsRender(); });
 
 const stratAll = () => (STRATS ? STRATS.seasons : []).flatMap(s => s.raids.flatMap(r => r.bosses.map(b => ({ s, r, b }))));
@@ -184,7 +184,7 @@ function stratMapHtml(b) {
 /* ---------- Positioning diagrams (shape language, see docs/positioning-format.md) ----------
    b.positions = [{ title, phase, note, ptr, untested, disagree, room, zones, units, markers, arrows, labels }]
    Coordinates are 0–100 on both axes. The renderer draws our own top-down SVG; officers never hand-write SVG. */
-let posIdx = {}, posBoss = '', posBig = false;
+let posIdx = {}, posBoss = '', posBig = false, mechBig = null;
 const POS_MARK = {
   star: '#ffe14a', circle: '#ff9a2e', diamond: '#c45cff', triangle: '#3dcc5a',
   moon: '#7ec8ff', square: '#3d7dff', cross: '#ff4d4d', skull: '#f2f2f2'
@@ -256,11 +256,45 @@ function posGroupCircle(u) {
   if (k === 'T1' || k === 'T2' || k === 'T') return { x, y, r: 3.2 };
   return null;
 }
+const POS_TERRAIN = {
+  floor: { fill: '#101814', stroke: '#3d6a4e' },
+  platform: { fill: '#1c2c22', stroke: '#8fbf9c' },
+  ledge: { fill: '#24362b', stroke: '#c5d7cb' },
+  bridge: { fill: '#2a3a30', stroke: '#d5e4da' },
+  venom: { fill: '#1a4a28', stroke: '#3d8a4a' },
+  water: { fill: '#16344a', stroke: '#4a8aaa' },
+  void: { fill: '#1a1224', stroke: '#7a5a8a' },
+  wall: { fill: 'none', stroke: '#6d8a76' },
+  pillar: { fill: '#3a4a40', stroke: '#c5d7cb' },
+  door: { fill: '#4a3a22', stroke: '#e3c272' }
+};
+function posPts(pts) { return (pts || []).map(p => posN(p[0], 0) + ',' + posN(p[1], 0)).join(' '); }
+function posArea(a) {
+  const k = a.k || 'floor', tone = POS_TERRAIN[k] || POS_TERRAIN.floor;
+  const fill = a.fill || tone.fill, stroke = a.stroke || tone.stroke, sw = posN(a.sw, k === 'wall' ? 1.1 : .55);
+  let g = '';
+  if (a.pts) g = `<polygon points="${posPts(a.pts)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${a.dash ? ' stroke-dasharray="1.4 1"' : ''}/>`;
+  else if (a.d) g = `<path d="${esc(a.d)}" fill="${a.fill || (k === 'wall' || k === 'door' ? 'none' : fill)}" stroke="${stroke}" stroke-width="${sw}"${a.dash ? ' stroke-dasharray="1.4 1"' : ''} stroke-linejoin="round"/>`;
+  else if (a.r != null && a.w == null) g = `<circle cx="${posN(a.x, 50)}" cy="${posN(a.y, 46)}" r="${posN(a.r, 3)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  else if (a.w != null) g = `<rect x="${posN(a.x, 0)}" y="${posN(a.y, 0)}" width="${posN(a.w, 10)}" height="${posN(a.h, 8)}" rx="${posN(a.rx, 1)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  if (a.l) posTxt(posN(a.lx, a.x != null ? a.x : 50), posN(a.ly, a.y != null ? a.y : 46), a.l, { fs: a.fs || 2.4, fill: a.lf || '#d5e6da', fw: 600 });
+  return g;
+}
 function posRoom(room) {
   const r = typeof room === 'string' ? { shape: room } : (room || { shape: 'circle' });
   const shape = r.shape || 'circle', fill = '#101814', stroke = '#3d6a4e';
+  if (shape === 'areas' || (r.areas && r.areas.length)) {
+    const parts = (r.areas || []).map(posArea).join('');
+    const marks = (r.marks || []).map(m => {
+      if (m.k === 'entrance') return `<path d="M${posN(m.x, 50)} ${posN(m.y, 86)} l-2.2 -3.4 h4.4 z" fill="#e3c272"/>` + posTxt(posN(m.x, 50), posN(m.y, 86) + 3.2, m.l || 'in', { fs: 2.3, fill: '#e3c272' });
+      return posArea(m);
+    }).join('');
+    return parts + marks;
+  }
   let body = '';
   if (shape === 'none') body = '';
+  else if (shape === 'polygon') body = `<polygon points="${posPts(r.pts)}" fill="${fill}" stroke="${stroke}" stroke-width=".7"/>`;
+  else if (shape === 'path') body = `<path d="${esc(r.d || '')}" fill="${r.fill || fill}" stroke="${r.stroke || stroke}" stroke-width=".7"/>`;
   else if (shape === 'rect') body = `<rect x="5" y="6" width="90" height="78" rx="3" fill="${fill}" stroke="${stroke}" stroke-width=".7"/>`;
   else if (shape === 'ellipse') body = `<ellipse cx="50" cy="46" rx="43" ry="34" fill="${fill}" stroke="${stroke}" stroke-width=".7"/>`;
   else if (shape === 'bridge') body = `<rect x="4" y="22" width="92" height="48" rx="2" fill="${fill}" stroke="${stroke}" stroke-width=".7"/><rect x="4" y="22" width="92" height="4" fill="#1a2c22"/><rect x="4" y="66" width="92" height="4" fill="#1a2c22"/>`;
@@ -307,7 +341,7 @@ function posUnit(u) {
   if (k === 'boss') {
     const r = posN(u.r, 4.6);
     return `<circle cx="${x}" cy="${y}" r="${r}" fill="#6b1d1d" stroke="#ff7a7a" stroke-width=".7"/>` +
-      `<text x="${x}" y="${y + 1.3}" text-anchor="middle" font-size="3.6" fill="#fff">B</text>` + posTxt(x, y - r - 1.4, l || 'Boss', { fs: 2.8, fill: '#ffb4b4' });
+      `<text x="${x}" y="${y + 1.3}" text-anchor="middle" font-size="3.6" fill="#fff">B</text>` + posTxt(x, y - r - 3.4, l || 'Boss', { fs: 2.8, fill: '#ffb4b4' });
   }
   if (k === 'T1' || k === 'T2' || k === 'T') {
     const tag = k === 'T' ? 'T' : k;
@@ -365,6 +399,13 @@ function posLegend(p) {
     else if (z.k === 'eclipse') add('eclipse', '<span><i class="pos-sw eclipse"></i>Eclipse</span>');
     else add('danger', '<span><i class="pos-sw danger"></i>Danger</span>');
   });
+  const room = typeof p.room === 'string' ? {} : (p.room || {});
+  const kinds = new Set((room.areas || []).map(a => a.k));
+  if (kinds.has('venom')) add('venom', '<span><i class="pos-sw venom"></i>Venom</span>');
+  if (kinds.has('water')) add('water', '<span><i class="pos-sw water"></i>Water</span>');
+  if (kinds.has('void')) add('void', '<span><i class="pos-sw void"></i>Drop / void</span>');
+  if (kinds.has('platform') || kinds.has('ledge')) add('platform', '<span><i class="pos-sw platform"></i>Platform</span>');
+  if (kinds.has('bridge')) add('bridge', '<span><i class="pos-sw bridge"></i>Bridge</span>');
   if ((p.arrows || []).length) add('arrow', '<span><i class="pos-sw arrow"></i>Move</span>');
   (p.markers || []).forEach(m => add('mk-' + m.k, `<span><i class="pos-sw mark" style="background:${POS_MARK[m.k] || POS_MARK.star}"></i>${esc((m.k || 'star').replace(/^./, c => c.toUpperCase()))}</span>`));
   return items.join('');
@@ -404,11 +445,60 @@ function stratPosHtml(b, season) {
       <button type="button" class="pos-shot" data-posbig="1" aria-label="Enlarge diagram">${posSvg(p, 'card')}</button>
       <div class="pos-legend">${posLegend(p)}</div>
       ${p.note ? `<p class="pos-note">${abilLink(b, esc(p.note))}</p>` : ''}
+      ${mechStrip(b)}
       ${p.disagree ? `<p class="pos-warn">${esc(p.disagree)}</p>` : ''}
       ${untested ? `<p class="pos-warn">Untested. Drawn only from the encounter journal. Live play can change every spot on this diagram.</p>` : ''}
     </div>
     ${posBig ? `<div class="pos-big" data-posclose="1"><div class="pos-big-in" data-poskeep="1"><button type="button" class="pos-x" data-posclose="1" aria-label="Close">&#10005;</button>${posSvg(p, 'big')}<p>${esc(p.title || '')}</p></div></div>` : ''}
+    ${mechBig && mechBig.boss === b.id ? mechLightbox(b, mechBig.i) : ''}
   </div>`;
+}
+function mechOf(b) { return (b && b.mechanics) || []; }
+function mechMatch(b, text) {
+  const t = String(text || '').toLowerCase();
+  return mechOf(b).map((m, i) => ({ m, i })).filter(x => t.includes(String(x.m.name || '').toLowerCase()));
+}
+function mechThumb(b, i, compact) {
+  const m = mechOf(b)[i]; if (!m) return '';
+  const iconName = m.icon || (m.spell && WH[m.spell] && WH[m.spell].i) || '';
+  const icon = iconName ? `<img src="${abIcon(esc(iconName))}" alt="">` : '';
+  return `<button type="button" class="mech-thumb${compact ? ' compact' : ''}" data-mech="${esc(b.id)}|${i}" aria-label="Open ${esc(m.name)}">${icon}${mechArt(m, compact ? 36 : 52)}<span>${esc(m.name)}</span></button>`;
+}
+function mechStrip(b) {
+  const list = mechOf(b); if (!list.length) return '';
+  if (list.some(m => m.spell && !m.icon)) whFill(list.map(m => ({ s: m.spell })));
+  return `<div class="mech-strip"><b>Mechanic pictures</b><div class="mech-row">${list.map((m, i) => mechThumb(b, i)).join('')}</div></div>`;
+}
+function mechInline(b, text) {
+  const hits = mechMatch(b, text); if (!hits.length) return '';
+  return `<span class="mech-inline">${hits.map(x => mechThumb(b, x.i, true)).join('')}</span>`;
+}
+function mechArt(m, size) {
+  const c = m.color || '#7dcc4a', kind = m.kind || 'circle';
+  let g = `<rect x="1" y="1" width="62" height="62" rx="6" fill="#0b120e" stroke="#2a4a37"/>`;
+  if (kind === 'wave') g += `<path d="M6 40 Q16 28 26 40 T46 40 T66 40" fill="none" stroke="${c}" stroke-width="3"/><path d="M6 50 Q16 38 26 50 T46 50 T66 50" fill="none" stroke="${c}" stroke-width="2" opacity=".7"/><path d="M48 18 l10 6 -10 6" fill="none" stroke="${c}" stroke-width="2"/>`;
+  else if (kind === 'cone') g += `<path d="M32 50 L12 16 A28 28 0 0 1 52 16 Z" fill="${c}" opacity=".35" stroke="${c}" stroke-width="1.5"/><circle cx="32" cy="52" r="3" fill="#ff7a7a"/>`;
+  else if (kind === 'soak') g += `<circle cx="32" cy="32" r="16" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="32" cy="32" r="4" fill="${c}"/><circle cx="24" cy="28" r="2.2" fill="#d7e4db"/><circle cx="40" cy="28" r="2.2" fill="#d7e4db"/><circle cx="32" cy="40" r="2.2" fill="#d7e4db"/>`;
+  else if (kind === 'pool') g += `<ellipse cx="32" cy="36" rx="18" ry="12" fill="${c}" opacity=".45" stroke="${c}"/><ellipse cx="28" cy="32" rx="6" ry="3" fill="#fff" opacity=".2"/>`;
+  else if (kind === 'beam') g += `<rect x="8" y="28" width="48" height="8" rx="2" fill="${c}" opacity=".8"/><path d="M50 24 l8 8 -8 8" fill="none" stroke="${c}" stroke-width="2"/>`;
+  else if (kind === 'spread') g += `<circle cx="32" cy="32" r="18" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="3 2"/><circle cx="22" cy="28" r="2.4" fill="#d7e4db"/><circle cx="42" cy="36" r="2.4" fill="#d7e4db"/>`;
+  else if (kind === 'stack') g += `<circle cx="32" cy="32" r="12" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="2 1.5"/><circle cx="29" cy="30" r="2.2" fill="#d7e4db"/><circle cx="35" cy="30" r="2.2" fill="#d7e4db"/><circle cx="32" cy="36" r="2.2" fill="#d7e4db"/>`;
+  else if (kind === 'ring') g += `<circle cx="32" cy="32" r="8" fill="none" stroke="${c}" stroke-width="2"/><circle cx="32" cy="32" r="16" fill="none" stroke="${c}" stroke-width="1.6" opacity=".7"/><circle cx="32" cy="32" r="24" fill="none" stroke="${c}" stroke-width="1.2" opacity=".4"/>`;
+  else g += `<circle cx="32" cy="32" r="14" fill="${c}" opacity=".28" stroke="${c}" stroke-width="2"/><path d="M22 22 l20 20 M42 22 l-20 20" stroke="${c}" stroke-width="1.6"/>`;
+  return `<svg class="mech-art" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${g}</svg>`;
+}
+function mechLightbox(b, i) {
+  const m = mechOf(b)[i]; if (!m) return '';
+  const wh = m.spell ? `https://www.wowhead.com/spell=${m.spell}` : '';
+  const pic = m.image ? `<img class="mech-shot" src="${esc(m.image)}" alt="${esc(m.name)}">` : mechArt(m, 220);
+  const see = m.video ? `<a href="${esc(m.video)}" target="_blank" rel="noopener">See it${m.t ? ' at ' + esc(m.t) : ''}</a>` : '';
+  return `<div class="pos-big mech-big" data-mechclose="1"><div class="pos-big-in mech-big-in" data-mechkeep="1">
+    <button type="button" class="pos-x" data-mechclose="1" aria-label="Close">&#10005;</button>
+    <div class="mech-big-art">${pic}</div>
+    <p>${(m.icon || (m.spell && WH[m.spell] && WH[m.spell].i)) ? `<img src="${abIcon(esc(m.icon || WH[m.spell].i))}" alt="">` : ''}${esc(m.name)}</p>
+    <p class="mech-desc">${esc(m.desc || '')}</p>
+    <p class="mech-links">${wh ? `<a href="${wh}" target="_blank" rel="noopener">Wowhead</a>` : ''}${see}</p>
+  </div></div>`;
 }
 /* ---------- Ground effects: every soak / dodge / line / pool / spread / stack the guide mentions ----------
    Built from the guide text: each sentence that names an ability is sorted by what it asks you to do. */
@@ -477,7 +567,7 @@ function stratBossHtml(cur) {
   const abs = abilsOf(b);
   const ptrBoss = !!(b.ptr || seasonComingSoon(cur.s));
   const abilCard = abs.length ? `<div class="card"><div class="card-head"><h2>Boss abilities</h2><span class="hint">from the Adventure Guide &middot; hover for details${officerKey ? ' &middot; add pictures in Strat Notes' : ''}</span></div>
-      <div class="ab-grid">${abs.map(a => `<span class="ab chip${abilPic(b, a.n) ? ' has-pic' : ''}" data-tip="${esc(abilTip(b, a))}">${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${esc(a.n)}</span>`).join('')}</div></div>`
+      <div class="ab-grid">${abs.map(a => `<span class="ab chip${abilPic(b, a.n) ? ' has-pic' : ''}" data-tip="${esc(abilTip(b, a))}">${a.i ? `<img src="${abIcon(esc(a.i))}" alt="">` : ''}${esc(a.n)}${mechInline(b, a.n)}</span>`).join('')}</div></div>`
     : ptrBoss ? `<div class="card"><div class="card-head"><h2>Boss abilities</h2></div><p class="empty">Ability list arrives with the patch.</p></div>`
     : ABIL ? '' : `<div class="card"><p class="empty">Loading boss abilities…</p></div>`;
   return `<div class="sb-head${art ? ' has-art' : ''}"${art ? ` style="--art:url('${esc(art)}')"` : ''}>
@@ -488,7 +578,7 @@ function stratBossHtml(cur) {
     <div class="sb-top">
       <div class="card cliff-card"><div class="card-head"><h2>&#9889; Before the pull</h2><span class="hint">${cl.custom ? 'officer version' : 'say these every pull'}</span></div>
         ${cl.hero ? `<div class="hero-line">${HERO_ICON}<div><b>Heroism / Bloodlust</b><span>${esc(cl.hero)}</span></div></div>` : ''}
-        ${cl.lines.length ? `<ol class="cliff">${cl.lines.map(x => { const c = cliffParse(x), hc = /^HC:\s*/.test(c.text), text = hc ? c.text.replace(/^HC:\s*/, '') : c.text; return `<li>${hc ? HC_TAG : ''}<span class="cl-text">${abilLink(b, esc(text))}</span>${cliffIcons(c.roles)}</li>`; }).join('')}</ol>` : '<p class="empty">No cliff notes yet.</p>'}
+        ${cl.lines.length ? `<ol class="cliff">${cl.lines.map(x => { const c = cliffParse(x), hc = /^HC:\s*/.test(c.text), text = hc ? c.text.replace(/^HC:\s*/, '') : c.text; return `<li>${hc ? HC_TAG : ''}<span class="cl-text">${abilLink(b, esc(text))}${mechInline(b, text)}</span>${cliffIcons(c.roles)}</li>`; }).join('')}</ol>` : '<p class="empty">No cliff notes yet.</p>'}
         ${officerKey ? `<a class="hint" data-tab="stratnotes" data-snboss="${esc(b.id)}" href="#stratnotes">Edit cliff notes</a>` : ''}</div>
       <div class="card notes-card"><div class="card-head"><h2>&#128221; Officer notes</h2><span class="hint">${notes.length ? notes.length + ' note' + (notes.length === 1 ? '' : 's') : 'our own strat'}</span></div>
         ${notes.length ? notes.map((n, i) => noteHtml(n, b, !!officerKey, i, notes.length)).join('') : '<p class="empty">No officer notes for this boss yet.</p>'}
@@ -716,7 +806,10 @@ document.addEventListener('click', e => {
   const posStep = t.closest('[data-posstep]'); if (posStep) { e.preventDefault(); const list = (stratFind(stratPick) || {}).b && stratFind(stratPick).b.positions || []; const n = list.length || 1; posIdx[stratPick] = ((posIdx[stratPick] || 0) + Number(posStep.dataset.posstep) + n) % n; posBig = false; stratsRender(); return; }
   if (t.closest('[data-posbig]')) { e.preventDefault(); posBig = true; stratsRender(); return; }
   if (t.closest('[data-posclose]') && !t.closest('[data-poskeep]')) { e.preventDefault(); posBig = false; stratsRender(); return; }
-  if (t.closest('.pos-x')) { e.preventDefault(); posBig = false; stratsRender(); return; }
+  if (t.closest('.pos-x') && !t.closest('[data-mechclose]')) { e.preventDefault(); posBig = false; stratsRender(); return; }
+  const mech = t.closest('[data-mech]'); if (mech) { e.preventDefault(); e.stopPropagation(); const [id, n] = mech.dataset.mech.split('|'); mechBig = { boss: id, i: Number(n) || 0 }; stratsRender(); return; }
+  if (t.closest('[data-mechclose]') && !t.closest('[data-mechkeep]')) { e.preventDefault(); mechBig = null; stratsRender(); return; }
+  if (t.closest('[data-mechclose]') && t.closest('.pos-x')) { e.preventDefault(); mechBig = null; stratsRender(); return; }
   const s = t.closest('[data-stseason]'); if (s) { e.preventDefault(); stratSeason = s.dataset.stseason; stratRaid = ''; stratPick = ''; stratCurrent(); history.replaceState(null, '', '#strats/' + stratPick); stratsRender(); return; }
   const r = t.closest('[data-straid]'); if (r) { e.preventDefault(); stratRaid = r.dataset.straid; stratPick = ''; stratCurrent(); history.replaceState(null, '', '#strats/' + stratPick); stratsRender(); return; }
   if (t.closest('[data-sxopen]')) { e.preventDefault(); sxOpen = !sxOpen; sxCopied = false; stratsRender(); return; }
